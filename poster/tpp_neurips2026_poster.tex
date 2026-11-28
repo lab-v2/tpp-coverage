@@ -31,12 +31,10 @@
 \newcommand{\tuneGaussNewtonBelow}{-0.16cm} % Gauss-Newton: the display's second line is on the grid
 % Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
 \newcommand{\tableStretch}{1.25}
-\newcommand{\kappaStretch}{1.13} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\kappaStretch}{1.45} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
-% Kappa row (gate: box and table share top and bottom within 0.15).
-\newcommand{\tuneKappaNote}{0.42cm}       % the strut under the table's Schur-floor note
 
 \usepackage[size=custom,width=140,height=90,scale=1.2083]{beamerposter}
 \usetheme{gemini}
@@ -113,9 +111,6 @@
 % A column: its stacked cards, then a last card that takes the rest of the body height.
 \newsavebox{\colstack}
 \newsavebox{\kappatab}\newsavebox{\kappaeq}\newlength{\kappah}
-% The table's last row carries a strut below the note's baseline; taking it back puts the note's
-% ink on the box's bottom edge.
-\newlength{\kappanote}\setlength{\kappanote}{\tuneKappaNote}
 \newlength{\restheight}
 \newcommand{\measurestack}[1]{\setlength{\restheight}{\dimexpr\bodyheight-\ht#1-\dp#1-1cm\relax}}
 
@@ -179,7 +174,7 @@
   $j_B = k^{-\beta} N^{-\beta}$: nearly parallel for small $\varepsilon$.
 \end{card}\cardgap
 \begin{card}{One ray is ill-conditioned}
-  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} On one ray, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, at least 5 sizes):\par\smallskip
+  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} On one ray, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, at least 5 sizes; \textsuperscript{$\dagger$}Schur floor):\par\smallskip
   % The kappa result (44 pt) in its box and the table as one centred unit of one height, so their
   % tops and bottoms align; one aligned pair of "=".
   \sbox{\kappatab}{\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.0em}}r@{\hspace{1.0em}}r@{\hspace{1.0em}}r@{}}
@@ -189,15 +184,14 @@
     Chinchilla & 0.06 & 17 & 278 \\
     Kaplan & 0.20 & 5\textsuperscript{$\dagger$} & 25 \\
     \bottomrule
-    \multicolumn{4}{@{}l}{\Sfive\textsuperscript{$\dagger$}Schur floor.}
   \end{tabular}}%
   \sbox{\kappaeq}{\Sthree$\displaystyle \begin{aligned} \kappa_{A,B} &= \Theta(\varepsilon^{-2}) \\
        \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} &= \Omega(\varepsilon^{-1}) \end{aligned}$}%
-  % One height for both: the table's, from its top rule to the note's baseline strut.
-  \setlength{\kappah}{\dimexpr\ht\kappatab+\dp\kappatab-\kappanote\relax}%
+  % One height for both: the table's, top rule to bottom rule.
+  \setlength{\kappah}{\dimexpr\ht\kappatab+\dp\kappatab\relax}%
   \par\smallskip{\centering\setlength{\fboxsep}{0pt}%
   \colorbox{lightblue}{\parbox[c][\kappah][c]{\dimexpr\wd\kappaeq+2.4cm\relax}{\centering\usebox{\kappaeq}}}\hspace{2cm}%
-  \parbox[c][\kappah][s]{\wd\kappatab}{\vfill\usebox{\kappatab}\par\vskip-\kappanote}\par}
+  \parbox[c][\kappah][s]{\wd\kappatab}{\vfill\raisebox{\dp\kappatab}{\usebox{\kappatab}}}\par}% depth lifted so the bottom rule is the box bottom
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
 \begin{alertcard}[last]{TPP-diversity threshold}
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax \belowdisplayshortskip=\belowdisplayskip

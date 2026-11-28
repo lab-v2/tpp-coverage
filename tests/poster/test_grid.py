@@ -771,9 +771,7 @@ def row_edge_problems(box: Rect, table: tuple[float, float], tol: float = 0.15) 
 
 
 def kappa_row(pdf: Path = PDF) -> tuple[Rect, tuple[float, float]]:
-    """The kappa box fill and its table's top rule to note-ink bottom (cm)."""
-    import numpy as np
-
+    """The kappa box fill and its table's top and bottom rules (cm)."""
     page = fitz.open(pdf)[0]
     box = next(
         tuple(v * CM for v in (d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1))
@@ -784,16 +782,7 @@ def kappa_row(pdf: Path = PDF) -> tuple[Rect, tuple[float, float]]:
         and d["rect"].x0 * CM < 46
     )
     t = next(t for t in table_spans(pdf) if t[0] < 46 and t[1] > BODY_TOP)
-    img, per_cm = render(pdf, 100), 100 / 2.54
-    sub = img[
-        int(t[3] * per_cm) : int((box[3] + 1.0) * per_cm), int(t[0] * per_cm) : int(t[2] * per_cm)
-    ].astype(int)
-    bg = sub[-1, -1]
-    rows = np.nonzero((np.abs(sub - bg).sum(axis=2) > 40).any(axis=1))[0]
-    run = [
-        r for i, r in enumerate(rows) if i == 0 or r - rows[i - 1] <= 3
-    ]  # the note, under the rule
-    return box, (t[1], t[3] + run[-1] / per_cm)
+    return box, (t[1], t[3])
 
 
 def test_display_gaps() -> None:
