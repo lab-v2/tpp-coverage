@@ -40,7 +40,7 @@ Every element is placed with `textpos` on an exact grid (cm, origin top left):
 | Rules | header 13.00-13.20, footer 85.60-85.80, both 3-137 |
 | Body | 15.20-83.60; cards 1.00 apart, 0.80 padding; the last card of each column stretches to 83.60 |
 | Footer | two lines: URL and funding (left at 3), references (centred on 70), venue, arXiv and author notes (right at 137) |
-| Type scale | 110 (hero numbers), 90 (title), 44 (block titles, authors, key numbers), 30 (body), 24 (caption, footer) pt |
+| Type scale | 90 (title), 44 (block titles, authors, displays), 30 (body, tables), 24 (caption, footer) pt |
 
 C1 holds the theory (TL;DR to the TPP-diversity threshold), C2 the evidence (Fig. 1a over Fig. 1c),
 C3 the results (headline numbers, Theorem 1, published designs, recipe, takeaways).
