@@ -131,19 +131,20 @@
 \begin{frame}[t]
 
 % ==== header: QR + NeurIPS outer edge at 3.00, SU AI Institute over Leibniz Lab outer edge at 137.00,
-% each group 17.0 wide and 6.0 tall (ink, gated by test_logo_groups_mirror; the NeurIPS file has 0.85 bp of white at its right), all centred on the title block's vertical centre.
+% the two groups cover equal ink areas (gated by test_logo_groups_balanced): QR + NeurIPS 23.1 x 6.85, SU AI Institute over
+% Leibniz Lab (equal widths, 17.0) 17.0 x 9.3; the NeurIPS file has 0.85 bp of white at its right; all centred on the title block's vertical centre.
 \begin{textblock*}{134cm}(3cm,1.61cm)
 \makebox[134cm][s]{%
-  \parbox[c][9.8cm][c]{17cm}{\makebox[17cm][s]{\includegraphics[height=6cm,trim=7.75 7.75 7.75 7.75,clip]{qr_project_page.pdf}\hfill
-    \raisebox{\dimexpr3cm-0.5\height\relax}{\includegraphics[width=10cm,trim=0 0 0.85 0,clip]{neurips.pdf}}}}%
+  \parbox[c][9.8cm][c]{23.14cm}{\includegraphics[height=6.85cm,trim=7.75 7.75 7.75 7.75,clip]{qr_project_page.pdf}\hspace{1cm}%
+    \raisebox{\dimexpr3.425cm-0.5\height\relax}{\includegraphics[width=15.29cm,trim=0 0 0.85 0,clip]{neurips.pdf}}}%
   \hfill
-  \parbox[c][9.8cm][c]{98cm}{\centering\color{darkblue}%
+  \parbox[c][9.8cm][c]{86cm}{\centering\color{darkblue}%
     {\Stwo\bfseries\inserttitle\par}\vskip0.5cm
     {\Sthree\insertauthor\par}\vskip0.3cm
     {\Sfour\insertinstitute\par}}%
   \hfill
-  \parbox[c][9.8cm][c]{17cm}{\centering\includegraphics[width=17cm]{syracuse_ai_institute.pdf}\\[0.35cm]
-    \includegraphics[height=2.43cm]{leibniz_lab.png}}}
+  \parbox[c][9.8cm][c]{17cm}{\centering\includegraphics[width=17cm]{syracuse_ai_institute.pdf}\\[0.3cm]
+    \includegraphics[width=17cm]{leibniz_lab.png}}}
 \end{textblock*}
 \begin{textblock*}{134cm}(3cm,13.0cm)\noindent{\color{darkblue}\rule{134cm}{0.2cm}}\end{textblock*}
 
