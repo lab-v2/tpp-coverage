@@ -650,7 +650,9 @@ def test_logo_groups_balanced() -> None:
 
 def test_planted_logo_imbalance() -> None:
     assert not logo_symmetry_problems((3.0, 26.14, 3.07, 9.93), (120.0, 137.0, 1.83, 11.15))
-    assert logo_symmetry_problems((3.0, 19.0, 3.5, 9.5), (120.0, 137.0, 3.5, 9.5))  # 6% smaller area
+    assert logo_symmetry_problems(
+        (3.0, 19.0, 3.5, 9.5), (120.0, 137.0, 3.5, 9.5)
+    )  # 6% smaller area
     assert logo_symmetry_problems(
         (3.0, 26.14, 2.5, 9.36), (120.0, 137.0, 1.83, 11.15)
     )  # off centre
