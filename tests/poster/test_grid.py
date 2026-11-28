@@ -613,39 +613,48 @@ def test_footer_on_the_grid() -> None:
 
 
 def logo_boxes(png) -> tuple[tuple[float, ...], tuple[float, ...]]:
-    """Ink boxes (x0, x1, y0, y1, cm) of the two header logo groups: left of 24 cm and right of 116."""
+    """Ink boxes (x0, x1, y0, y1, cm) of the two header logo groups: left of 27 cm and right of 116 (the authors line spans 29-112)."""
     import numpy as np
 
     px = 2.54 / 100
     ink = png[: int(12.8 / px), :, :3].min(axis=2) < 235
     out = []
-    for c0, c1 in ((0.0, 24.0), (116.0, 140.0)):
+    for c0, c1 in ((0.0, 27.0), (116.0, 140.0)):
         ys, xs = np.nonzero(ink[:, int(c0 / px) : int(c1 / px)])
         out.append((c0 + xs.min() * px, c0 + xs.max() * px, ys.min() * px, ys.max() * px))
     return out[0], out[1]
 
 
 def logo_symmetry_problems(
-    left: tuple[float, ...], right: tuple[float, ...], tol: float = 0.10
+    left: tuple[float, ...], right: tuple[float, ...], tol: float = 0.10, area_tol: float = 0.02
 ) -> list[str]:
-    """The two logo groups mirror each other about x = 70: same outer margin, width, height, centre."""
-    pairs = {
-        "outer margin": (left[0] - 3.0, 137.0 - right[1]),
-        "width": (left[1] - left[0], right[1] - right[0]),
-        "height": (left[3] - left[2], right[3] - right[2]),
-        "vertical centre": ((left[2] + left[3]) / 2, (right[2] + right[3]) / 2),
-    }
-    return [f"logo {k}: {a:.2f} vs {b:.2f}" for k, (a, b) in pairs.items() if abs(a - b) > tol]
+    """The two logo groups balance about x = 70 (owner, 2026-11-28: the area the logos cover on the
+    right equals the left): same outer margin, same vertical centre, ink-box areas within 2%."""
+    out = [
+        f"logo {k}: {a:.2f} vs {b:.2f}"
+        for k, (a, b) in {
+            "outer margin": (left[0] - 3.0, 137.0 - right[1]),
+            "vertical centre": ((left[2] + left[3]) / 2, (right[2] + right[3]) / 2),
+        }.items()
+        if abs(a - b) > tol
+    ]
+    al, ar = ((g[1] - g[0]) * (g[3] - g[2]) for g in (left, right))
+    if abs(al - ar) > area_tol * max(al, ar):
+        out.append(f"logo areas {al:.1f} vs {ar:.1f} cm2")
+    return out
 
 
-def test_logo_groups_mirror() -> None:
+def test_logo_groups_balanced() -> None:
     assert logo_symmetry_problems(*logo_boxes(render(PDF, 100))) == []
 
 
-def test_planted_logo_asymmetry() -> None:
-    assert not logo_symmetry_problems((3.0, 20.0, 3.5, 9.5), (120.0, 137.0, 3.5, 9.5))
-    assert logo_symmetry_problems((3.0, 19.0, 3.5, 9.5), (120.0, 137.0, 3.5, 9.5))  # narrower
-    assert logo_symmetry_problems((3.0, 20.0, 4.0, 9.0), (120.0, 137.0, 3.5, 9.5))  # shorter
+def test_planted_logo_imbalance() -> None:
+    assert not logo_symmetry_problems((3.0, 26.14, 3.07, 9.93), (120.0, 137.0, 1.83, 11.15))
+    assert logo_symmetry_problems((3.0, 19.0, 3.5, 9.5), (120.0, 137.0, 3.5, 9.5))  # 6% smaller area
+    assert logo_symmetry_problems(
+        (3.0, 26.14, 2.5, 9.36), (120.0, 137.0, 1.83, 11.15)
+    )  # off centre
+    assert logo_symmetry_problems((4.0, 27.14, 3.07, 9.93), (120.0, 137.0, 1.83, 11.15))  # margin
 
 
 def test_hero_cells_centred() -> None:
