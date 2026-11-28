@@ -592,7 +592,7 @@ def test_planted_overlapping_text() -> None:
 # every span on the poster's type scale (ticks 23.9 pt, labels and legends 29.9 pt), math scripts
 # at 0.7 or 0.5 of a scale size.
 FIG_SCALE_TOL = 0.01
-TYPE_SCALE_PT = (109.6, 89.7, 43.8, 29.9, 23.9)
+TYPE_SCALE_PT = (89.7, 43.8, 29.9, 23.9)
 SCRIPT_RATIOS = (1.0, 0.7, 0.5)
 BODY_PT, CAPTION_PT = 29.9, 23.9
 

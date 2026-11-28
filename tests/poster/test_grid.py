@@ -325,7 +325,7 @@ def render(pdf: Path, dpi: int) -> object:
 
 
 def all_size_problems(lines_spans: list[float], tol: float = 0.5) -> list[str]:  # R4
-    allowed = [f * t for t in (109.6, 89.7, 43.8, 29.9, 23.9) for f in (1.0, 0.7, 0.5)]
+    allowed = [f * t for t in (89.7, 43.8, 29.9, 23.9) for f in (1.0, 0.7, 0.5)]
     return [
         f"{s:.1f} pt" for s in sorted(set(lines_spans)) if min(abs(s - a) for a in allowed) > tol
     ]
@@ -548,56 +548,6 @@ def footer_problems(lines: list[Line], tol: float = 0.10) -> list[str]:  # M3-8,
     return out
 
 
-def hero_spans(pdf: Path = PDF) -> list[tuple[float, float, float, float]]:
-    """Spans (x0, x1, baseline, size) of the hero card from its hero numbers down to the paragraph."""
-    out = []
-    for b in fitz.open(pdf)[0].get_text("dict")["blocks"]:
-        for ln in b.get("lines", []):
-            for s in ln["spans"]:
-                if (
-                    s["text"].strip() and s["bbox"][0] * CM > EDGES[4] and s["size"] > 25
-                ):  # scripts ride their row
-                    out.append(
-                        (s["bbox"][0] * CM, s["bbox"][2] * CM, s["origin"][1] * CM, s["size"])
-                    )
-    top = min(y for _, _, y, z in out if abs(z - 109.6) < 0.5) - 0.1
-    para = min(
-        y
-        for x0, _, y, z in out
-        if abs(z - 29.9) < 0.5 and y > top + 6 and x0 < EDGES[4] + PAD + 0.2
-    )
-    return [s for s in out if top <= s[2] < para - 0.1]
-
-
-def hero_problems(spans: list[tuple[float, float, float, float]], tol: float = 0.10) -> list[str]:
-    """Symmetry: every row of the hero card (numbers, their labels, the 2 x 2 key numbers) is two
-    cells, each centred on its half of the card's text width (the halves' centres)."""
-    x0 = EDGES[4] + PAD
-    half = (EDGES[5] - EDGES[4] - 2 * PAD) / 2
-    centres = (x0 + half / 2, x0 + 1.5 * half)
-    rows: dict[float, list[tuple[float, float]]] = {}
-    for a, b, y, _ in spans:
-        key = next((k for k in rows if abs(k - y) < 0.3), y)
-        rows.setdefault(key, []).append((a, b))
-    out = []
-    if len(rows) != 4:
-        out.append(f"hero card has {len(rows)} rows, expected 4")
-    for y, cells in sorted(rows.items()):
-        for i, c in enumerate(centres):
-            mine = (
-                [ab for ab in cells if (ab[0] + ab[1]) / 2 < x0 + half]
-                if i == 0
-                else [ab for ab in cells if (ab[0] + ab[1]) / 2 >= x0 + half]
-            )
-            if not mine:
-                out.append(f"row at {y:.2f}: half {i} empty")
-                continue
-            mid = (min(a for a, _ in mine) + max(b for _, b in mine)) / 2
-            if abs(mid - c) > tol:
-                out.append(f"row at {y:.2f}: half {i} centred at {mid:.2f}, not {c:.2f}")
-    return out
-
-
 def test_title_to_body_gap() -> None:
     cs = cards()
     assert title_gap_problems(cs, card_profiles(render(PDF, 100), cs, 100)) == []
@@ -659,10 +609,6 @@ def test_planted_logo_imbalance() -> None:
     assert logo_symmetry_problems((4.0, 27.14, 3.07, 9.93), (120.0, 137.0, 1.83, 11.15))  # margin
 
 
-def test_hero_cells_centred() -> None:
-    assert hero_problems(hero_spans()) == []
-
-
 def test_planted_m3_gates() -> None:
     card = (3.0, 15.2, 46.33, 40.0)
     assert title_gap_problems([card], [(17.3, 18.9, 39.0)])  # 1.6 cm title to body
@@ -673,11 +619,6 @@ def test_planted_m3_gates() -> None:
     assert not footer_problems(good)
     assert footer_problems([ln(3.0, 20, 87.4, "a b")] + good[1:])  # first baselines differ
     assert footer_problems(good + [ln(44.0, 96.0, 87.9, "refs across a gutter")])
-    left, right = (94.47 + 10.43, 94.47 + 31.30)
-    ok = [(left - 5, left + 5, y, 30.0) for y in (20, 21, 23, 24)]
-    ok += [(right - 4, right + 4, y, 30.0) for y in (20, 21, 23, 24)]
-    assert not hero_problems(ok)
-    assert hero_problems([(94.47, 104.9, 20, 109.6)] + ok[1:])  # 97.3% flush left, not centred
 
 
 # --- review M4: vertical rhythm inside cards ------------------------------------------------------
@@ -960,15 +901,23 @@ def body_baselines(pdf: Path = PDF) -> list[tuple[float, float, int, str]]:
     return out
 
 
-def pitch_problems(cs: list[Rect], lines: list, tol: float = 0.05) -> list[str]:  # M3-4
+def pitch_problems(
+    cs: list[Rect], lines: list, tol: float = 0.05, tables: list[Rect] = ()
+) -> list[str]:  # M3-4
     """Consecutive body lines starting at one x in a card are 1.30 apart, +- 0.05. 1.55 is allowed
     only at a real break: the lower line starts a list item (a bullet or a number), or the upper
     line ends a sentence and is shorter than 95% of the text width. 2.0 or more is a display or a
-    block between them."""
+    block between them. Table rows (inside a booktabs span) keep the table's own row spacing."""
     out = []
     for c in cs:
         mine = sorted(
-            (ln for ln in lines if c[0] <= ln[0] < c[2] and c[1] <= ln[1] < c[3]),
+            (
+                ln
+                for ln in lines
+                if c[0] <= ln[0] < c[2]
+                and c[1] <= ln[1] < c[3]
+                and not any(t[0] - 0.1 <= ln[0] <= t[2] and t[1] <= ln[1] <= t[3] for t in tables)
+            ),
             key=lambda ln: ln[1],
         )
         for a, b in zip(mine, mine[1:]):
@@ -1058,7 +1007,7 @@ def test_figure_slot_void() -> None:
 
 
 def test_line_pitch() -> None:
-    assert pitch_problems(cards(), body_baselines()) == []
+    assert pitch_problems(cards(), body_baselines(), tables=table_spans()) == []
 
 
 def test_no_one_word_last_lines() -> None:
