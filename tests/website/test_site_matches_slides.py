@@ -211,6 +211,7 @@ def tex_prose(s: str) -> str:
     s = drop_command(s, "href", keep_arg=1)
     for cmd in ("texttt", "emph", "textbf", "textit"):
         s = drop_command(s, cmd, keep_arg=0)
+    s = s.replace(r"\_", "_")  # an escaped underscore in a repo name
     s = re.sub(r"\(slides? \d+\)", " ", s)
     s = re.sub(
         r"\\(Large|large|scriptsize|tiny|small|boldmath|centering|raggedright|par|medskip"
@@ -599,8 +600,8 @@ def test_page_follows_the_deck() -> None:
 def test_every_slide_and_section_is_read() -> None:
     p = parse_page(PAGE)
     frames = deck_frames(DECK)
-    assert len(frames) == 14 and sum(len(f.items) for f in frames) == 44
-    assert sum(len(s.items) for s in p.sections if s.title not in PAGE_ONLY) == 44
+    assert len(frames) == 14 and sum(len(f.items) for f in frames) == 47
+    assert sum(len(s.items) for s in p.sections if s.title not in PAGE_ONLY) == 47
     assert len(deck_references(DECK)) == 15 and len(p.cites) == 25
     assert p.authors == deck_authors(DECK) and len(p.authors) == 5
     assert {"images/neurips.svg", "slides/tpp_neurips2026_slides.pdf"} <= _site_files(REPO)
