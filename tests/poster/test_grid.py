@@ -563,7 +563,7 @@ def test_footer_on_the_grid() -> None:
 
 
 def logo_boxes(png) -> tuple[tuple[float, ...], tuple[float, ...]]:
-    """Ink boxes (x0, x1, y0, y1, cm) of the two header logo groups: left of 27 cm and right of 113 (the authors line spans 29-112)."""
+    """Ink boxes (x0, x1, y0, y1, cm) of the two header logo groups: left of 27 cm and right of 113 (the authors line spans 29-112); SU group left, NeurIPS + QR right."""
     import numpy as np
 
     px = 2.54 / 100
