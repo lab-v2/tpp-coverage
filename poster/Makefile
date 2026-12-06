@@ -2,7 +2,7 @@
 # project page, then latexmk with xelatex into build/; only the final PDF is copied next to the source.
 # Every PDF build re-renders the PNGs (`make png` alone does too): the virtual poster (2880 px high) and the thumbnail (320 px wide) into build/.
 URL := https://lab-v2.github.io/tpp-coverage/
-LOGOS := build/assets/neurips.pdf build/assets/syracuse_ai_institute.pdf
+LOGOS := build/assets/neurips.pdf build/assets/syracuse_ai_institute.pdf build/assets/syracuse_university_seal.pdf
 NAME := tpp_neurips2026_poster
 # Absolute search paths: xdvipdfmx runs inside build/, so a relative image path would not resolve;
 # the generated logos and QR code sit in build/assets/, out of reach of xelatex's own build/ lookup.
