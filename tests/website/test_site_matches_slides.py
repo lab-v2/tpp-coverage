@@ -455,9 +455,9 @@ def problems(deck: str, page: str, repo: Path = REPO) -> list[str]:
         out += [f"{label}: author name {bad!r}" for bad in WRONG_NAME.findall(text)]
     p = parse_page(page)
 
-    # Syracuse appears through its AI Institute logo only, never its plain one.
+    # Syracuse appears through its AI Institute logo and its seal (owner, 2026-12-06), never the plain wordmark.
     for label, text in (("deck", deck), ("page", page)):
-        if "syracuse_university" in text:
+        if re.search(r"syracuse_university(?!_seal)", text):
             out.append(f"{label}: plain Syracuse University logo; use the AI Institute's")
 
     # The header places each logo above or below the title as the deck's title slide does.
@@ -638,8 +638,8 @@ PLANTED = [
     ),
     (
         "fake reference",
-        "</ol>",
-        '<li id="ref-fake">A. Nobody et al. A fake paper. arXiv:2601.00001, 2026.</li></ol>',
+        "PhysRevLett.104.060201</a></li>",
+        'PhysRevLett.104.060201</a></li><li id="ref-fake">A. Nobody et al. A fake paper. arXiv:2601.00001, 2026.</li>',
     ),
     (
         "reference swapped for a fake, same count",
@@ -708,8 +708,8 @@ PLANTED = [
     ),
     (
         "plain Syracuse logo added",
-        '<a href="https://instituteai.syracuse.edu/">',
-        '<a href="https://www.syracuse.edu/"><img src="images/syracuse_university.svg" alt="Syracuse University"></a><a href="https://instituteai.syracuse.edu/">',
+        '<a class="side" href="https://instituteai.syracuse.edu/">',
+        '<a href="https://www.syracuse.edu/"><img src="images/syracuse_university.svg" alt="Syracuse University"></a><a class="side" href="https://instituteai.syracuse.edu/">',
     ),
     ("venue logo shrunk", "width: 357px", "width: 120px"),
     ("venue logo stretched", "max-width: 80vw; height: auto;", "max-width: 80vw;"),

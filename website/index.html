@@ -14,13 +14,15 @@
     .title, .subtitle { font-family: 'Google Sans', sans-serif; }
     .publication-title { font-size: 2.4rem; }
     .author-block { display: inline-block; margin: 0 0.4rem; }
-    .logos img { height: 44px; margin: 0.5rem 1rem; vertical-align: middle; }
+    /* AI Institute | seal | Leibniz Lab: the two side logos share one width, so the row is symmetric about the seal. */
+    .logos { display: flex; justify-content: center; align-items: center; gap: 1.5rem; }
+    .logos .side img { width: 200px; max-width: 32vw; height: auto; display: block; }
+    .logos .seal img { width: 84px; max-width: 18vw; height: auto; display: block; }
     .button.is-dark { border-radius: 999px; margin: 0.25rem; }
     .content figure img { width: 480px; max-width: 100%; height: auto; border-radius: 6px; }
     .content figure { text-align: center; }
     pre, pre code { white-space: pre-wrap; word-break: break-word; }
     mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
-    .logos img { max-width: 40vw; }
     .venue-logo img { width: 357px; max-width: 80vw; height: auto; }
     footer.footer { padding: 2rem 1.5rem; }
   </style>
@@ -47,8 +49,9 @@
       </div>
       <p class="is-size-5 mt-2"><strong>NeurIPS 2026</strong> &middot; Sydney, Australia</p>
       <div class="logos mt-3">
-        <a href="https://instituteai.syracuse.edu/"><img src="images/syracuse_ai_institute.svg" alt="Syracuse University Institute for Artificial Intelligence"></a>
-        <a href="https://leibniz.syracuse.edu/"><img src="images/leibniz_lab.png" alt="Leibniz Lab"></a>
+        <a class="side" href="https://instituteai.syracuse.edu/"><img src="images/syracuse_ai_institute.svg" alt="Syracuse University Institute for Artificial Intelligence"></a>
+        <a class="seal" href="https://www.syracuse.edu/"><img src="images/syracuse_university_seal.svg" alt="Syracuse University seal"></a>
+        <a class="side" href="https://leibniz.syracuse.edu/"><img src="images/leibniz_lab.png" alt="Leibniz Lab"></a>
       </div>
       <div class="mt-4">
         <a class="button is-dark" href="https://neurips.cc/virtual/2026/loc/sydney/poster/149648">NeurIPS Entry</a>
@@ -56,6 +59,7 @@
         <a class="button is-dark" href="https://github.com/lab-v2/tpp-coverage">Code</a>
         <a class="button is-dark" href="https://huggingface.co/datasets/leibnitz-lab/colinear_scaling_models">Data</a>
         <a class="button is-dark" href="slides/tpp_neurips2026_slides.pdf">Slides</a>
+        <a class="button is-dark" href="poster/tpp_neurips2026_poster.pdf">Poster</a>
       </div>
     </div>
   </div>
@@ -196,7 +200,7 @@
     </ul>
 
     <h2 class="title is-3">References</h2>
-    <ol class="is-size-6">
+    <ul class="is-size-6">
       <li id="ref-cottier">B. Cottier et al. The rising costs of training frontier AI models. <a href="https://arxiv.org/abs/2405.21015">arXiv:2405.21015</a>, 2024.</li>
       <li id="ref-li">H. Li et al. Predictable Scale: Part I, Step Law. <a href="https://arxiv.org/abs/2503.04715">arXiv:2503.04715</a>, 2025.</li>
       <li id="ref-bergsma">S. Bergsma et al. Power Lines: scaling laws for weight decay and batch size in LLM pre-training. NeurIPS 2025. <a href="https://arxiv.org/abs/2505.13738">arXiv:2505.13738</a></li>
@@ -212,7 +216,7 @@
       <li id="ref-nocedal">J. Nocedal and S. J. Wright. Numerical Optimization. Springer, 2006. <a href="https://doi.org/10.1007/978-0-387-40065-5">doi:10.1007/978-0-387-40065-5</a></li>
       <li id="ref-transtrum2010">M. K. Transtrum, B. B. Machta and J. P. Sethna. Why are nonlinear fits to data so challenging? Phys. Rev. Lett. 104, 2010. <a href="https://doi.org/10.1103/PhysRevLett.104.060201">doi:10.1103/PhysRevLett.104.060201</a></li>
       <li id="ref-redpajama">M. Weber et al. RedPajama: an open dataset for training large language models. NeurIPS 2024. <a href="https://arxiv.org/abs/2411.12372">arXiv:2411.12372</a></li>
-    </ol>
+    </ul>
 
     <h2 class="title is-3">BibTeX</h2>
     <pre><code>@inproceedings{kricheli2026tpp,
