@@ -30,7 +30,7 @@
 % Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
 \newcommand{\tableStretch}{1.25}
 \newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
-\newcommand{\kappaStretch}{1.85} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\kappaStretch}{1.4} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
@@ -162,7 +162,7 @@
   \[ L(N, D) = A N^{-\alpha} + B D^{-\beta} + E \]
   is the Chinchilla law. With every model at $D = kN$ and $\beta = \alpha$, it becomes
   \[ L(N; \psi, \alpha, E) = \psi N^{-\alpha} + E, \qquad \psi := A + B k^{-\alpha}. \]
-  so the data fix only $\psi$, not $A$ and $B$; nearly so for a small gap $\varepsilon := |\alpha - \beta|$.
+  so the data fix only $\psi$, not $A$ and $B$; nearly so for small $\varepsilon := |\alpha - \beta|$.
 \end{card}\cardgap
 \begin{card}{How well a fit separates the two terms}
   \bodydisplays For the fit's residual Jacobian $J$,
@@ -176,7 +176,8 @@
   % columns) as one centred unit of one height, so their tops and bottoms align.
   \sbox{\kappatab}{\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{}}
     \toprule
-    Fitted law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ \\
+    & & $\mathrm{CI}_{0.95}(A) / \mathrm{CI}_{0.95}(\psi)$ & $\kappa_{A,B}$ \\
+    Law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ \\
     \midrule
     Chinchilla & 0.06 & 17 & 278 \\
     Kaplan & 0.20 & 5\textsuperscript{$\dagger$} & 25 \\
@@ -243,7 +244,7 @@
   residuals, held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   % The display is set at 44 pt inside the math, so the paragraph keeps the body's 1.30 cm leading.
   \[ \mbox{\Sthree$\displaystyle \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr] < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
-  \CO{} at $K \geq 2$ ratios: shown empirically (sufficient condition: Lemma~7).
+  \CO{} at $K \geq 2$ ratios: empirical (sufficient condition: Lemma~7).
 \end{card}\cardgap
 \begin{card}{The threshold on published designs}
   \opencorr{\tunePublished}
@@ -271,7 +272,7 @@
   \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
     \item \textbf{A fixed TPP ratio} is a recipe for training one model, not for fitting a scaling~law.
-    \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia the compute-optimal sizes differ:
+    \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia, compute-optimal sizes differ:
     \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
   \end{itemize}\vskip\tuneTakeawaysListEnd
   \textbf{Limitations:} 5.04-76.5M parameters, one architecture, English text, pre-training loss.
