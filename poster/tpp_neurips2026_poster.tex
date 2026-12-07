@@ -30,7 +30,7 @@
 % Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
 \newcommand{\tableStretch}{1.25}
 \newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
-\newcommand{\kappaStretch}{1.9} % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\kappaStretch}{1.27} % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
@@ -171,11 +171,13 @@
 \end{card}\cardgap
 \begin{card}{One fixed ratio gives an ill-conditioned fit}
   \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, $\geq 5$ sizes; for Kaplan the CI ratio is a lower bound):\par\smallskip
-  % The result as one centred table: each column header states its rate, the values under it.
+  % The result as one centred table: each quantity heads its rate column, the values under both.
   {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{}}
     \toprule
-    Law & $\varepsilon$ & $\kappa_{A,B} = \Theta(\varepsilon^{-2})$
-      & $\mathrm{CI}_{0.95}(A) / \mathrm{CI}_{0.95}(\psi) = \Omega(\varepsilon^{-1})$ \\
+    & & $\kappa_{A,B} = \Theta(\varepsilon^{-2})$
+      & $\mathrm{CI}_{0.95}(A) / \mathrm{CI}_{0.95}(\psi) = \Omega(\varepsilon^{-1})$ \\[0.25cm]
+    \cmidrule(lr){3-3}\cmidrule(lr){4-4}
+    Law & $\varepsilon$ & $\varepsilon^{-2}$ & $\varepsilon^{-1}$ \\
     \midrule
     Chinchilla & 0.06 & 278 & 17 \\
     Kaplan & 0.20 & 25 & 5 \\
