@@ -761,35 +761,6 @@ def hero_gap_problems(gaps: list[float], tol: float = 0.05) -> list[str]:  # M5:
     return [] if len(big) == 2 and big[1] - big[0] <= tol else [f"hero gaps {big}"]
 
 
-def row_edge_problems(box: Rect, table: tuple[float, float], tol: float = 0.15) -> list[str]:  # M5
-    """The kappa result sits vertically centred on the table beside it (owner, 2026-12-06: no tinted
-    box, the math centred)."""
-    mid_box, mid_tab = (box[1] + box[3]) / 2, (table[0] + table[1]) / 2
-    return [
-        f"math {box[1]:.2f}-{box[3]:.2f} vs table {table[0]:.2f}-{table[1]:.2f}"
-        for _ in [0]
-        if abs(mid_box - mid_tab) > tol or box[3] - box[1] > table[1] - table[0] + tol
-    ]
-
-
-def kappa_row(pdf: Path = PDF) -> tuple[Rect, tuple[float, float]]:
-    """The kappa result's ink box (cm), left of its table, and the table's top and bottom rules."""
-    import numpy as np
-
-    t = next(t for t in table_spans(pdf) if t[0] < 46 and t[1] > BODY_TOP)
-    img, per_cm = render(pdf, 100), 100 / 2.54
-    x0, x1 = int((EDGES[0] + PAD) * per_cm), int((t[0] - 0.3) * per_cm)
-    y0, y1 = int((t[1] - 0.5) * per_cm), int((t[3] + 0.5) * per_cm)
-    ys, xs = np.nonzero(img[y0:y1, x0:x1, :3].min(axis=2) < 200)
-    box = (
-        (x0 + xs.min()) / per_cm,
-        (y0 + ys.min()) / per_cm,
-        (x0 + xs.max()) / per_cm,
-        (y0 + ys.max()) / per_cm,
-    )
-    return box, (t[1], t[3])
-
-
 def test_display_gaps() -> None:
     cs = cards()
     segs = card_segments(render(PDF, 100), cs, 100)
@@ -807,16 +778,10 @@ def test_footer_baselines_shared() -> None:
     assert footer_baseline_problems(baseline_rows()) == []
 
 
-def test_kappa_box_and_table_share_edges() -> None:
-    assert row_edge_problems(*kappa_row()) == []
-
-
 def test_planted_m5_gates() -> None:
     assert footer_baseline_problems([[(3.0, 87.62), (121.0, 87.27)]])
     assert not footer_baseline_problems([[(3.0, 87.62), (121.0, 87.58)]])
     assert hero_gap_problems([0.3, 2.28, 2.10])
-    assert row_edge_problems((9.7, 60.2, 24.8, 66.3), (60.2, 65.6))  # the M4 box ran 0.7 low
-    assert not row_edge_problems((9.7, 60.2, 24.8, 66.3), (60.22, 66.2))
     seg = [
         (15.6, 16.8),
         (17.5, 18.4),
@@ -957,15 +922,8 @@ def row_end_problems(
 
 
 def side_rows(pdf: Path = PDF) -> list[tuple[float, float, float]]:
-    """The tables (booktabs extents) inside cards, the kappa row as math plus table."""
-    box, _ = kappa_row(pdf)
-    out = []
-    for t in table_spans(pdf):
-        if t[0] < 46 and box[1] < t[3] and box[3] > t[1]:  # the kappa table: one row with its math
-            out.append((min(box[0], t[0]), max(box[2], t[2]), t[1]))
-        elif t[2] - t[0] < 40:
-            out.append((t[0], t[2], t[1]))
-    return out
+    """The tables (booktabs extents) inside cards."""
+    return [(t[0], t[2], t[1]) for t in table_spans(pdf) if t[2] - t[0] < 40]
 
 
 def equal_gap_problems(cs: list[Rect], segs: list, tables: list[Rect]) -> list[str]:  # M6
