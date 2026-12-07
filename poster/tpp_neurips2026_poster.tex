@@ -18,7 +18,6 @@
 % starts with that element's own skip; \opencorr{<offset>} takes it back.
 \newcommand{\tuneDesigns}{-0.42cm}       % CO and NC designs: itemize topsep
 \newcommand{\tuneLaw}{-1.41cm}           % The law and one ray: the opening display's skip
-\newcommand{\tuneGaussNewton}{-1.26cm}   % Gauss-Newton conditioning: the opening display's skip
 \newcommand{\tunePublished}{0.19cm}      % The threshold on published designs: the table's top rule
 \newcommand{\tuneRecipe}{-0.49cm}        % Design recipe: enumerate topsep
 \newcommand{\tuneTakeaways}{-0.47cm}     % Takeaways: itemize topsep
@@ -28,10 +27,10 @@
 \newcommand{\tuneTakeawaysListEnd}{-0.48cm} % Takeaways: itemize end to Limitations
 % Display gaps (gate: display ink 0.50 +- 0.15 from its neighbours).
 \newcommand{\tuneBodyDisplays}{-0.25cm}  % body-size displays sit on the line grid (The law and one ray)
-\newcommand{\tuneGaussNewtonBelow}{-0.16cm} % Gauss-Newton: the display's second line is on the grid
 % Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
 \newcommand{\tableStretch}{1.25}
-\newcommand{\kappaStretch}{1.45} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
+\newcommand{\kappaStretch}{1.85} % the kappa table (C1): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
@@ -146,64 +145,61 @@
 \begin{minipage}[t][\bodyheight][t]{\colw}
 \setbox\colstack=\vbox{\hsize=\colw\linewidth=\colw
 \begin{alertcard}{TL;DR}
-  Fixed tokens-per-parameter (TPP) ratios $D = kN$ make scaling-law fits ill-conditioned when the
-  $N$- and $D$-exponents are close. Covering the $(N, D)$ plane fixes it: \NC{} beats \CO{} on held-out
-  runs in \textcolor{accent}{\textbf{97.3\%}}.
+  A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$. Training all
+  models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot separate the effects of $N$ and
+  $D$ when the two exponents are close. Choosing $N$ and $D$ independently predicts held-out models
+  better in \textcolor{accent}{\textbf{97.3\%}} of comparisons.
 \end{alertcard}\cardgap
 \begin{card}{\CO{} (collinear) and \NC{} (non-collinear) designs}
   \opencorr{\tuneDesigns}
   \begin{itemize}
-    \item \textbf{\CO{}:} every run at $D = kN$, 12 ratios from $k = 1$ to $5$: a fan of rays.
-    \item \textbf{\NC{}:} the 10 smallest sizes crossed with 12 dataset sizes, so $k = D/N$ varies freely; both are scored on the same held-out runs.
+    \item \textbf{\CO{}:} $D = kN$ for one of a few fixed $k$: lines through the origin of the $(N, D)$ plane.
+    \item \textbf{\NC{}:} $N$ and $D$ chosen independently, so $k$ varies between models.
   \end{itemize}
 \end{card}\cardgap
-\begin{card}{The law and one ray}
+\begin{card}{The scaling law at one fixed ratio}
   \opencorr{\tuneLaw}\bodydisplays
   \[ L(N, D) = A N^{-\alpha} + B D^{-\beta} + E \]
-  On a ray $D = kN$ with $\beta = \alpha$, the reduced model is
+  is the Chinchilla law. With every model at $D = kN$ and $\beta = \alpha$, it becomes
   \[ L(N; \psi, \alpha, E) = \psi N^{-\alpha} + E, \qquad \psi := A + B k^{-\alpha}. \]
-  One ray pins down $\psi$, not $A$ and $B$: a ``sloppy'' model. Gap $\varepsilon := |\alpha - \beta|$.
+  so the data fix only $\psi$, not $A$ and $B$; nearly so for a small gap $\varepsilon := |\alpha - \beta|$.
 \end{card}\cardgap
-\begin{card}{Gauss-Newton conditioning}
-  \opencorr{\tuneGaussNewton}\belowdisplayskip=\dimexpr\dispskip+\tuneGaussNewtonBelow\relax \belowdisplayshortskip=\belowdisplayskip% its second line sits on the line grid
-  \[ \begin{gathered} S(\symbf{\theta}) = \tfrac{1}{2} \lVert \symbfup{r}(\symbf{\theta}) \rVert^2, \quad
-     J_{ij} = \frac{\partial r_i}{\partial \theta_j} \\[0.4cm]
-     (J^\top J)\, \Delta\symbf{\theta} = -J^\top \symbfup{r} \end{gathered} \]
-  % (One display of two lines, the normal equations on the second: C1 is full, and two stacked
-  % displays would put both their skips between them.)
-  Scale pair: $\kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$. On a ray, up to sign, $j_A = N^{-\alpha}$ and
-  $j_B = k^{-\beta} N^{-\beta}$: nearly parallel for small $\varepsilon$.
+\begin{card}{How well a fit separates the two terms}
+  \bodydisplays For the fit's residual Jacobian $J$,
+  \[ \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr) \]
+  measures how far $A$ and $B$ can move without changing the fit. At one ratio, their columns of $J$
+  are nearly parallel.
 \end{card}\cardgap
-\begin{card}{One ray is ill-conditioned}
-  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} On one ray, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, at least 5 sizes; \textsuperscript{$\dagger$}Schur floor):\par\smallskip
-  % The kappa result (44 pt) in its box and the table as one centred unit of one height, so their
-  % tops and bottoms align; one aligned pair of "=".
-  \sbox{\kappatab}{\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.0em}}r@{\hspace{1.0em}}r@{\hspace{1.0em}}r@{}}
+\begin{card}{One fixed ratio gives an ill-conditioned fit}
+  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, $\geq 5$ sizes; \textsuperscript{$\dagger$}Schur lower bound):\par\smallskip
+  % The kappa result (44 pt, each line centred, no tint) and the table (headers centred over their
+  % columns) as one centred unit of one height, so their tops and bottoms align.
+  \sbox{\kappatab}{\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{}}
     \toprule
-    Law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ \\
+    Fitted law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ \\
     \midrule
     Chinchilla & 0.06 & 17 & 278 \\
     Kaplan & 0.20 & 5\textsuperscript{$\dagger$} & 25 \\
     \bottomrule
   \end{tabular}}%
-  \sbox{\kappaeq}{\Sthree$\displaystyle \begin{aligned} \kappa_{A,B} &= \Theta(\varepsilon^{-2}) \\
-       \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} &= \Omega(\varepsilon^{-1}) \end{aligned}$}%
+  \sbox{\kappaeq}{\Sthree$\displaystyle \begin{gathered} \kappa_{A,B} = \Theta(\varepsilon^{-2}) \\[0.3cm]
+       \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}) \end{gathered}$}%
   % One height for both: the table's, top rule to bottom rule.
   \setlength{\kappah}{\dimexpr\ht\kappatab+\dp\kappatab\relax}%
   \par\smallskip{\centering\setlength{\fboxsep}{0pt}%
-  \colorbox{lightblue}{\parbox[c][\kappah][c]{\dimexpr\wd\kappaeq+2.4cm\relax}{\centering\usebox{\kappaeq}}}\hspace{2cm}%
+  \parbox[c][\kappah][c]{\wd\kappaeq}{\centering\usebox{\kappaeq}}\hspace{3cm}%
   \parbox[c][\kappah][s]{\wd\kappatab}{\vfill\raisebox{\dp\kappatab}{\usebox{\kappatab}}}\par}% depth lifted so the bottom rule is the box bottom
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
 \begin{alertcard}[last]{TPP-diversity threshold}
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax \belowdisplayshortskip=\belowdisplayskip
-  \statement{Proposition 1} Chinchilla and unsaturated repeated-data (Kaplan, Droppo-Elibol: a heuristic).
-  To leading order, $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ whenever
+  \statement{Proposition 1} With $K$ ratios $k_\ell$ and effective token exponent $\beta_{\mathrm{eff}}$,
+  $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ to leading order when (Kaplan, Droppo-Elibol: a heuristic)
   % The threshold, the poster's central formula, at the display size (44 pt).
   \[ \mbox{\Sthree$\displaystyle \underbrace{\frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}}
      - \Bigl( \frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-\beta_{\mathrm{eff}}} \Bigr)^{2}}_{V_K}
      \;\geq\;
      \underbrace{\frac{\bigl( K + \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}} \bigr)^{2}}{K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
-  One ray never passes: $V_1 = 0 < \tau_1$.
+  One ratio never passes: $V_1 = 0 < \tau_1$.
 \end{alertcard}
 \end{minipage}
 \end{textblock*}
@@ -212,10 +208,10 @@
 % and set at scale 1 (its text is the poster's 23.9 and 29.9 pt).
 \begin{textblock*}{\colw}(48.333cm,15.2cm)
 \begin{minipage}[t][\bodyheight][t]{\colw}
-\begin{card}[height=\bodyheight, foot]{Kaplan law on RedPajama, first epoch}
+\begin{card}[height=\bodyheight, foot]{Kaplan's law fitted on RedPajama, first epoch}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
-  {\Sfive Paper Fig. 1a (top) and 1c (bottom). Top: fitted surface $\hat{L}(N, D; \symbf{\theta})$, holdout points. Bottom: induced isoFLOP curves, coloured by compute $C$ (CO dashed, NC solid). Seed 0: \CO{} $R^2 = 0.51$, \NC{} $R^2 = 0.91$; for Kaplan this error is bias, not conditioning.\par}
+  {\Sfive Top (Fig. 1a): fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models. Bottom (Fig. 1c): isoFLOP curves coloured by compute $C$ (CO dashed, NC solid). Held-out $R^2$, seed 0: \CO{} 0.51, \NC{} 0.91; the \CO{} error here comes from bias, not conditioning.\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
@@ -230,9 +226,8 @@
   % Results at body size in a table, as the reference NeurIPS 2025 posters state them; C3's spare
   % height goes equally above and below the table.
   \opencorr{\tuneMainResult}
-  On the unified holdout, \NC{} wins the seed-paired comparison against \CO{} (4 laws, 5 corpora,
-  $\sim$1,900 LLaMA-style models of 5.04-76.5M parameters):\par\vskip\dimexpr\herobase+\herogap\relax
-  {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrr@{}}
+  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set; \NC{} wins (seed-paired):\par\vskip\dimexpr\herobase+\herogap\relax
+  {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
     \toprule
     Training & \NC{} wins & 95\% CI \\
     \midrule
@@ -240,16 +235,15 @@
     BF16, Wikipedia & 98.7\% (296 of 300) & [96.6\%, 99.5\%] \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
-  Unified-holdout $R^2$ rises from 0.837 (\CO{}) to 0.932 (\NC{}). Below the threshold, \NC{} beats
-  budget-matched \CO{} subsets in 68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan) of pairs.
+  Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}). At equal compute, \NC{} beats \CO{} subsets below the
+  threshold in 68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan).
 \end{alertcard}\cardgap
 \begin{card}{Holdout prediction}
-  \statement{Theorem 1} Any law of Table 2 (repeated-data unsaturated), i.i.d.\ Gaussian residuals of
-  variance $\sigma^2$; \CO{} on one ray, \NC{} with dense $(N, D)$ coverage, both with full-rank Jacobians
-  (\NC{}'s also at $\varepsilon = 0$); $H$ with off-ratio points. At leading order in $\sigma$, \mbox{as $\varepsilon \to 0$:}
+  \statement{Theorem 1} At leading order as $\varepsilon \to 0$, for any of the four laws, i.i.d.\ Gaussian
+  residuals, held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   % The display is set at 44 pt inside the math, so the paragraph keeps the body's 1.30 cm leading.
   \[ \mbox{\Sthree$\displaystyle \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr] < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
-  For $K \geq 2$ the ordering is shown empirically; the paper's Lemma 7 gives a sufficient~margin.
+  \CO{} at $K \geq 2$ ratios: shown empirically (sufficient condition: Lemma~7).
 \end{card}\cardgap
 \begin{card}{The threshold on published designs}
   \opencorr{\tunePublished}
@@ -262,24 +256,25 @@
     Magnusson et al.\ (2025) & 1 & 1 & 0.00 \\
     \bottomrule
   \end{tabular}\par}
-  At $\kappa_{\mathrm{target}} = 100$: 11 of 24 pass ($\geq 1$), 13 fail (all 6 collinear); our \CO{} fan: 0.40.
+  At $\kappa_{\mathrm{target}} = 100$, 11 of 24 designs pass, no single-ratio one; our \CO{}: 0.40.
 \end{card}\cardgap
 \begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
-    \item Pick $k_1$ and the minimum spread $R$ at $\kappa_{\mathrm{target}} = 100$.
-    \item Train on the two end ratios, runs split evenly, log-uniform \mbox{in $N$.}
+    \item Choose $k_1$ and the smallest passing spread $R$ ($\kappa_{\mathrm{target}} = 100$).
+    \item Train half the models at $k_1$, half at $R k_1$, $N$ log-uniform.
     \item Check the exact $\kappa_{A,B}$ before training.
   \end{enumerate}\vskip\tuneRecipeListEnd
   $k \in \{20, 400\}$: $V_2 / \tau_2 = 1.22$, passes; $\{20, 100\}$: 0.48, fails.
 \end{card}\cardgap
 \begin{alertcard}{Takeaways}
-  \opencorr{\tuneTakeaways}
+  \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
-    \item \textbf{A fixed TPP ratio} prescribes how to train one model, not how to estimate a scaling~law.
-    \item \textbf{On one ray}, report $\psi$, not separate model and data contributions. On Wikipedia, \CO{} and \NC{} Chinchilla fits imply $N^* \propto C^{0.36}$ and $N^* \propto C^{0.68}$.
+    \item \textbf{A fixed TPP ratio} is a recipe for training one model, not for fitting a scaling~law.
+    \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia the compute-optimal sizes differ:
+    \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
   \end{itemize}\vskip\tuneTakeawaysListEnd
-  \textbf{Limitations:} 5.04-76.5M parameters, one LLaMA-style architecture, English text, pre-training loss.
+  \textbf{Limitations:} 5.04-76.5M parameters, one architecture, English text, pre-training loss.
 \end{alertcard}
 }%
 \setlength{\herogap}{0pt}\setbox\colstack=\vbox{\hsize=\colw\linewidth=\colw\Cthreecards}%

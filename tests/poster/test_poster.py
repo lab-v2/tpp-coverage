@@ -616,7 +616,7 @@ def body_size_problems(lines: list) -> list[str]:
         f"{ln[6][:30]!r} at {ln[4]:.1f} pt"
         for ln in lines
         if len(ln[6].split()) >= 4
-        and not ln[5].startswith("Cm")
+        and not ln[5].startswith(("Cm", "LatinModernMath"))  # displays are math, not running text
         and min(abs(ln[4] - BODY_PT), abs(ln[4] - CAPTION_PT)) > 0.5
         and ln[4] < 40  # titles, the header and the hero numbers are not running text
     ]
@@ -637,7 +637,7 @@ def test_one_body_size() -> None:
 
 def test_planted_off_size_text() -> None:
     lines = grid.text_lines()
-    i = next(k for k, ln in enumerate(lines) if ln[6].startswith("Fixed"))
+    i = next(k for k, ln in enumerate(lines) if ln[6].startswith("A scaling law predicts"))
     bigger = lines[:i] + [(*lines[i][:4], 34.5, *lines[i][5:])] + lines[i + 1 :]
     assert body_size_problems(bigger)
 

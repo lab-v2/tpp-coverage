@@ -762,26 +762,31 @@ def hero_gap_problems(gaps: list[float], tol: float = 0.05) -> list[str]:  # M5:
 
 
 def row_edge_problems(box: Rect, table: tuple[float, float], tol: float = 0.15) -> list[str]:  # M5
-    """A box and the table beside it share their top and bottom."""
+    """The kappa result sits vertically centred on the table beside it (owner, 2026-12-06: no tinted
+    box, the math centred)."""
+    mid_box, mid_tab = (box[1] + box[3]) / 2, (table[0] + table[1]) / 2
     return [
-        f"box {box[1]:.2f}-{box[3]:.2f} vs table {table[0]:.2f}-{table[1]:.2f}"
+        f"math {box[1]:.2f}-{box[3]:.2f} vs table {table[0]:.2f}-{table[1]:.2f}"
         for _ in [0]
-        if abs(box[1] - table[0]) > tol or abs(box[3] - table[1]) > tol
+        if abs(mid_box - mid_tab) > tol or box[3] - box[1] > table[1] - table[0] + tol
     ]
 
 
 def kappa_row(pdf: Path = PDF) -> tuple[Rect, tuple[float, float]]:
-    """The kappa box fill and its table's top and bottom rules (cm)."""
-    page = fitz.open(pdf)[0]
-    box = next(
-        tuple(v * CM for v in (d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1))
-        for d in page.get_drawings()
-        if d.get("fill")
-        and abs(d["fill"][2] - 1.0) < 0.01
-        and 5 < d["rect"].width * CM < 20
-        and d["rect"].x0 * CM < 46
-    )
+    """The kappa result's ink box (cm), left of its table, and the table's top and bottom rules."""
+    import numpy as np
+
     t = next(t for t in table_spans(pdf) if t[0] < 46 and t[1] > BODY_TOP)
+    img, per_cm = render(pdf, 100), 100 / 2.54
+    x0, x1 = int((EDGES[0] + PAD) * per_cm), int((t[0] - 0.3) * per_cm)
+    y0, y1 = int((t[1] - 0.5) * per_cm), int((t[3] + 0.5) * per_cm)
+    ys, xs = np.nonzero(img[y0:y1, x0:x1, :3].min(axis=2) < 200)
+    box = (
+        (x0 + xs.min()) / per_cm,
+        (y0 + ys.min()) / per_cm,
+        (x0 + xs.max()) / per_cm,
+        (y0 + ys.max()) / per_cm,
+    )
     return box, (t[1], t[3])
 
 
@@ -952,11 +957,11 @@ def row_end_problems(
 
 
 def side_rows(pdf: Path = PDF) -> list[tuple[float, float, float]]:
-    """The tables (booktabs extents) inside cards, the kappa row as box plus table."""
+    """The tables (booktabs extents) inside cards, the kappa row as math plus table."""
     box, _ = kappa_row(pdf)
     out = []
     for t in table_spans(pdf):
-        if t[0] < 46 and abs(t[1] - box[1]) < 1.0:  # the kappa table: one row with its box
+        if t[0] < 46 and box[1] < t[3] and box[3] > t[1]:  # the kappa table: one row with its math
             out.append((min(box[0], t[0]), max(box[2], t[2]), t[1]))
         elif t[2] - t[0] < 40:
             out.append((t[0], t[2], t[1]))
