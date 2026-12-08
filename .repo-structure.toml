@@ -1,0 +1,6 @@
+# Exemptions from the repo-structure rules, each with its reason.
+
+[[exempt]]
+rule = "mixed-dir"
+path = "images/badges/rendered"
+reason = "One component: the README's shields.io badge renders, one SVG per badge, all written by images/badges/fetch.sh; splitting them would only split one generated set."

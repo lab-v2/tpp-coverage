@@ -8,6 +8,7 @@
 <a href="https://huggingface.co/datasets/leibnitz-lab/colinear_scaling_models"><img alt="Data on HuggingFace" src="images/badges/rendered/huggingface.svg"></a>
 <a href="LICENSE"><img alt="License: GPL-2.0" src="images/badges/rendered/license.svg"></a>
 <a href="https://www.python.org/"><img alt="Python 3.10" src="images/badges/rendered/python.svg"></a>
+<a href="https://pytorch.org/"><img alt="PyTorch 2.5.1" src="images/badges/rendered/pytorch.svg"></a>
 <a href="https://docs.astral.sh/uv/"><img alt="uv" src="images/badges/rendered/uv.svg"></a>
 <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="images/badges/rendered/ruff.svg"></a>
 </p>
