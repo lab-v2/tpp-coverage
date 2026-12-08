@@ -360,9 +360,17 @@ def short_line_problems(cs: list[Rect], lines: list[Line]) -> list[str]:  # R8
 MARKER = ("\u2022", "1.", "2.", "3.")
 
 
+def centred_text_card(c: Rect) -> bool:
+    """The TL;DR card (C1's first), whose text is centred (owner, 2026-12-07): its lines start
+    away from the text edge and are not displays."""
+    return abs(c[0] - EDGES[0]) < 0.05 and c[1] < BODY_TOP + 0.1
+
+
 def inset_problems(cs: list[Rect], lines: list[Line], tol: float = 0.10) -> list[str]:  # R9
     out = []
     for c in cs:
+        if centred_text_card(c):
+            continue
         mine = [ln for ln in lines if inside(ln, c) and not ln[5].startswith("Cm")]
         lists = any(ln[6].startswith(MARKER) for ln in mine)
         for ln in mine:
@@ -460,7 +468,9 @@ def test_planted_r_gates() -> None:
     assert not all_size_problems([29.9, 20.9, 16.7])
     assert short_line_problems([card], [line(3.8, 20.0, 1.2, "N.")])  # R8
     assert not short_line_problems([card], [line(3.8, 20.0, 4.0, "of pairs.")])
-    assert inset_problems([card], [line(4.15, 20.0, 20, "For K")])  # R9
+    lower = (3.0, 30.0, 46.33, 50.0)  # not the TL;DR card, whose centred text is exempt
+    assert inset_problems([lower], [line(4.15, 35.0, 20, "For K")])  # R9
+    assert not inset_problems([card], [line(4.15, 20.0, 20, "For K")])  # the centred TL;DR card
     blank = np.full((int(90 * 100 / 2.54), int(140 * 100 / 2.54), 3), 255, dtype=np.uint8)
     blank[int(89.5 * 100 / 2.54), 500:600] = 0  # footer ink 0.5 cm from the trim
     blank[int(2 * 100 / 2.54) : int(12.8 * 100 / 2.54), 4000:4100] = 0  # header hugging the rule
@@ -693,6 +703,8 @@ def display_rows(card: Rect, lines: list[Line], tables: list[Rect] = ()) -> list
     """Centre y of each display: a row of lines centred on the card, away from its text edge,
     that is neither the title (the first row) nor a table row (a table holds 3 or more rows of
     several lines in one x-range)."""
+    if centred_text_card(card):
+        return []
     mine = sorted((ln for ln in lines if inside(ln, card)), key=lambda ln: ln[1])
     rows: list[list[Line]] = []
     for ln in mine:
@@ -797,15 +809,15 @@ def test_planted_m5_gates() -> None:
     assert not footer_baseline_problems([[(3.0, 87.62), (121.0, 87.58)]])
     assert hero_gap_problems([0.3, 2.28, 2.10])
     seg = [
-        (15.6, 16.8),
-        (17.5, 18.4),
-        (19.9, 21.0),
-        (21.3, 22.0),
-    ]  # a display 1.5 cm below its text
-    card = (3.0, 15.2, 46.33, 23.0)
+        (35.6, 36.8),
+        (37.5, 38.4),
+        (39.9, 41.0),
+        (41.3, 42.0),
+    ]  # a display 1.5 cm below its text (in a card below the TL;DR card, which is exempt)
+    card = (3.0, 35.2, 46.33, 43.0)
     disp = [
-        (10.0, 15.6, 30.0, 16.8, 43.8, "LMRoman10-Bold", "Title"),
-        (14.67, 19.9, 34.67, 21.0, 29.9, "LatinModernMath-Regular", "x"),
+        (10.0, 35.6, 30.0, 36.8, 43.8, "LMRoman10-Bold", "Title"),
+        (14.67, 39.9, 34.67, 41.0, 29.9, "LatinModernMath-Regular", "x"),
     ]
     assert display_gap_problems([card], disp, [seg])
 
