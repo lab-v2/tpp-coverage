@@ -663,7 +663,7 @@ def test_one_body_size() -> None:
 
 def test_planted_off_size_text() -> None:
     lines = grid.text_lines()
-    i = next(k for k, ln in enumerate(lines) if ln[6].startswith("A scaling law predicts"))
+    i = next(k for k, ln in enumerate(lines) if "Scaling law:" in ln[6])
     bigger = lines[:i] + [(*lines[i][:4], 34.5, *lines[i][5:])] + lines[i + 1 :]
     assert body_size_problems(bigger)
 
