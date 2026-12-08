@@ -17,6 +17,7 @@ neurips $S/badge/NeurIPS-2026-6f42c1.svg?logo=data:image/png;base64,$mark
 huggingface $S/badge/data-HuggingFace-ffcc4d.svg?logo=huggingface
 license $S/badge/license-GPL--2.0-blue.svg?logo=gnu&logoColor=white
 python $S/badge/python-3.10-blue.svg?logo=python&logoColor=white
+pytorch $S/badge/PyTorch-2.5.1-ee4c2c.svg?logo=pytorch&logoColor=white
 uv $S/badge/managed%20with-uv-261230.svg?logo=uv&logoColor=white
 ruff $S/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json
 LIST

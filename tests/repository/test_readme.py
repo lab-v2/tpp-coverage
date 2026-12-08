@@ -123,7 +123,7 @@ def badges_without_logo(readme: str, repo=REPO) -> list[str]:
 
 
 def test_every_badge_has_a_logo() -> None:
-    assert len(re.findall(r'src="images/badges/', README)) == 8, "expected the 8 local badges"
+    assert len(re.findall(r'src="images/badges/', README)) == 9, "expected the 9 local badges"
     assert badges_without_logo(README) == []
 
 
