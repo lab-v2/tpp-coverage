@@ -5,7 +5,8 @@ For a design with runs (N_i, D_i) and a Chinchilla-form law L = A N^-alpha + B D
 largest eigenvalue over its smallest. This is the exact value at the paper's own exponents; the
 threshold V_K >= tau_K of `classify.py` is its leading-order screen.
 
-Only designs with a rebuildable run list and a Chinchilla-form fit are here. Muennighoff et al.
+Only designs with a rebuildable run list and a Chinchilla-form fit are here; Tao et al. add a
+vocabulary term to that form, and the pair is their N and D terms. Muennighoff et al.
 release ratios without sizes, Magnusson et al. do not itemise their 14 sizes, and Kaplan et al.
 fit another form, so they have no row. Sardana et al. is left out on the owner's decision
 (2026-12-08): its pooled fit drifts with the ratio range, which that paper reads as the form
@@ -51,6 +52,15 @@ RUNS: dict[str, list[tuple[float, float]]] = {
     "besiroglu2024": _hoffmann(),
     "kumar2024": _cross((3e7, 6e7, 1.1e8, 2.2e8), (1.5e9, 3e9, 6e9, 1.3e10, 2.6e10)),
     "bhagia2025": _rays(dict.fromkeys(BHAGIA_SIZES, (20, 40, 100, 200))),
+    # Tao et al.: N is non-vocabulary parameters and D training characters (their Table 4).
+    "tao2024": [
+        (3.3e7, 4.3e9),
+        (8.5e7, 1.11e10),
+        (1.51e8, 1.96e10),
+        (3.02e8, 4.30e10),
+        (6.31e8, 1.016e11),
+        (1.13e9, 2.013e11),
+    ],
     "gadre2024": [(11e6, 220e6), (79e6, 1580e6), (154e6, 3080e6), (411e6, 8220e6), (11e6, 3520e6)],
 }
 
@@ -61,6 +71,7 @@ ALPHA = {
     "kumar2024": 0.4965,  # tied to beta
     "bhagia2025": 0.23,
     "gadre2024": 0.242,  # tied to beta
+    "tao2024": 0.447,  # alpha_1, tied to beta; the vocabulary term is left out of the pair
 }
 
 

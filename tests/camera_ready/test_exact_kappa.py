@@ -17,12 +17,25 @@ import exact_kappa  # noqa: E402
 
 # Poster row label, K, TPP range, V_K / tau_K and exact kappa_AB as the poster prints them.
 POSTER = {
+    "tao2024": ("Tao et al.\\ (2024)", 4, "130--178", "0.00", "$1.1 \\times 10^{5}$"),
     "bhagia2025": ("Bhagia et al.\\ (2025)", 4, "20--200", "0.47", "287"),
     "kumar2024": ("Kumar et al.\\ (2025)", 14, "6.8--867", "0.83", "219"),
     "gadre2024": ("Gadre et al.\\ (2025)", 2, "20--320", "1.06", "106"),
     "besiroglu2024": ("Besiroglu et al.\\ (2024)", 151, "0.036--341", "8.52", "56"),
     "hoffmann2022": ("Hoffmann et al.\\ (2022)", 151, "0.036--341", "5.55", "17"),
 }
+
+
+def printed_kappa(value: float) -> str:
+    """As the poster prints it: an integer below 1e5, else a one-decimal mantissa and exponent."""
+    if value < 1e5:
+        return f"{value:.0f}"
+    exponent = len(f"{value:.0f}") - 1
+    return f"${value / 10**exponent:.1f} \\times 10^{{{exponent}}}$"
+
+
+def printed_ratio(value: float) -> str:
+    return f"{value:.2g}" if value < 10 else f"{value:.3g}"
 
 
 def test_poster_rows_are_the_computed_values() -> None:
@@ -33,19 +46,21 @@ def test_poster_rows_are_the_computed_values() -> None:
     for key, (label, k, span, margin, kappa) in POSTER.items():
         row = results.loc[key]
         ratios = [float(v) for v in row["k_distinct"].split()]
-        assert span == f"{min(ratios):.2g}--{max(ratios):.3g}"
+        assert span == f"{printed_ratio(min(ratios))}--{printed_ratio(max(ratios))}"
         assert int(row["K"]) == k
         assert f"{row['V_K_own_beta'] / row['tau_K_own_beta']:.2f}" == margin
-        assert f"{kappas[key]:.0f}" == kappa
+        assert printed_kappa(kappas[key]) == kappa
         printed = re.search(
-            re.escape(label) + r" & (\d+) & ([\d.]+--[\d.]+) & (?:\\textbf\{)?([\d.]+)\}? & (\d+) ",
+            re.escape(label)
+            + r" & (\d+) & ([\d.]+--[\d.]+) & (?:\\textbf\{)?([\d.]+)\}? & (.+?) \\\\",
             tex,
         )
         assert printed and printed.groups() == (str(k), span, margin, kappa), key
 
 
 def test_rows_are_sorted_by_kappa() -> None:
-    values = [int(v[4]) for v in POSTER.values()]
+    kappas = exact_kappa.exact_kappas()
+    values = [kappas[key] for key in POSTER]
     assert values == sorted(values, reverse=True)
 
 
