@@ -235,12 +235,12 @@
   \end{itemize}
 \end{card}\cardgap
 
-% -- Card: One fixed ratio gives an ill-conditioned fit --
-\begin{card}{Fitting at one fixed ratio}
+% -- Card: A fixed TPP ratio gives an ill-conditioned fit --
+\begin{card}{Fitting at a fixed TPP ratio}
   \opencorr{\tuneLaw}%
   \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
   \belowdisplayshortskip=\belowdisplayskip
-  The Chinchilla law at one ratio, $D = kN$, with close exponents, $\alpha \approx \beta$, is
+  The Chinchilla law with $D = kN$ and $\alpha \approx \beta$ is
   \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
      \approx \psi N^{-\alpha} + E,$} \]
   where $\psi := A + B k^{-\alpha}$. For a small gap $\varepsilon := |\alpha - \beta|$ the two terms
@@ -251,7 +251,7 @@
   $\kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$,
   is large when $A$ and $B$ can trade off without changing the fit.\par
   \statement{Proposition 2, Corollary 2}
-  At one ratio, \mbox{as $\varepsilon \to 0$},
+  With $D = kN$, \mbox{as $\varepsilon \to 0$},
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
@@ -355,7 +355,7 @@
   \statement{Theorem 1}
   At leading order as $\varepsilon \to 0$, for four laws with i.i.d.\ Gaussian residuals.
   Holdout models $H$ lie at ratios $k'$ outside the training ratios (ours: larger models,
-  55.5M--76.5M, $k' = 6$--$7$). \CO{} at one ratio, \NC{} covering the $(N, D)$ plane:
+  55.5M--76.5M, $k' = 6$--$7$). \CO{} with $D = kN$, \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
      \E\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
      < \E\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
