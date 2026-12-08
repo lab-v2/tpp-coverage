@@ -362,19 +362,20 @@
 % -- Card: The threshold on published designs --
 \begin{card}{Published designs}
   \opencorr{\tunePublished}
-  {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrrr@{}}
+  {\centering\renewcommand{\arraystretch}{\tableStretch}\setlength{\tabcolsep}{0.9em}%
+  \begin{tabular}{@{}lrrr@{}}
     \toprule
-    Design & $K$ & $R = k_K / k_1$ & $V_K / \tau_K$ \\
+    Design & $K$ & $V_K / \tau_K$ & $\kappa_{A,B}$ \\
     \midrule
-    Muennighoff et al.\ (2025) & 95 & $4.7 \times 10^5$ & \textbf{5.76} \\
-    Hoffmann et al.\ (2022) & 151 & $9.5 \times 10^3$ & \textbf{5.55} \\
-    Kaplan et al.\ (2020) & 34 & $1.9 \times 10^6$ & \textbf{2.07} \\
-    Gadre et al.\ (2025) & 2 & 16 & \textbf{1.06} \\
-    Bhagia et al.\ (2025) & 4 & 10 & 0.47 \\
-    Magnusson et al.\ (2025) & 1 & 1 & 0.00 \\
+    Muennighoff et al.\ (2025) & 95 & \textbf{5.76} & 17 \\
+    Hoffmann et al.\ (2022) & 151 & \textbf{5.55} & 18 \\
+    Kaplan et al.\ (2020) & 34 & \textbf{2.07} & 48 \\
+    Gadre et al.\ (2025) & 2 & \textbf{1.06} & 94 \\
+    Bhagia et al.\ (2025) & 4 & 0.47 & 212 \\
+    Magnusson et al.\ (2025) & 1 & 0.00 & $\infty$ \\
     \bottomrule
   \end{tabular}\par}
-  At $\kappa_{\mathrm{target}} = 100$, $V_K \geq \tau_K$ for 11 of 24 designs.
+  Leading-order $\kappa_{A,B} = 100\,\tau_K / V_K$; $V_K \geq \tau_K$ for 11 of 24 designs.
 \end{card}\cardgap
 
 % -- Card: Design recipe --
