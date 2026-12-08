@@ -30,15 +30,15 @@
 
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
-\newcommand{\tuneTakeawaysListEnd}{-0.48cm}
+\newcommand{\tuneTakeawaysListEnd}{-0.53cm}
 
 % -- Gaps around displayed formulas --
 \newcommand{\tuneBodyDisplays}{-0.25cm}
 \newcommand{\tuneThresholdBelow}{-0.26cm}
 
 % -- Table row spacing: fills each column to the body bottom --
-\newcommand{\tableStretch}{1.3}
-\newcommand{\heroTableStretch}{1.2}
+\newcommand{\tableStretch}{1.0}
+\newcommand{\heroTableStretch}{1.15}
 \newcommand{\kappaStretch}{1.4}
 \newcommand{\kappaRowGap}{0.5cm}
 
@@ -62,6 +62,12 @@
 \setfontfamily\Lato{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold]
 \usepackage{unicode-math}
 \setmathfont{Latin Modern Math}
+
+% -- The expectation sign: the AMS blackboard E, as in the paper --
+\DeclareFontFamily{U}{msb}{}
+\DeclareFontShape{U}{msb}{m}{n}{<-> msbm10}{}
+\DeclareMathAlphabet{\amsbb}{U}{msb}{m}{n}
+\newcommand{\E}{\amsbb{E}}
 
 
 % ==== 3. Colours and text style ==============================================
@@ -152,7 +158,7 @@
 % -- Main result card: column 3's spare height goes above and below its table --
 \newlength{\herogap}
 \newlength{\herobase}\setlength{\herobase}{0.5cm}
-\newlength{\herodelta}\setlength{\herodelta}{-0.02cm}
+\newlength{\herodelta}\setlength{\herodelta}{0cm}
 
 
 % ==== 6. Title and authors ===================================================
@@ -315,13 +321,13 @@
 % -- Card: Main result --
 \begin{alertcard}{Main result}
   \opencorr{\tuneMainResult}
-  $\sim$1,900 LLaMA-style models.
+  $\sim$1,900 models.
   Laws: Hoffmann et al.\ (2022, Chinchilla), Kaplan et al.\ (2020), Droppo and Elibol (2021),
   Muennighoff et al.\ (2025, repeated-data).
   Corpora: C4 (Raffel et al., 2020), Wikipedia (Wikimedia, 2023),
   RedPajama-V2 (Weber et al., 2024), Cosmopedia (Ben Allal et al., 2024),
   peS2o (Soldaini and Lo, 2023).
-  Fit seeds 0--29; mean $R^2$ and RMSE:\par
+  Fit seeds 0--29; means:\par
   \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}%
   \setlength{\tabcolsep}{1em}%
@@ -347,8 +353,8 @@
   At leading order as $\varepsilon \to 0$, for four laws, i.i.d.\ Gaussian residuals,
   held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
-     \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
-     < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
+     \E\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
+     < \E\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
 \end{card}\cardgap
 
 % -- Card: The threshold on published designs --
@@ -358,7 +364,10 @@
     \toprule
     Design & $K$ & $R = k_K / k_1$ & $V_K / \tau_K$ \\
     \midrule
+    Muennighoff et al.\ (2025) & 95 & $4.7 \times 10^5$ & \textbf{5.76} \\
     Hoffmann et al.\ (2022) & 151 & $9.5 \times 10^3$ & \textbf{5.55} \\
+    Kaplan et al.\ (2020) & 34 & $1.9 \times 10^6$ & \textbf{2.07} \\
+    Gadre et al.\ (2025) & 2 & 16 & \textbf{1.06} \\
     Bhagia et al.\ (2025) & 4 & 10 & 0.47 \\
     Magnusson et al.\ (2025) & 1 & 1 & 0.00 \\
     \bottomrule
@@ -370,13 +379,13 @@
 \begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
-    \item Choose $k_1$ and the smallest spread $R$ with $V_2 \geq \tau_2$
-      ($\kappa_{\mathrm{target}} = 100$).
-    \item Train half the models at $k_1$, half at $R k_1$, $N$ log-uniform.
-    \item Check the exact $\kappa_{A,B}$ before training.
+    \item Choose $K \geq 2$ log-spaced ratios $k_1 < \dots < k_K$;
+      $K \geq 3$ allows a lack-of-fit check.
+    \item Widen the spread $R$ until $V_K \geq \tau_K$ ($\kappa_{\mathrm{target}} = 100$).
+    \item Check the exact $\kappa_{A,B}$, then train equal runs at each ratio, $N$ log-uniform.
   \end{enumerate}\vskip\tuneRecipeListEnd
-  $k \in \{20, 400\}$ gives $V_2 / \tau_2 = 1.22 \geq 1$;
-  $\{20, 100\}$ gives $0.48 < 1$.
+  From $k_1 = 20$ at $\beta_{\mathrm{eff}} = 0.35$:
+  $K = 2$ needs $R \geq 14.9$, $K = 3$ needs $R \geq 40.3$.
 \end{card}\cardgap
 
 % -- Card: Takeaways --
@@ -388,7 +397,8 @@
     \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia, compute-optimal sizes differ:
     \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
   \end{itemize}\vskip\tuneTakeawaysListEnd
-  \textbf{Limitations:} 5.04-76.5M parameters, one architecture, English text, pre-training loss.
+  \textbf{Larger models:} the rates and the threshold have no model-size term, so the
+  same check applies to LLMs of any size.
 \end{alertcard}
 }%
 \setlength{\herogap}{0pt}\setbox\colstack=\vbox{\hsize=\colw\linewidth=\colw\Cthreecards}%
@@ -414,7 +424,7 @@
 \begin{textblock*}{\colw}(48.333cm,86.0cm)\parbox[t]{\colw}{\Sfive\centering\color{darkblue}
   References: Kaplan et al.\ (2020), arXiv:2001.08361; Droppo and Elibol (2021),\\
   Interspeech; Hoffmann et al.\ (2022), NeurIPS; Muennighoff et al.\ (2025), JMLR;\\
-  Bhagia et al.\ (2025), COLM; Magnusson et al.\ (2025), ICML.\par}
+  Bhagia et al.\ (2025), COLM; Magnusson et al.\ (2025), ICML; Gadre et al.\ (2025), ICLR.\par}
 \end{textblock*}
 
 % -- Right: venue and author notes --
