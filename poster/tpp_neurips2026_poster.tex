@@ -25,7 +25,7 @@
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
 \newcommand{\tuneMainResult}{-0.23cm}
-\newcommand{\tuneFigure}{-0.14cm}
+\newcommand{\tuneFigure}{0cm}
 \newcommand{\tuneFigureTitle}{-0.2cm}
 
 % -- Gap between the end of a list and the next line --
@@ -152,7 +152,7 @@
 % -- Main result card: column 3's spare height goes above and below its table --
 \newlength{\herogap}
 \newlength{\herobase}\setlength{\herobase}{0.5cm}
-\newlength{\herodelta}\setlength{\herodelta}{0.01cm}
+\newlength{\herodelta}\setlength{\herodelta}{-0.02cm}
 
 
 % ==== 6. Title and authors ===================================================
@@ -220,7 +220,7 @@
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
-\begin{card}{Two ways to choose training runs}
+\begin{card}{Collinear and non-collinear designs}
   \opencorr{\tuneDesigns}
   \begin{itemize}
     \item \textbf{\CO{} (collinear):} $D = kN$ for a few fixed $k$.
@@ -230,7 +230,7 @@
 \end{card}\cardgap
 
 % -- Card: One fixed ratio gives an ill-conditioned fit --
-\begin{card}{One fixed ratio gives an ill-conditioned fit}
+\begin{card}{Fitting at one fixed ratio}
   \opencorr{\tuneLaw}%
   \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
   \belowdisplayshortskip=\belowdisplayskip
@@ -265,7 +265,7 @@
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
 
 % -- Card: TPP-diversity threshold --
-\begin{alertcard}[last]{The spread of ratios a fit needs}
+\begin{alertcard}[last]{TPP-diversity threshold}
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax
   \belowdisplayshortskip=\belowdisplayskip
   \statement{Proposition 1}
@@ -290,10 +290,10 @@
 \begin{minipage}[t][\bodyheight][t]{\colw}
 
 % -- Card: Figure 1 (a) over Figure 1 (c) --
-\begin{card}[height=\bodyheight, foot]{Only the \NC{} fit follows held-out losses}
+\begin{card}[height=\bodyheight, foot]{Fitted loss surfaces}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \opencorr{\tuneFigure}
-  \figuretitle{Constant-compute curves expose the \CO{} error}
+  \figuretitle{Constant-compute curves}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
   Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
@@ -312,7 +312,7 @@
 \newcommand{\Cthreecards}{%
 
 % -- Card: Main result --
-\begin{alertcard}{\NC{} is more accurate in 97.3\% of fits}
+\begin{alertcard}{Main result}
   \opencorr{\tuneMainResult}
   $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, seed-paired
   fits with lower held-out RMSE for \NC{}:\par
@@ -331,7 +331,7 @@
 \end{alertcard}\cardgap
 
 % -- Card: Holdout prediction --
-\begin{card}{\NC{} has lower expected held-out error}
+\begin{card}{Holdout prediction}
   \statement{Theorem 1}
   At leading order as $\varepsilon \to 0$, for the four laws, i.i.d.\ Gaussian residuals,
   held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
@@ -341,7 +341,7 @@
 \end{card}\cardgap
 
 % -- Card: The threshold on published designs --
-\begin{card}{Most published designs lack the needed spread}
+\begin{card}{Published designs}
   \opencorr{\tunePublished}
   {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrrr@{}}
     \toprule
@@ -356,7 +356,7 @@
 \end{card}\cardgap
 
 % -- Card: Design recipe --
-\begin{card}{Recipe: two ratios far enough apart}
+\begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
     \item Choose $k_1$ and the smallest spread $R$ with $V_2 \geq \tau_2$
