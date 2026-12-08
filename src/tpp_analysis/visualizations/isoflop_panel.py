@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from scipy.optimize import minimize_scalar
 
-POSTER_CBAR_PAD = 0.012  # poster render: colour bar to axes, axes fraction
+POSTER_CBAR_PAD = 0.029  # poster render: colour bar to axes, axes fraction
 POSTER_LEGEND_FRAME_CM = 0.30  # poster render: legend frame to the spines
 
 from scaling_laws.data import prepare_arrays

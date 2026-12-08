@@ -387,6 +387,17 @@ NC_COLOR = "indianred"
 # ── IsoFLOP-specific (zoomed in to match Big TPP style) ──
 N_RANGE = np.logspace(np.log10(2e7), np.log10(2e8), 500)
 Y_LIM_ISO = None
+# The poster's isoFLOP panel is zoomed out a little so the shape of the curves shows, while the
+# residual bars stay readable (owner, 2026-12-08): N limits, and loss padding below the lowest
+# and above the highest holdout loss (the paper's panel pads 1.0 and 1.6 and stops at N = 1e8).
+POSTER_ISO_X_LIM = (
+    float(os.environ.get("FIG1_ISO_XLO", "3e6")),
+    float(os.environ.get("FIG1_ISO_XHI", "3e8")),
+)
+POSTER_ISO_Y_PAD = (
+    float(os.environ.get("FIG1_ISO_YLO", "1.0")),
+    float(os.environ.get("FIG1_ISO_YHI", "2.2")),
+)
 SHOW_OPTIMAL = False  # ridge is off-screen at this zoom
 N_ISOFLOP_CURVES = 5  # always exactly 5 curves = 5 colors
 
@@ -886,6 +897,16 @@ elif HOLDOUT_TYPE == "colinear":
 else:
     h_thin = pdata.noncolinear_holdout
 
+ISO_N_RANGE, ISO_Y_LIM, ISO_X_LIM = N_RANGE, Y_LIM_ISO, (None, 1e8)
+if POSTER:
+    _, _, _iso_losses = prepare_arrays(h_thin, MODE_NAME.lower())
+    ISO_N_RANGE = np.logspace(*np.log10(POSTER_ISO_X_LIM), 500)
+    ISO_Y_LIM = (
+        float(_iso_losses.min()) - POSTER_ISO_Y_PAD[0],
+        float(_iso_losses.max()) + POSTER_ISO_Y_PAD[1],
+    )
+    ISO_X_LIM = POSTER_ISO_X_LIM
+
 _draw_isoflop_generic(
     ax_iso,
     iso_fits,
@@ -893,9 +914,9 @@ _draw_isoflop_generic(
     h_thin,
     "Holdout",
     flop_budgets,
-    N_RANGE,
-    Y_LIM_ISO,
-    x_lim=(None, 1e8),
+    ISO_N_RANGE,
+    ISO_Y_LIM,
+    x_lim=ISO_X_LIM,
     show_optimal=SHOW_OPTIMAL,
     fontsize=AXIS_LABEL_FS,
     legend_fontsize=LEGEND_FS,
