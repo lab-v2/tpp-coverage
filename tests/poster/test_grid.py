@@ -710,7 +710,7 @@ def table_spans(pdf: Path = PDF) -> list[Rect]:
             (
                 i
                 for i, t in enumerate(out)
-                if t[0] - 0.05 <= b[0] and b[2] <= t[2] + 0.05 and 0 <= b[1] - t[3] < 12.0
+                if t[0] - 0.05 <= b[0] and b[2] <= t[2] + 0.05 and 0 <= b[1] - t[3] < 16.0
             ),
             None,
         )

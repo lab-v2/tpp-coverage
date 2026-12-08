@@ -7,7 +7,9 @@ threshold V_K >= tau_K of `classify.py` is its leading-order screen.
 
 Only designs with a rebuildable run list and a Chinchilla-form fit are here. Muennighoff et al.
 release ratios without sizes, Magnusson et al. do not itemise their 14 sizes, and Kaplan et al.
-fit another form, so they have no row.
+fit another form, so they have no row. Sardana et al. is left out on the owner's decision
+(2026-12-08): its pooled fit drifts with the ratio range, which that paper reads as the form
+not holding.
 
     uv run python camera_ready/grid_classification/exact_kappa.py
 """
@@ -42,20 +44,11 @@ def _hoffmann() -> list[tuple[float, float]]:
         return [(float(r["N"]), float(r["D"])) for r in csv.DictReader(f)]
 
 
-SARDANA = {
-    1.51e8: (10, 15, 20, 30, 50, 75, 100, 250, 500, 1000, 5000, 10000),
-    3.67e8: (10, 15, 20, 30, 50, 75, 100, 250, 500, 1000),
-    7.49e8: (10, 15, 20, 30, 50, 75, 100, 250, 500),
-    1.26e9: (10, 15, 20, 30, 50, 75, 100, 250),
-    2.46e9: (10, 15, 20, 50, 100, 250, 500),
-    6.05e9: (20,),
-}
 BHAGIA_SIZES = (190e6, 370e6, 760e6, 1.3e9)
 
 RUNS: dict[str, list[tuple[float, float]]] = {
     "hoffmann2022": _hoffmann(),
     "besiroglu2024": _hoffmann(),
-    "sardana2023": _rays(SARDANA),
     "kumar2024": _cross((3e7, 6e7, 1.1e8, 2.2e8), (1.5e9, 3e9, 6e9, 1.3e10, 2.6e10)),
     "bhagia2025": _rays(dict.fromkeys(BHAGIA_SIZES, (20, 40, 100, 200))),
     "gadre2024": [(11e6, 220e6), (79e6, 1580e6), (154e6, 3080e6), (411e6, 8220e6), (11e6, 3520e6)],
@@ -65,7 +58,6 @@ RUNS: dict[str, list[tuple[float, float]]] = {
 ALPHA = {
     "hoffmann2022": 0.3392,
     "besiroglu2024": 0.3478,
-    "sardana2023": 0.18,
     "kumar2024": 0.4965,  # tied to beta
     "bhagia2025": 0.23,
     "gadre2024": 0.242,  # tied to beta
