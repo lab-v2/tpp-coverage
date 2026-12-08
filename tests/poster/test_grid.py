@@ -568,6 +568,28 @@ def test_column_ink_bottoms_equal() -> None:
     assert ink_bottom_problems(cs, card_profiles(render(PDF, 100), cs, 100)) == []
 
 
+def card_overflow_problems(cs: list[Rect], lines: list[Line]) -> list[str]:
+    """A text line that starts inside a card ends inside it: none crosses the card's bottom edge."""
+    return [
+        f"line {ln[6][:30]!r} ends at {ln[3]:.2f}, below its card's bottom {c[3]:.2f}"
+        for c in cs
+        for ln in lines
+        if inside(ln, c) and ln[3] > c[3]
+    ]
+
+
+def test_no_text_below_its_card() -> None:
+    assert card_overflow_problems(cards(), text_lines()) == []
+
+
+def test_planted_text_below_its_card() -> None:
+    """The line that left column 1's last card on 2026-12-08 (top inside, bottom 0.9 cm below)."""
+    card = (3.0, 70.27, 46.33, 83.6)
+    line = (3.8, 83.23, 14.54, 84.54, 28.0, "LMRoman10-Regular", "One ratio: V1 = 0 < tau1.")
+    assert card_overflow_problems([card], [line])
+    assert card_overflow_problems([card], [(3.8, 81.0, 14.54, 82.3, *line[4:])]) == []
+
+
 def test_footer_on_the_grid() -> None:
     assert footer_problems(text_lines()) == []
 
@@ -955,12 +977,23 @@ def pitch_problems(
     return out
 
 
-def orphan_problems(cs: list[Rect], lines: list) -> list[str]:  # M3-5
-    """No one-word line ends a paragraph or bullet: a one-word line 1.30 under a line of its paragraph."""
+def orphan_problems(cs: list[Rect], lines: list, tables: list[Rect] = ()) -> list[str]:  # M3-5
+    """No one-word line ends a paragraph or bullet: a one-word line 1.30 under a line of its paragraph.
+
+    A table cell is not a paragraph: lines between a table's top and bottom rules are skipped.
+    """
     out = []
     for c in cs:
         mine = sorted(
-            (ln for ln in lines if c[0] <= ln[0] < c[2] and c[1] <= ln[1] < c[3]),
+            (
+                ln
+                for ln in lines
+                if c[0] <= ln[0] < c[2]
+                and c[1] <= ln[1] < c[3]
+                and not any(
+                    t[0] - 0.1 <= ln[0] <= t[2] and t[1] <= ln[1] <= t[3] + 0.1 for t in tables
+                )
+            ),
             key=lambda ln: ln[1],
         )
         for a, b in zip(mine, mine[1:]):
@@ -1030,7 +1063,7 @@ def test_line_pitch() -> None:
 
 
 def test_no_one_word_last_lines() -> None:
-    assert orphan_problems(cards(), body_baselines()) == []
+    assert orphan_problems(cards(), body_baselines(), table_spans()) == []
 
 
 def test_rows_flush_or_centred() -> None:
