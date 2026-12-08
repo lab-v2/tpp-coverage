@@ -659,19 +659,33 @@ def table_spans(pdf: Path = PDF) -> list[Rect]:
     """Booktabs tables: (x0, top rule y, x1, bottom rule y) from the thin rules inside cards."""
     page = fitz.open(pdf)[0]
     bars = sorted(
-        tuple(round(v * CM, 2) for v in (d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1))
-        for d in page.get_drawings()
-        if d["rect"].height * CM < 0.15
-        and 5 < d["rect"].width * CM < 40
-        and d["rect"].y0 * CM > BODY_TOP
-        and not EDGES[2] <= d["rect"].x0 * CM < EDGES[3]  # C2 holds figures, not tables
+        (
+            tuple(
+                round(v * CM, 2) for v in (d["rect"].x0, d["rect"].y0, d["rect"].x1, d["rect"].y1)
+            )
+            for d in page.get_drawings()
+            if d["rect"].height * CM < 0.15
+            and 5 < d["rect"].width * CM < 40
+            and d["rect"].y0 * CM > BODY_TOP
+            and not EDGES[2] <= d["rect"].x0 * CM < EDGES[3]  # C2 holds figures, not tables
+        ),
+        key=lambda r: (r[1], r[0]),  # top to bottom, so a table's cmidrules follow its top rule
     )
     out: list[Rect] = []
     for b in bars:
-        if out and abs(out[-1][0] - b[0]) < 0.05 and b[1] - out[-1][3] < 6.0:
-            out[-1] = (out[-1][0], out[-1][1], out[-1][2], b[1])
-        else:
+        # A rule under a table (same left edge, or a cmidrule inside its width) extends it.
+        i = next(
+            (
+                i
+                for i, t in enumerate(out)
+                if t[0] - 0.05 <= b[0] and b[2] <= t[2] + 0.05 and 0 <= b[1] - t[3] < 9.0
+            ),
+            None,
+        )
+        if i is None:
             out.append(b)
+        else:
+            out[i] = (out[i][0], out[i][1], out[i][2], b[1])
     return [t for t in out if t[3] > t[1]]
 
 
