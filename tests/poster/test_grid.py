@@ -699,6 +699,20 @@ def table_spans(pdf: Path = PDF) -> list[Rect]:
     return [t for t in out if t[3] > t[1]]
 
 
+TITLE_PT = 43.8  # card titles, as PyMuPDF reports the 44 pt size
+
+
+def is_title_row(row: list[Line]) -> bool:
+    """A row set in the card-title style: bold, at the title size."""
+    return all("Bold" in r[5] and abs(r[4] - TITLE_PT) < 0.5 for r in row)
+
+
+def inner_title_spans(card: Rect, lines: list[Line]) -> list[tuple[float, float]]:
+    """The y-ranges of title-style lines inside a card, after its own title."""
+    mine = sorted((ln for ln in lines if inside(ln, card)), key=lambda ln: ln[1])
+    return [(ln[1], ln[3]) for ln in mine[1:] if is_title_row([ln])]
+
+
 def display_rows(card: Rect, lines: list[Line], tables: list[Rect] = ()) -> list[float]:
     """Centre y of each display: a row of lines centred on the card, away from its text edge,
     that is neither the title (the first row) nor a table row (a table holds 3 or more rows of
@@ -718,6 +732,8 @@ def display_rows(card: Rect, lines: list[Line], tables: list[Rect] = ()) -> list
         x0, x1 = min(r[0] for r in row), max(r[2] for r in row)
         y = (min(r[1] for r in row) + max(r[3] for r in row)) / 2
         if any(t[0] - 0.1 <= x0 and t[1] - 0.5 <= y <= t[3] + 0.5 for t in tables):
+            continue
+        if is_title_row(row):  # a second title inside a card (the figure card)
             continue
         # a two-cell grid row (the hero card) has no line across the centre: not a display
         crosses = any(r[0] < centre < r[2] for r in row)
@@ -952,7 +968,9 @@ def side_rows(pdf: Path = PDF) -> list[tuple[float, float, float]]:
     return [(t[0], t[2], t[1]) for t in table_spans(pdf) if t[2] - t[0] < 40]
 
 
-def equal_gap_problems(cs: list[Rect], segs: list, tables: list[Rect]) -> list[str]:  # M6
+def equal_gap_problems(
+    cs: list[Rect], segs: list, tables: list[Rect], lines: list[Line] = ()
+) -> list[str]:  # M6
     """Paragraph and block gaps inside a card (segment gaps over BLOCK_GAP_MIN, after the title,
     outside tables) are equal within EQUAL_GAP_TOL; in the figure card, figure to figure equals
     figure to caption. Declared exception: the hero card's two spare gaps (gated equal by
@@ -960,10 +978,13 @@ def equal_gap_problems(cs: list[Rect], segs: list, tables: list[Rect]) -> list[s
     out = []
     for c, seg in zip(cs, segs):
         pairs = list(zip(seg[1:], seg[2:]))
+        titles = inner_title_spans(c, list(lines))
         gaps = [
             b[0] - a[1]
             for a, b in pairs
             if b[0] - a[1] > BLOCK_GAP_MIN
+            # the gap under a title inside the card is title-to-body (INNER_TITLE_GAP), gated apart
+            and not any(t0 - 0.3 <= a[0] and a[1] <= t1 + 0.3 for t0, t1 in titles)
             and not any(
                 t[0] - 0.2 < c[2] and t[1] - 0.3 <= a[1] and b[0] <= t[3] + 1.2
                 for t in tables
@@ -998,7 +1019,43 @@ def test_rows_flush_or_centred() -> None:
 
 def test_equal_gaps_inside_cards() -> None:
     cs = cards()
-    assert equal_gap_problems(cs, card_segments(render(PDF, 100), cs, 100), table_spans()) == []
+    segs = card_segments(render(PDF, 100), cs, 100)
+    assert equal_gap_problems(cs, segs, table_spans(), text_lines()) == []
+
+
+INNER_TITLE_GAP, INNER_TITLE_TOL = 0.70, 0.15  # as a card's own title to its body
+
+
+def inner_title_gap_problems(cs: list[Rect], segs: list, lines: list[Line]) -> list[str]:
+    """A title inside a card sits as far above what it heads as a card title does."""
+    out = []
+    for c, seg in zip(cs, segs):
+        for t0, t1 in inner_title_spans(c, lines):
+            below = [
+                b[0] - a[1] for a, b in zip(seg, seg[1:]) if t0 - 0.3 <= a[0] and a[1] <= t1 + 0.3
+            ]
+            out += [
+                f"card {c[:2]}: inner title to body {g:.2f} cm, not {INNER_TITLE_GAP} +- {INNER_TITLE_TOL}"
+                for g in below
+                if abs(g - INNER_TITLE_GAP) > INNER_TITLE_TOL
+            ]
+    return out
+
+
+def test_inner_title_gap() -> None:
+    cs = cards()
+    segs = card_segments(render(PDF, 100), cs, 100)
+    assert inner_title_gap_problems(cs, segs, text_lines()) == []
+
+
+def test_planted_inner_title_gap() -> None:
+    card = (48.33, 15.2, 91.67, 83.6)
+    title = (55.0, 49.3, 85.0, 50.67, TITLE_PT, "LMRoman10-Bold", "Second title")
+    head = (60.0, 16.0, 80.0, 17.4, TITLE_PT, "LMRoman10-Bold", "Title")
+    seg = [(16.0, 17.4), (18.1, 48.0), (49.3, 50.67), (51.74, 80.0)]  # 1.07 cm under the title
+    assert inner_title_gap_problems([card], [seg], [head, title])
+    seg[-1] = (51.4, 80.0)
+    assert not inner_title_gap_problems([card], [seg], [head, title])
 
 
 def test_planted_m6_gates() -> None:

@@ -25,7 +25,8 @@
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
 \newcommand{\tuneMainResult}{-0.23cm}
-\newcommand{\tuneFigure}{0.17cm}
+\newcommand{\tuneFigure}{-0.14cm}
+\newcommand{\tuneFigureTitle}{-0.2cm}
 
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
@@ -119,6 +120,11 @@
   \parskip=0.25em%
   {\centering\Sthree\bfseries\color{darkblue}#1\par}%
   \vskip0.2em\RaggedRight}
+
+% -- A second title inside a card (the figure card's second figure) --
+\newcommand{\figuretitle}[1]{%
+  {\centering\Sthree\bfseries\color{darkblue}#1\par}%
+  \vskip\tuneFigureTitle}
 
 % -- The two card kinds: plain (grey) and alert (blue) --
 \newtcolorbox{card}[2][]{cardbase, colback=cardplain, before upper={\cardhead{#2}}, #1}
@@ -284,15 +290,14 @@
 \begin{minipage}[t][\bodyheight][t]{\colw}
 
 % -- Card: Figure 1 (a) over Figure 1 (c) --
-\begin{card}[height=\bodyheight, foot]{A \CO{} fit misses the held-out models}
+\begin{card}[height=\bodyheight, foot]{Only the \NC{} fit follows held-out losses}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \opencorr{\tuneFigure}
+  \figuretitle{Constant-compute curves expose the \CO{} error}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
-  Kaplan's law, RedPajama, first epoch.
-  Top: fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models.
-  Bottom: isoFLOP curves coloured by compute $C$.
-  Held-out $R^2$: \CO{} 0.51, \NC{} 0.91; the \CO{} error is bias, not conditioning.\par}
+  Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
+  the \CO{} error is bias, not conditioning.\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
