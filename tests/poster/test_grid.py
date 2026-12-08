@@ -585,7 +585,7 @@ def test_no_text_below_its_card() -> None:
 def test_planted_text_below_its_card() -> None:
     """The line that left column 1's last card on 2026-12-08 (top inside, bottom 0.9 cm below)."""
     card = (3.0, 70.27, 46.33, 83.6)
-    line = (3.8, 83.23, 14.54, 84.54, 28.0, "LMRoman10-Regular", "One ratio: V1 = 0 < tau1.")
+    line = (3.8, 83.23, 14.54, 84.54, 28.0, "LMRoman10-Regular", "V1 = 0 < tau1.")
     assert card_overflow_problems([card], [line])
     assert card_overflow_problems([card], [(3.8, 81.0, 14.54, 82.3, *line[4:])]) == []
 
