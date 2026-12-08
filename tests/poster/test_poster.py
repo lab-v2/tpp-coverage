@@ -43,9 +43,10 @@ MAX_GAP_DEVIATION_CM = 0.4  # all gaps within a 0.8 cm band
 # The reference posters carry 500-800 words. Raised from 750 in round 7 and from 800 on 2026-12-08,
 # when the owner asked for each law, corpus and seed range cited by name, for more published
 # designs in the table, to 860 when they asked for more rows in the condition-number table, and
-# to 870 for the TPP range column of the published designs, and to 910 for the rows with a
-# condition number of 1e5 and above: pdftotext counts every citation and table cell as words.
-MAX_WORDS = 910
+# to 870 for the TPP range column of the published designs, to 910 for the rows with a
+# condition number of 1e5 and above, and to 980 when they asked for every term to be defined at
+# its first mention: pdftotext counts every citation and table cell as words.
+MAX_WORDS = 980
 
 
 def _run(*cmd: str) -> str:
