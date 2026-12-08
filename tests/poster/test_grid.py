@@ -812,8 +812,28 @@ def test_display_gaps() -> None:
 def test_hero_gaps_equal() -> None:
     cs = cards()
     hero = next(c for c in cs if c[0] > 90 and c[1] < BODY_TOP + 0.1)
-    seg = card_segments(render(PDF, 100), [hero], 100)[0]
-    assert hero_gap_problems([b[0] - a[1] for a, b in zip(seg, seg[1:])]) == []
+    assert hero_gap_problems(table_gaps(hero, render(PDF, 100), 100, table_spans())) == []
+
+
+def table_gaps(card: Rect, img, dpi: float, tables: list[Rect]) -> list[float]:
+    """The ink gaps above and below the card's table: text to top rule, bottom rule to text.
+
+    Read off the raster at the table itself, so they stay the hero gaps when the card has
+    little spare height and a row gap inside the table is larger."""
+    import numpy as np
+
+    per_cm = dpi / 2.54
+    top, bottom = next((t[1], t[3]) for t in tables if card[0] <= t[0] < card[2] and t[1] < card[3])
+    a, b = int((card[0] + PAD) * per_cm), int((card[2] - PAD) * per_cm)
+    sub = img[:, a:b].astype(int)
+    bg = np.median(sub[int(card[1] * per_cm) : int(card[3] * per_cm)].reshape(-1, 3), axis=0)
+    ink = (np.abs(sub - bg).sum(axis=2) > 40).any(axis=1)
+    rule = 0.12  # clear of the rule's own thickness
+    up = int((top - rule) * per_cm)
+    down = int((bottom + rule) * per_cm)
+    above = next(k for k in range(up, 0, -1) if ink[k])
+    below = next(k for k in range(down, len(ink)) if ink[k])
+    return [top - above / per_cm, below / per_cm - bottom]
 
 
 def test_footer_baselines_shared() -> None:
