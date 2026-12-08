@@ -20,7 +20,6 @@
 
 % -- Gap between a card's title and its first line --
 \newcommand{\tuneDesigns}{-0.42cm}
-\newcommand{\tuneTldr}{-0.42cm}
 \newcommand{\tuneLaw}{-0.44cm}
 \newcommand{\tunePublished}{0.19cm}
 \newcommand{\tuneRecipe}{-0.49cm}
@@ -32,7 +31,6 @@
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
 \newcommand{\tuneTakeawaysListEnd}{-0.46cm}
-\newcommand{\tuneTldrListEnd}{-0.46cm}
 \newcommand{\tuneMainListEnd}{-0.46cm}
 \newcommand{\tuneLawListGap}{-0.77cm}
 \newcommand{\tuneLawListEnd}{-0.27cm}
@@ -51,7 +49,7 @@
 \newcommand{\tableStretch}{1.0}
 \newcommand{\heroTableStretch}{1.0}
 \newcommand{\kappaStretch}{1.0}
-\newcommand{\kappaRowGap}{0.07cm}
+\newcommand{\kappaRowGap}{-0.02cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -228,15 +226,13 @@
 
 % -- Card: TL;DR --
 \begin{alertcard}{TL;DR}
-  \opencorr{\tuneTldr}
-  \begin{itemize}
-    \item \textbf{Scaling law:} loss as power laws in parameters $N$ and training
-      tokens $D$.
-    \item \textbf{Fixed tokens-per-parameter (TPP) ratios} $k = D/N$ cannot separate
-      $N$ from $D$ when their exponents are close.
-    \item \textbf{Independent $N$ and $D$} separate them; better on holdout models
-      (not fitted).
-  \end{itemize}\vskip\tuneTldrListEnd\hrule height 0pt
+  \centering
+  A scaling law predicts a model's loss as a sum of power laws in its parameters $N$ and
+  training tokens $D$.
+  Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
+  separate the effects of $N$ and $D$ when their exponents are close.
+  Choosing $N$ and $D$ independently separates them, and the fit predicts
+  holdout models (not used in the fit) better.
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
