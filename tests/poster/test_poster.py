@@ -450,9 +450,7 @@ def test_no_math_in_bold_heads() -> None:
 
 def test_planted_heading_math() -> None:
     tex = TEX.read_text()
-    assert heading_math_problems(
-        tex.replace("Corollary 2 (Chinchilla)}", "Corollary 2 ($n \\geq 5$)}")
-    )
+    assert heading_math_problems(tex.replace("Corollary 2}", "Corollary 2 ($n \\geq 5$)}"))
     assert heading_math_problems("\\begin{block}{Two designs in the $(N, D)$ plane}")
 
 
