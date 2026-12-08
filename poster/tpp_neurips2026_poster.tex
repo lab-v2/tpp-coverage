@@ -38,7 +38,7 @@
 
 % -- Table row spacing: fills each column to the body bottom --
 \newcommand{\tableStretch}{1.9}
-\newcommand{\heroTableStretch}{2.0}
+\newcommand{\heroTableStretch}{1.5}
 \newcommand{\kappaStretch}{1.4}
 \newcommand{\kappaRowGap}{0.5cm}
 
@@ -215,7 +215,7 @@
   A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$.
   Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
   separate the effects of $N$ and $D$ when the two exponents are close.
-  Choosing $N$ and $D$ independently separates them, and the fit then predicts
+  Choosing $N$ and $D$ independently separates them, and the fit predicts
   held-out models better.
 \end{alertcard}\cardgap
 
@@ -258,8 +258,8 @@
     \toprule
     Design & Ratios $k$ & $\kappa_{A,B}$ \\
     \midrule\addlinespace[\kappaRowGap]
-    One ratio & 1 to 20 & $10^{3}$--$10^{4}$ \\[\kappaRowGap]
-    Two ratios & 20 and 400 & 27 \\\addlinespace[\kappaRowGap]
+    One ratio & 1--20 & $10^{3}$--$10^{4}$ \\[\kappaRowGap]
+    Two ratios & 20, 400 & 27 \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
@@ -298,7 +298,7 @@
   {\Sfive
   Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
   the \CO{} error is bias, not conditioning.
-  IsoFLOP curves: loss at constant compute $C$ (Hoffmann et al., 2022, Figure~3).\par}
+  IsoFLOP curves (constant compute $C$): Hoffmann et al.\ (2022), Figure~3.\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
@@ -315,8 +315,13 @@
 % -- Card: Main result --
 \begin{alertcard}{Main result}
   \opencorr{\tuneMainResult}
-  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, seed-paired
-  fits with lower held-out RMSE for \NC{}:\par
+  $\sim$1,900 LLaMA-style models.
+  Laws: Hoffmann et al.\ (2022, Chinchilla), Kaplan et al.\ (2020), Droppo and Elibol (2021),
+  Muennighoff et al.\ (2025, repeated-data).
+  Corpora: C4 (Raffel et al., 2020), Wikipedia (Wikimedia, 2023),
+  RedPajama-V2 (Weber et al., 2024), Cosmopedia (Ben Allal et al., 2024),
+  peS2o (Soldaini and Lo, 2023).
+  Fit seeds 0--29, paired; lower held-out RMSE for \NC{}:\par
   \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
     \toprule
@@ -334,7 +339,7 @@
 % -- Card: Holdout prediction --
 \begin{card}{Holdout prediction}
   \statement{Theorem 1}
-  At leading order as $\varepsilon \to 0$, for the four laws, i.i.d.\ Gaussian residuals,
+  At leading order as $\varepsilon \to 0$, for four laws, i.i.d.\ Gaussian residuals,
   held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
      \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]

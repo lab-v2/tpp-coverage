@@ -1,4 +1,4 @@
-pdf_sha256 e68b38c25afcf9921f3f2e949be4c67dac84f07780ef23d708867ce2e5bfa2eb
+pdf_sha256 1f35c5dec4c6c93d334dd970cc3e2245206d3af5ba78e49b048701d79f1deb0b
 overfull_vbox 0
-virtual_png 1979947 4480x2880
-thumbnail_png 47253 320x206
+virtual_png 2056972 4480x2880
+thumbnail_png 48745 320x206
