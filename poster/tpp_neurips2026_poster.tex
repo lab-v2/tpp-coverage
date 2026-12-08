@@ -222,7 +222,7 @@
   Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
   separate the effects of $N$ and $D$ when their exponents are close.
   Choosing $N$ and $D$ independently separates them, and the fit predicts
-  held-out models better.
+  holdout models better.
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
@@ -257,7 +257,7 @@
   At one ratio, \mbox{as $\varepsilon \to 0$},
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
-  Chinchilla, $\varepsilon = 0.06$; $K \geq 2$ ratios evenly spaced on a log scale:\par\vskip0.25cm
+  Chinchilla, $\varepsilon = 0.06$; $K \geq 2$ ratios evenly log-spaced:\par\vskip0.25cm
   {\centering\renewcommand{\arraystretch}{\kappaStretch}%
   \setlength{\tabcolsep}{1em}%
   \begin{tabular}{@{}ccc@{}}
@@ -304,7 +304,7 @@
   \figuretitle{IsoFLOP curves}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
-  Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
+  Kaplan's law, RedPajama, first epoch. Holdout $R^2$: \CO{} 0.51, \NC{} 0.91;
   \CO{}'s error is bias, not conditioning.
   IsoFLOP curves (constant compute $C$): Hoffmann et al.\ (2022), Figure~3.\par}
 \end{card}
@@ -339,11 +339,11 @@
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
     Models & \CO{} & \NC{} & \CO{} & \NC{} \\
     \midrule
-    Training & 0.985 & 0.953 & 0.174 & 0.202 \\
-    Held-out & 0.837 & 0.932 & 0.237 & 0.156 \\
+    Training ($N \leq 47.9$M) & 0.985 & 0.953 & 0.174 & 0.202 \\
+    Holdout ($N \leq 76.5$M) & 0.837 & 0.932 & 0.237 & 0.156 \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
-  \NC{} has lower held-out RMSE in 97.3\% of seed-paired fits
+  \NC{} has lower holdout RMSE in 97.3\% of seed-paired fits
   (1,460 of 1,500; 95\% CI [96.4\%, 98.0\%]).
   At equal compute against \CO{} subsets with \mbox{$V_K < \tau_K$}:
   68.5\% (Chinchilla), 57.4\% (Droppo-Elibol), 80.6\% (Kaplan).
@@ -353,7 +353,7 @@
 \begin{card}{Holdout prediction}
   \statement{Theorem 1}
   At leading order as $\varepsilon \to 0$, for four laws, i.i.d.\ Gaussian residuals,
-  held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
+  holdout models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
      \E\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
      < \E\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
