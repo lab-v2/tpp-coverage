@@ -15,13 +15,13 @@ sys.path.insert(0, str(GC))
 
 import exact_kappa  # noqa: E402
 
-# Poster row label, K, V_K / tau_K and exact kappa_AB as the poster prints them.
+# Poster row label, K, TPP range, V_K / tau_K and exact kappa_AB as the poster prints them.
 POSTER = {
-    "bhagia2025": ("Bhagia et al.\\ (2025)", 4, "0.47", "287"),
-    "kumar2024": ("Kumar et al.\\ (2025)", 14, "0.83", "219"),
-    "gadre2024": ("Gadre et al.\\ (2025)", 2, "1.06", "106"),
-    "besiroglu2024": ("Besiroglu et al.\\ (2024)", 151, "8.52", "56"),
-    "hoffmann2022": ("Hoffmann et al.\\ (2022)", 151, "5.55", "17"),
+    "bhagia2025": ("Bhagia et al.\\ (2025)", 4, "20--200", "0.47", "287"),
+    "kumar2024": ("Kumar et al.\\ (2025)", 14, "6.8--867", "0.83", "219"),
+    "gadre2024": ("Gadre et al.\\ (2025)", 2, "20--320", "1.06", "106"),
+    "besiroglu2024": ("Besiroglu et al.\\ (2024)", 151, "0.036--341", "8.52", "56"),
+    "hoffmann2022": ("Hoffmann et al.\\ (2022)", 151, "0.036--341", "5.55", "17"),
 }
 
 
@@ -30,19 +30,22 @@ def test_poster_rows_are_the_computed_values() -> None:
     results = pd.read_csv(GC / "results.csv").set_index("key")
     tex = (REPO / "poster" / "tpp_neurips2026_poster.tex").read_text()
     assert set(kappas) == set(POSTER)
-    for key, (label, k, margin, kappa) in POSTER.items():
+    for key, (label, k, span, margin, kappa) in POSTER.items():
         row = results.loc[key]
+        ratios = [float(v) for v in row["k_distinct"].split()]
+        assert span == f"{min(ratios):.2g}--{max(ratios):.3g}"
         assert int(row["K"]) == k
         assert f"{row['V_K_own_beta'] / row['tau_K_own_beta']:.2f}" == margin
         assert f"{kappas[key]:.0f}" == kappa
         printed = re.search(
-            re.escape(label) + r" & (\d+) & (?:\\textbf\{)?([\d.]+)\}? & (\d+) ", tex
+            re.escape(label) + r" & (\d+) & ([\d.]+--[\d.]+) & (?:\\textbf\{)?([\d.]+)\}? & (\d+) ",
+            tex,
         )
-        assert printed and printed.groups() == (str(k), margin, kappa), key
+        assert printed and printed.groups() == (str(k), span, margin, kappa), key
 
 
 def test_rows_are_sorted_by_kappa() -> None:
-    values = [int(v[3]) for v in POSTER.values()]
+    values = [int(v[4]) for v in POSTER.values()]
     assert values == sorted(values, reverse=True)
 
 
