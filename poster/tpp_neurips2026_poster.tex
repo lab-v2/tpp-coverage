@@ -24,7 +24,8 @@
 \newcommand{\tunePublished}{0.19cm}
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
-\newcommand{\tuneMainResult}{-0.29cm}
+\newcommand{\tuneMainResult}{-0.02cm}
+\newcommand{\tuneFigure}{0.17cm}
 
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
@@ -35,7 +36,7 @@
 \newcommand{\tuneThresholdBelow}{-0.26cm}
 
 % -- Table row spacing: fills each column to the body bottom --
-\newcommand{\tableStretch}{1.25}
+\newcommand{\tableStretch}{1.4}
 \newcommand{\heroTableStretch}{2.0}
 \newcommand{\kappaStretch}{1.4}
 \newcommand{\kappaRowGap}{0.89cm}
@@ -213,12 +214,12 @@
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
-\begin{card}{\CO{} (collinear) and \NC{} (non-collinear) designs}
+\begin{card}{Two ways to choose training runs}
   \opencorr{\tuneDesigns}
   \begin{itemize}
-    \item \textbf{\CO{}:} $D = kN$ for one of a few fixed $k$:
-      lines through the origin of the $(N, D)$ plane.
-    \item \textbf{\NC{}:} $N$ and $D$ chosen independently, so $k$ varies between models.
+    \item \textbf{\CO{} (collinear):} $D = kN$ for a few fixed $k$.
+    \item \textbf{\NC{} (non-collinear):} $N$ and $D$ chosen independently,
+      so $k$ varies.
   \end{itemize}
 \end{card}\cardgap
 
@@ -256,7 +257,7 @@
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
 
 % -- Card: TPP-diversity threshold --
-\begin{alertcard}[last]{TPP-diversity threshold}
+\begin{alertcard}[last]{The spread of ratios a fit needs}
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax
   \belowdisplayshortskip=\belowdisplayskip
   \statement{Proposition 1}
@@ -281,14 +282,15 @@
 \begin{minipage}[t][\bodyheight][t]{\colw}
 
 % -- Card: Figure 1 (a) over Figure 1 (c) --
-\begin{card}[height=\bodyheight, foot]{Kaplan's law fitted on RedPajama, first epoch}
+\begin{card}[height=\bodyheight, foot]{A \CO{} fit misses the held-out models}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
+  \opencorr{\tuneFigure}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
-  Top (Fig. 1a): fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models.
-  Bottom (Fig. 1c): isoFLOP curves coloured by compute $C$ (CO dashed, NC solid).
-  Held-out $R^2$, seed 0: \CO{} 0.51, \NC{} 0.91;
-  the \CO{} error here comes from bias, not conditioning.\par}
+  Kaplan's law, RedPajama, first epoch.
+  Top: fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models.
+  Bottom: isoFLOP curves coloured by compute $C$ (CO dashed, NC solid).
+  Held-out $R^2$: \CO{} 0.51, \NC{} 0.91; the \CO{} error is bias, not conditioning.\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
@@ -303,10 +305,9 @@
 \newcommand{\Cthreecards}{%
 
 % -- Card: Main result --
-\begin{alertcard}{Main result}
+\begin{alertcard}{\NC{} wins 97.3\% of comparisons}
   \opencorr{\tuneMainResult}
-  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set;
-  \NC{} wins (seed-paired):\par
+  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set, seed-paired:\par
   \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
     \toprule
@@ -322,9 +323,9 @@
 \end{alertcard}\cardgap
 
 % -- Card: Holdout prediction --
-\begin{card}{Holdout prediction}
+\begin{card}{\NC{} has lower expected held-out error}
   \statement{Theorem 1}
-  At leading order as $\varepsilon \to 0$, for any of the four laws, i.i.d.\ Gaussian residuals,
+  At leading order as $\varepsilon \to 0$, for the four laws, i.i.d.\ Gaussian residuals,
   held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
      \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
@@ -333,7 +334,7 @@
 \end{card}\cardgap
 
 % -- Card: The threshold on published designs --
-\begin{card}{The threshold on published designs}
+\begin{card}{Most published designs fail the threshold}
   \opencorr{\tunePublished}
   {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrrr@{}}
     \toprule
@@ -348,7 +349,7 @@
 \end{card}\cardgap
 
 % -- Card: Design recipe --
-\begin{card}{Design recipe}
+\begin{card}{Recipe: two ratios far enough apart}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
     \item Choose $k_1$ and the smallest passing spread $R$ ($\kappa_{\mathrm{target}} = 100$).
