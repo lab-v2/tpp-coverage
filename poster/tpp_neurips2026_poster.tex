@@ -39,8 +39,8 @@
 % -- Table row spacing: fills each column to the body bottom --
 \newcommand{\tableStretch}{1.0}
 \newcommand{\heroTableStretch}{1.15}
-\newcommand{\kappaStretch}{1.0}
-\newcommand{\kappaRowGap}{0.08cm}
+\newcommand{\kappaStretch}{1.3}
+\newcommand{\kappaRowGap}{0.145cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -240,9 +240,7 @@
   \opencorr{\tuneLaw}%
   \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
   \belowdisplayshortskip=\belowdisplayskip
-  The Chinchilla law is
-  \[ \mbox{\Sthree$\displaystyle L(N, D) = A N^{-\alpha} + B D^{-\beta} + E.$} \]
-  At one ratio, $D = kN$, with close exponents, $\alpha \approx \beta$,
+  The Chinchilla law at one ratio, $D = kN$, with close exponents, $\alpha \approx \beta$, is
   \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
      \approx \psi N^{-\alpha} + E,$} \]
   where $\psi := A + B k^{-\alpha}$. For a small gap $\varepsilon := |\alpha - \beta|$ the two terms
@@ -370,7 +368,6 @@
     \toprule
     Design & $K$ & $V_K / \tau_K$ & $\kappa_{A,B}$ \\
     \midrule
-    Sardana et al.\ (2025) & 12 & \textbf{1.70} & 642 \\
     Bhagia et al.\ (2025) & 4 & 0.47 & 287 \\
     Kumar et al.\ (2025) & 14 & 0.83 & 219 \\
     Gadre et al.\ (2025) & 2 & \textbf{1.06} & 106 \\
@@ -428,8 +425,7 @@
 \begin{textblock*}{\colw}(48.333cm,86.0cm)\parbox[t]{\colw}{\Sfive\centering\color{darkblue}
   References: Kaplan et al.\ (2020), arXiv:2001.08361;
   Droppo and Elibol (2021), Interspeech;\\
-  Hoffmann et al.\ (2022), NeurIPS; Muennighoff et al.\ (2025), JMLR;
-  Sardana et al.\ (2025), ICML;\\
+  Hoffmann et al.\ (2022), NeurIPS; Muennighoff et al.\ (2025), JMLR;\\
   Bhagia et al.\ (2025), COLM; Kumar et al.\ and Gadre et al.\ (2025), ICLR;
   Besiroglu et al.\ (2024), arXiv:2404.10102.\par}
 \end{textblock*}

@@ -17,7 +17,6 @@ import exact_kappa  # noqa: E402
 
 # Poster row label, K, V_K / tau_K and exact kappa_AB as the poster prints them.
 POSTER = {
-    "sardana2023": ("Sardana et al.\\ (2025)", 12, "1.70", "642"),
     "bhagia2025": ("Bhagia et al.\\ (2025)", 4, "0.47", "287"),
     "kumar2024": ("Kumar et al.\\ (2025)", 14, "0.83", "219"),
     "gadre2024": ("Gadre et al.\\ (2025)", 2, "1.06", "106"),
