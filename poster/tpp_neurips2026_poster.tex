@@ -30,7 +30,7 @@
 
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
-\newcommand{\tuneTakeawaysListEnd}{-0.53cm}
+\newcommand{\tuneTakeawaysListEnd}{-0.46cm}
 
 % -- Gaps around displayed formulas --
 \newcommand{\tuneBodyDisplays}{-0.25cm}
@@ -353,8 +353,9 @@
 % -- Card: Holdout prediction --
 \begin{card}{Holdout prediction}
   \statement{Theorem 1}
-  At leading order as $\varepsilon \to 0$, for four laws, i.i.d.\ Gaussian residuals,
-  holdout models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
+  At leading order as $\varepsilon \to 0$, for four laws with i.i.d.\ Gaussian residuals.
+  Holdout models $H$ lie at ratios $k'$ outside the training ratios (ours: larger models,
+  55.5M--76.5M, $k' = 6$--$7$). \CO{} at one ratio, \NC{} covering the $(N, D)$ plane:
   \[ \mbox{\Sthree$\displaystyle
      \E\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
      < \E\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
@@ -383,8 +384,7 @@
 \begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
-    \item Choose a target condition number, here 100, and $K \geq 2$ ratios
-      $k_1 < \dots < k_K$.
+    \item Choose a target condition number and $K \geq 2$ ratios $k_1 < \dots < k_K$.
     \item Move the ratios apart until $V_K \geq \tau_K$.
     \item Check the exact $\kappa_{A,B}$, then train equal runs at each ratio, $N$ log-uniform.
   \end{enumerate}\vskip\tuneRecipeListEnd
@@ -396,10 +396,10 @@
   \begin{itemize}
     \item \textbf{A fixed TPP ratio} is for training one model,
       not fitting a scaling~law.
-    \item \textbf{With one ratio}, report $\psi$ only.
-  \end{itemize}\vskip\tuneTakeawaysListEnd
-  \textbf{Larger models:} the rates and the threshold have no model-size term, so the
-  same check applies to LLMs of any size.
+    \item \textbf{Below the threshold} ($V_K < \tau_K$), do not report $A$ and $B$ separately.
+    \item \textbf{Larger models:} the rates and the threshold have no model-size term, so the
+      same check applies to LLMs of any size.
+  \end{itemize}\vskip\tuneTakeawaysListEnd\hrule height 0pt
 \end{alertcard}
 }%
 \setlength{\herogap}{0pt}\setbox\colstack=\vbox{\hsize=\colw\linewidth=\colw\Cthreecards}%
