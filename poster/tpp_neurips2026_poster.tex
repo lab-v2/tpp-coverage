@@ -20,17 +20,28 @@
 
 % -- Gap between a card's title and its first line --
 \newcommand{\tuneDesigns}{-0.42cm}
-\newcommand{\tuneLaw}{0cm}
+\newcommand{\tuneTldr}{-0.42cm}
+\newcommand{\tuneLaw}{-0.44cm}
 \newcommand{\tunePublished}{0.19cm}
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
-\newcommand{\tuneMainResult}{-0.23cm}
+\newcommand{\tuneMainResult}{-0.76cm}
 \newcommand{\tuneFigure}{-0.33cm}
 \newcommand{\tuneFigureTitle}{-0.2cm}
 
 % -- Gap between the end of a list and the next line --
 \newcommand{\tuneRecipeListEnd}{-0.25cm}
 \newcommand{\tuneTakeawaysListEnd}{-0.46cm}
+\newcommand{\tuneTldrListEnd}{-0.46cm}
+\newcommand{\tuneMainListEnd}{-0.46cm}
+\newcommand{\tuneLawListGap}{-0.77cm}
+\newcommand{\tuneLawListEnd}{-0.27cm}
+\newcommand{\tuneLawListGapB}{-0.76cm}
+\newcommand{\tuneThresholdListGap}{-0.95cm}
+\newcommand{\tuneThresholdListEnd}{-0.5cm}
+\newcommand{\tuneTheoremListEnd}{-0.77cm}
+\newcommand{\tuneTheoremListGap}{-0.54cm}
+\newcommand{\tuneMainListGap}{-0.45cm}
 
 % -- Gaps around displayed formulas --
 \newcommand{\tuneBodyDisplays}{-0.25cm}
@@ -38,9 +49,9 @@
 
 % -- Table row spacing: fills each column to the body bottom --
 \newcommand{\tableStretch}{1.0}
-\newcommand{\heroTableStretch}{1.15}
+\newcommand{\heroTableStretch}{1.0}
 \newcommand{\kappaStretch}{1.0}
-\newcommand{\kappaRowGap}{0.03cm}
+\newcommand{\kappaRowGap}{0.07cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -217,13 +228,15 @@
 
 % -- Card: TL;DR --
 \begin{alertcard}{TL;DR}
-  \centering
-  A scaling law predicts a model's loss as a sum of power laws in its parameters $N$ and
-  training tokens $D$.
-  Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
-  separate the effects of $N$ and $D$ when their exponents are close.
-  Choosing $N$ and $D$ independently separates them, and the fit predicts
-  holdout models (not used in the fit) better.
+  \opencorr{\tuneTldr}
+  \begin{itemize}
+    \item \textbf{Scaling law:} loss as power laws in parameters $N$ and training
+      tokens $D$.
+    \item \textbf{Fixed tokens-per-parameter (TPP) ratios} $k = D/N$ cannot separate
+      $N$ from $D$ when their exponents are close.
+    \item \textbf{Independent $N$ and $D$} separate them; better on holdout models
+      (not fitted).
+  \end{itemize}\vskip\tuneTldrListEnd\hrule height 0pt
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
@@ -241,17 +254,21 @@
   \opencorr{\tuneLaw}%
   \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
   \belowdisplayshortskip=\belowdisplayskip
-  The Chinchilla law (Hoffmann et al., 2022), with scale coefficients $A$, $B$, exponents
-  $\alpha \approx \beta$ and loss floor $E$, gives at $D = kN$ the loss
+  \begin{itemize}
+    \item \textbf{Chinchilla law} (Hoffmann et al., 2022) at $D = kN$: scale coefficients
+      $A$, $B$, exponents $\alpha \approx \beta$, loss floor $E$.
+  \end{itemize}\vskip\tuneLawListGap
   \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
-     \approx \psi N^{-\alpha} + E,$} \]
-  where $\psi := A + B k^{-\alpha}$. For a small gap $\varepsilon := |\alpha - \beta|$ the two terms
-  are nearly proportional: the fit determines $\psi$, not $A$ and $B$.
-  Least squares solves for the parameters through $J^\top J$, where $J$ is the Jacobian
-  of the predicted losses in the parameters.
-  The condition number $\kappa$ (largest over smallest eigenvalue) of its $(A, B)$ block,
-  $\kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$,
-  is large when $A$ and $B$ can trade off without changing the fit.\par
+     \approx \psi N^{-\alpha} + E$} \]
+  \vskip\tuneLawListGapB
+  \begin{itemize}
+    \item \textbf{Small gap} $\varepsilon := |\alpha - \beta|$: the fit determines
+      $\psi := A + B k^{-\alpha}$, not $A$ and $B$.
+    \item \textbf{Condition number} $\kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$:
+      largest over smallest eigenvalue; $J$ is the Jacobian of the predicted losses in the
+      parameters.
+    \item \textbf{Large $\kappa_{A,B}$:} $A$ and $B$ trade off without changing the fit.
+  \end{itemize}\vskip\tuneLawListEnd
   \statement{Proposition 2, Corollary 2}
   With $D = kN$, \mbox{as $\varepsilon \to 0$}
   ($\mathrm{CI}_{0.95}$: 95\% interval width),
@@ -264,19 +281,22 @@
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax
   \belowdisplayshortskip=\belowdisplayskip
   \statement{Proposition 1}
-  With $K$ ratios $k_\ell$, a target $\kappa_{\mathrm{target}}$ and the law's token exponent
-  $\beta_{\mathrm{eff}}$ ($\beta$ for Chinchilla),
+  For $K$ ratios $k_\ell$,
   $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ to leading order in $\varepsilon$ when
-  (Kaplan et al., 2020; Droppo and Elibol, 2021: a heuristic)
   \[ \mbox{\Sthree$\displaystyle
      \underbrace{\frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}}
      - \Bigl( \frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-\beta_{\mathrm{eff}}} \Bigr)^{2}}_{V_K}
      \;\geq\;
      \underbrace{\frac{\bigl( K + \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}} \bigr)^{2}}
                       {K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
-  Exact $\kappa_{A,B}$ for our 10 model sizes (5.0M--47.9M parameters), each trained at every
-  listed ratio; $\beta = 0.28$, $\varepsilon = 10^{-4}$,
-  $\kappa_{\mathrm{target}} = 100$:\par\vskip0.25cm
+  \vskip\tuneThresholdListGap
+  \begin{itemize}
+    \item \textbf{$\beta_{\mathrm{eff}}$:} the law's token exponent ($\beta$ for
+      Chinchilla); a heuristic for Kaplan et al.\ (2020), Droppo and Elibol (2021).
+    \item \textbf{Table:} exact $\kappa_{A,B}$, our 10 model sizes (5.0M--47.9M
+      parameters) at every listed ratio; $\beta = 0.28$,
+      $\varepsilon = 10^{-4}$, $\kappa_{\mathrm{target}} = 100$.
+  \end{itemize}\vskip\tuneThresholdListEnd
   {\centering\renewcommand{\arraystretch}{\kappaStretch}%
   \setlength{\tabcolsep}{1em}%
   \begin{tabular}{@{}cccc@{}}
@@ -288,7 +308,8 @@
     2 & $\{20, 20.5\}$ & 0.0002 & $6.3 \times 10^{5}$ \\[\kappaRowGap]
     5 & $\{20, 21, 22, 23, 24\}$ & 0.004 & 23,910 \\[\kappaRowGap]
     2 & $\{20, 40\}$ & 0.11 & 916 \\[\kappaRowGap]
-    2 & $\{20, 400\}$ & 1.22 & 80 \\\addlinespace[\kappaRowGap]
+    2 & $\{20, 400\}$ & 1.22 & 80 \\[\kappaRowGap]
+    10 & $\{1, 2, 5, 10, 20, 50, 100, 200, 500, 1000\}$ & 4.52 & 20 \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
 \end{alertcard}
@@ -307,10 +328,15 @@
   \opencorr{\tuneFigure}
   \figuretitle{IsoFLOP curves}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
-  {\Sfive
-  The law of Kaplan et al.\ (2020) fitted on the RedPajama corpus, first epoch; points are
-  holdout models. Holdout $R^2$: \CO{} 0.51, \NC{} 0.91; \CO{}'s error is bias, not conditioning.
-  IsoFLOP curves (constant compute \mbox{$C = 6ND$}): Hoffmann et al.\ (2022), Figure~3.\par}
+  {\Sfive\parskip=0pt
+  \begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Fit:} the law of Kaplan et al.\ (2020), RedPajama corpus, first epoch;
+      points are holdout models.
+    \item \textbf{Holdout $R^2$:} \CO{} 0.51, \NC{} 0.91; \CO{}'s error is bias, not
+      conditioning.
+    \item \textbf{IsoFLOP curves} (constant compute \mbox{$C = 6ND$}): Hoffmann et al.\
+      (2022), Figure~3.
+  \end{itemize}}
 \end{card}
 \end{minipage}
 \end{textblock*}
@@ -327,12 +353,15 @@
 % -- Card: Main result --
 \begin{alertcard}{Main result}
   \opencorr{\tuneMainResult}
-  We trained $\sim$1,900 models (5.0M--76.5M parameters).
-  Laws fitted: Chinchilla, Kaplan, Droppo-Elibol and repeated-data (Muennighoff et al., 2025).
-  Corpora: C4 (Raffel et al., 2020), Wikipedia (Wikimedia, 2023),
-  RedPajama-V2 (Weber et al., 2024), Cosmopedia (Ben Allal et al., 2024),
-  peS2o (Soldaini and Lo, 2023).
-  30 optimizer seeds per fit; means over laws, corpora, epochs and seeds:\par
+  \begin{itemize}
+    \item \textbf{Models:} $\sim$1,900 trained, 5.0M--76.5M parameters; 30 optimizer
+      seeds per fit.
+    \item \textbf{Laws:} Chinchilla, Kaplan, Droppo-Elibol, repeated-data
+      (Muennighoff et al., 2025).
+    \item \textbf{Corpora:} C4 (Raffel et al., 2020), Wikipedia (Wikimedia, 2023),
+      RedPajama (Weber et al., 2024), Cosmopedia (Ben Allal et al., 2024),
+      peS2o (Soldaini and Lo, 2023).
+  \end{itemize}\vskip\tuneMainListGap
   \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}%
   \setlength{\tabcolsep}{1em}%
@@ -340,25 +369,31 @@
     \toprule
     & \multicolumn{2}{c}{$R^2$} & \multicolumn{2}{c}{RMSE} \\
     \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-    Models & \CO{} & \NC{} & \CO{} & \NC{} \\
+    Mean over fits & \CO{} & \NC{} & \CO{} & \NC{} \\
     \midrule
     Training ($N \leq 47.9$M) & 0.985 & 0.953 & 0.174 & 0.202 \\
     Holdout ($N \leq 76.5$M) & 0.837 & 0.932 & 0.237 & 0.156 \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
-  \NC{} has lower holdout RMSE in 97.3\% of \CO{}-\NC{} pairs with the same law, corpus and
-  seed (1,460 of 1,500; 95\% CI [96.4\%, 98.0\%]).
-  Against \CO{} subsets with \mbox{$V_K < \tau_K$}, at the same number of runs:
-  68.5\% (Chinchilla), 57.4\% (Droppo-Elibol), 80.6\% (Kaplan).
+  \vskip\tuneMainListGap
+  \begin{itemize}
+    \item \textbf{\NC{} has lower holdout RMSE} in 97.3\% of \CO{}-\NC{} pairs with the same
+      law, corpus and seed (1,460 of 1,500; 95\% CI [96.4\%, 98.0\%]).
+    \item \textbf{Against \CO{} subsets with \mbox{$V_K < \tau_K$}}, at the same number of
+      runs: 68.5\% (Chinchilla), 57.4\% (Droppo-Elibol), 80.6\% (Kaplan).
+  \end{itemize}\vskip\tuneMainListEnd\hrule height 0pt
 \end{alertcard}\cardgap
 
 % -- Card: Holdout prediction --
 \begin{card}{Holdout prediction}
   \statement{Theorem 1}
-  At leading order as $\varepsilon \to 0$, for the four laws above with i.i.d.\ Gaussian
-  residuals.
-  Holdout models $H$ lie at ratios $k'$ outside the training ratios (ours: larger models,
-  55.5M--76.5M, $k' = 6$--$7$). \CO{} with $D = kN$, \NC{} covering the $(N, D)$ plane:
+  For the four laws above with i.i.d.\ Gaussian residuals, as $\varepsilon \to 0$:
+  \vskip\tuneTheoremListGap
+  \begin{itemize}
+    \item \textbf{Holdout models $H$:} ratios $k'$ not trained on (ours: larger,
+      $k' = 6$--$7$).
+    \item \textbf{Designs:} \CO{} with $D = kN$, \NC{} covering the $(N, D)$ plane.
+  \end{itemize}\vskip\tuneTheoremListEnd
   \[ \mbox{\Sthree$\displaystyle
      \E\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
      < \E\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
@@ -401,8 +436,8 @@
     \item \textbf{A fixed TPP ratio} is for training one model,
       not fitting a scaling~law.
     \item \textbf{Below the threshold} ($V_K < \tau_K$), do not report $A$ and $B$ separately.
-    \item \textbf{Larger models:} the rates of Proposition 2 and the threshold have no
-      model-size term, so the same check applies to LLMs of any size.
+    \item \textbf{Larger models:} neither Proposition 2 nor the threshold has a
+      model-size term.
   \end{itemize}\vskip\tuneTakeawaysListEnd\hrule height 0pt
 \end{alertcard}
 }%
