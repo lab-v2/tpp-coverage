@@ -25,7 +25,7 @@
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
 \newcommand{\tuneMainResult}{-0.23cm}
-\newcommand{\tuneFigure}{0cm}
+\newcommand{\tuneFigure}{-0.33cm}
 \newcommand{\tuneFigureTitle}{-0.2cm}
 
 % -- Gap between the end of a list and the next line --
@@ -293,11 +293,12 @@
 \begin{card}[height=\bodyheight, foot]{Fitted loss surfaces}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \opencorr{\tuneFigure}
-  \figuretitle{Constant-compute curves}
+  \figuretitle{IsoFLOP curves}
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
   Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
-  the \CO{} error is bias, not conditioning.\par}
+  the \CO{} error is bias, not conditioning.
+  IsoFLOP curves: loss at constant compute $C$ (Hoffmann et al., 2022, Figure~3).\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
