@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-Joshua Shay Kricheli*, Alexander Lawrence Reid*, Soumajyoti Sarkar, Venkata Gandikota, Paulo Shakarian<br/>
+<a href="https://krichelj.github.io/">Joshua Shay Kricheli</a>*, <a href="https://www.linkedin.com/in/alexander-lawrence-reid/">Alexander Lawrence Reid</a>*, <a href="https://soumajyoti.github.io">Soumajyoti Sarkar</a>, <a href="https://sites.google.com/view/gvenkata">Venkata Gandikota</a>, <a href="https://ecs.syracuse.edu/faculty-staff/paulo-shakarian">Paulo Shakarian</a><br/>
 <sub>* equal contribution</sub>
 </p>
 

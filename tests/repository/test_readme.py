@@ -86,8 +86,11 @@ def test_bibtex_matches_the_arxiv_paper() -> None:
 
 
 def test_byline_lists_the_authors_in_order() -> None:
-    byline = re.search(r"<p align=\"center\">\n(Joshua.*?)<br/>", README).group(1)
-    assert [a.strip(" *") for a in byline.split(",")] == AUTHORS
+    byline = re.search(r"<p align=\"center\">\n(<a href[^\n]*?Joshua.*?)<br/>", README).group(1)
+    names = [re.sub(r"<[^>]+>", "", a).strip(" *") for a in byline.split(",")]
+    assert names == AUTHORS
+    # each name links to its author's page (owner, 2026-12-07)
+    assert len(re.findall(r'<a href="https://[^"]+">', byline)) == len(AUTHORS)
 
 
 def test_citation_cff_agrees_with_the_readme() -> None:
