@@ -1,40 +1,46 @@
 % NeurIPS 2026 poster: Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation.
-% Build: make (from this folder), with xelatex. 140 x 90 cm landscape, the NeurIPS maximum.
-% Theme: gemini (theme/, MIT) for its colours; the layout is placed on an exact grid with textpos.
-% Logos come from ../images (SVG, converted by the Makefile); figures from figures/ (poster renders
-% of the paper's Figure 1 (a) and (c) from its own code and data). Every number and formula is the paper's.
+% Build with `make` in this folder (xelatex). README.md has the grid and the gates.
 %
-% Grid (cm, origin top-left): 3.00 margins; 3 columns of 43.333 with 2.00 gutters,
-% C1 3-46.333 | C2 48.333-91.667 | C3 93.667-137, symmetric about x = 70. Header rule
-% 13.00-13.20; body 15.20-83.60; footer rule 85.60-85.80, footer text from 86.30. Every block is a
-% card whose fill spans its column exactly, with 0.80 padding on all four sides; blocks in a column
-% are 1.00 apart, and the last card of each column stretches to the body bottom.
-% Type scale: 90 (title), 44 (block titles, authors, displays),
-% 30 (body), 24 (caption, footer).
+% Contents
+%   1. Tuning constants     the only numbers to change after editing a card's text
+%   2. Packages and fonts
+%   3. Colours and text style
+%   4. Cards                the block every piece of content sits in
+%   5. Column layout
+%   6. Title and authors
+%   7. Poster               header, column 1, column 2, column 3, footer
+
 \documentclass[final]{beamer}
-% ==== Hand-tuned offsets, all in one place (each one is guarded by a gate in tests/poster/test_grid.py
-% that fails when a content edit makes it wrong; change the constant named after the card you edited).
-% Title to body (gate: title-to-body 0.70 +- 0.15): a card that opens with a list, a display or a table
-% starts with that element's own skip; \opencorr{<offset>} takes it back.
-\newcommand{\tuneDesigns}{-0.42cm}       % CO and NC designs: itemize topsep
-\newcommand{\tuneLaw}{0cm}           % The one-ratio card: the gap above its opening line
-\newcommand{\tunePublished}{0.19cm}      % The threshold on published designs: the table's top rule
-\newcommand{\tuneRecipe}{-0.49cm}        % Design recipe: enumerate topsep
-\newcommand{\tuneTakeaways}{-0.47cm}     % Takeaways: itemize topsep
-\newcommand{\tuneMainResult}{-0.29cm}    % Main result: the first line's cap height under the title
-% Gaps inside a card (gate: equal gaps within 0.15): a list's bottom skip before the next paragraph.
-\newcommand{\tuneRecipeListEnd}{-0.25cm} % Design recipe: enumerate end to the k example
-\newcommand{\tuneTakeawaysListEnd}{-0.48cm} % Takeaways: itemize end to Limitations
-% Display gaps (gate: display ink 0.50 +- 0.15 from its neighbours).
-\newcommand{\tuneBodyDisplays}{-0.25cm}  % body-size displays sit on the line grid (The law and one ray)
-% Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
-\newcommand{\tableStretch}{1.25}
-\newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
-\newcommand{\kappaStretch}{1.4}
-\newcommand{\kappaRowGap}{0.89cm} % the kappa table: extra space between its law rows, so C1 fills its height % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
-% The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
-% the next line.
+
+
+% ==== 1. Tuning constants ====================================================
+% Each one is checked by tests/poster/test_grid.py; after editing a card, change
+% the constant named after it until the tests pass.
+
+% -- Gap between a card's title and its first line --
+\newcommand{\tuneDesigns}{-0.42cm}
+\newcommand{\tuneLaw}{0cm}
+\newcommand{\tunePublished}{0.19cm}
+\newcommand{\tuneRecipe}{-0.49cm}
+\newcommand{\tuneTakeaways}{-0.47cm}
+\newcommand{\tuneMainResult}{-0.29cm}
+
+% -- Gap between the end of a list and the next line --
+\newcommand{\tuneRecipeListEnd}{-0.25cm}
+\newcommand{\tuneTakeawaysListEnd}{-0.48cm}
+
+% -- Gaps around displayed formulas --
+\newcommand{\tuneBodyDisplays}{-0.25cm}
 \newcommand{\tuneThresholdBelow}{-0.26cm}
+
+% -- Table row spacing: fills each column to the body bottom --
+\newcommand{\tableStretch}{1.25}
+\newcommand{\heroTableStretch}{2.0}
+\newcommand{\kappaStretch}{1.4}
+\newcommand{\kappaRowGap}{0.89cm}
+
+
+% ==== 2. Packages and fonts ==================================================
 
 \usepackage[size=custom,width=140,height=90,scale=1.2083]{beamerposter}
 \usetheme{gemini}
@@ -42,9 +48,8 @@
 \usepackage{amsmath,booktabs,graphicx}
 \usepackage[absolute,overlay]{textpos}
 \usepackage[most]{tcolorbox}
-% Images are found through TEXINPUTS, set by the Makefile (figures/, build/assets/, ../images/).
 
-% Every text in Latin Modern Roman (the theme's Lato and Raleway are replaced) and math in Latin Modern Math.
+% -- Latin Modern everywhere, replacing the theme's Lato and Raleway --
 \usefonttheme{serif}
 \setmainfont{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
   BoldItalicFont=*-bolditalic]
@@ -54,102 +59,136 @@
 \setfontfamily\Lato{lmroman10}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold]
 \usepackage{unicode-math}
 \setmathfont{Latin Modern Math}
-% CO blue and NC red as in the paper's Figure 1 (matplotlib C0 and C3); orange for the headline numbers only.
+
+
+% ==== 3. Colours and text style ==============================================
+
+% -- Colours: CO blue and NC red as in the paper's Figure 1 --
 \definecolor{co}{RGB}{31, 119, 180}
 \definecolor{nc}{RGB}{214, 39, 40}
 \definecolor{accent}{RGB}{212, 69, 0}
 \definecolor{cardplain}{RGB}{243, 245, 249}
+\colorlet{cardalert}{lightblue}
+
 \newcommand{\CO}{\textcolor{co}{\textbf{CO}}}
 \newcommand{\NC}{\textcolor{nc}{\textbf{NC}}}
-\colorlet{cardalert}{lightblue}
-% Ragged-right body, no hyphenation: a poster is read at a distance.
+
+% -- Type scale: title, headings and displays, body, captions --
+\newcommand{\Stwo}{\fontsize{90}{96}\selectfont}
+\newcommand{\Sthree}{\fontsize{44}{52}\selectfont}
+\newcommand{\Sfour}{\fontsize{30}{37}\selectfont}
+\newcommand{\Sfive}{\fontsize{24}{28}\selectfont}
+
+% -- Paragraphs: ragged right, no hyphenation, fixed math spacing --
 \hyphenpenalty=10000 \exhyphenpenalty=10000
-% Fixed math spacing, so a ragged line never stretches the space around = or +.
 \thickmuskip=5mu \medmuskip=4mu
+
+% -- Lists and beamer chrome --
 \setbeamertemplate{itemize items}[circle]
 \setlength{\leftmargini}{1.2em}
 \setbeamertemplate{headline}{}
 \setbeamertemplate{footline}{}
 
-% The four sizes of the type scale.
-\newcommand{\Stwo}{\fontsize{90}{96}\selectfont}
-\newcommand{\Sthree}{\fontsize{44}{52}\selectfont}
-\newcommand{\Sfour}{\fontsize{30}{37}\selectfont}
-\newcommand{\Sfive}{\fontsize{24}{28}\selectfont}
+% -- "Proposition 1." and the like --
 \newcommand{\statement}[1]{{\color{darkblue}\bfseries #1.}\ }
 
-% A card: fill across the column(s), 0.80 padding, title centred, body ragged right.
+
+% ==== 4. Cards ===============================================================
+
+% -- Box: fills its column, 0.80 cm padding --
 \tcbset{cardbase/.style={enhanced, colframe=white, boxrule=0pt, arc=0pt, boxsep=0pt, left=0.8cm, right=0.8cm,
   top=0.8cm, bottom=0.8cm, before skip=0pt, after skip=0pt}}
-\newlength{\dispskip}\setlength{\dispskip}{0.52cm}% one display skip, poster-wide
-% A body-size display sits on the line grid (baselineskip), a 44 pt one does not (lineskip): the
-% body-size ones take 0.25 cm less skip, so every display's ink is 0.5 cm from its neighbours.
+
+% -- Display skips --
+\newlength{\dispskip}\setlength{\dispskip}{0.52cm}
 \newcommand{\bodydisplays}{\abovedisplayskip=\dimexpr\dispskip+\tuneBodyDisplays\relax \belowdisplayskip=\abovedisplayskip
   \abovedisplayshortskip=\abovedisplayskip \belowdisplayshortskip=\abovedisplayskip}
+
+% -- Title line, then the body's text settings --
 \newcommand{\cardhead}[1]{\Sfour\abovedisplayskip=\dispskip \belowdisplayskip=\dispskip
   \abovedisplayshortskip=\dispskip \belowdisplayshortskip=\dispskip\parskip=0.25em{\centering\Sthree\bfseries\color{darkblue}#1\par}\vskip0.2em\RaggedRight}
+
+% -- The two card kinds: plain (grey) and alert (blue) --
 \newtcolorbox{card}[2][]{cardbase, colback=cardplain, before upper={\cardhead{#2}}, #1}
 \newtcolorbox{alertcard}[2][]{cardbase, colback=cardalert, before upper={\cardhead{#2}}, #1}
-% Title to body: a card opening with a list, a display or a table starts with that element's own
-% skip (topsep, abovedisplayskip, the table's top rule); \opencorr{<cm>} takes it back so every card's
-% body ink starts 0.70 cm below its title's ink (tests/poster/test_grid.py measures it).
-\newcommand{\opencorr}[1]{\vskip#1\relax}
-% The 1.00 cm between stacked cards.
-\newcommand{\cardgap}{\par\vskip1cm}
-% The Main result card's two internal gaps (above and below its table): a base gap plus C3's spare
-% height, split equally; \herodelta evens the ink gaps (the table's rules against the body's ink).
-\newlength{\herogap}\newlength{\herobase}\setlength{\herobase}{0.5cm}\newlength{\herodelta}\setlength{\herodelta}{0.01cm}
+
+% -- Spacing helpers --
+\newcommand{\opencorr}[1]{\vskip#1\relax}  % shifts a card's first line (takes a \tune constant)
+\newcommand{\cardgap}{\par\vskip1cm}       % between stacked cards
+
+
+% ==== 5. Column layout =======================================================
+
+% -- Sizes: 3 columns of 43.333 cm, 2 cm apart, body 68.4 cm high --
 \newlength{\bodyheight}\setlength{\bodyheight}{68.4cm}
-% Column width (134 - 2 x 2) / 3; card text width 41.733.
 \newlength{\colw}\setlength{\colw}{43.333cm}
-% \lastcard stretches a column's last card to the body bottom; build with \stretchfalse to measure natural heights.
-% A column's last card ends at the body bottom; its lower part (after \tcblower) sits at the card's foot,
-% so every column's ink ends 0.80 above it.
+
+% -- A column's last card stretches to the body bottom --
 \tcbset{foot/.style={segmentation hidden, valign lower=bottom, middle=0pt,
   before lower={\Sfour\parskip=0.25em\RaggedRight}}}
-\tcbset{last/.style={height=\restheight, foot}}% \tcbset{last/.style={}} gives the natural heights
-% A column: its stacked cards, then a last card that takes the rest of the body height.
+\tcbset{last/.style={height=\restheight, foot}}
 \newsavebox{\colstack}
 \newlength{\restheight}
 \newcommand{\measurestack}[1]{\setlength{\restheight}{\dimexpr\bodyheight-\ht#1-\dp#1-1cm\relax}}
+
+% -- Main result card: column 3's spare height goes above and below its table --
+\newlength{\herogap}\newlength{\herobase}\setlength{\herobase}{0.5cm}\newlength{\herodelta}\setlength{\herodelta}{0.01cm}
+
+
+% ==== 6. Title and authors ===================================================
 
 \title{Tokens-per-Parameter Coverage Is Critical for\\Robust LLM Scaling Law Extrapolation}
 \author{Joshua Shay Kricheli\textsuperscript{1,$\|$} \quad Alexander Lawrence Reid\textsuperscript{1,$\|$} \quad
   Soumajyoti Sarkar\textsuperscript{2,$*$} \quad Venkata Gandikota\textsuperscript{1} \quad Paulo Shakarian\textsuperscript{1}}
 \institute{\textsuperscript{1}Syracuse University \qquad \textsuperscript{2}Amazon AGI Foundations}
 
+
+
+% ==== 7. Poster ==============================================================
+
 \begin{document}
 \begin{frame}[t]
 
-% ==== header: SU AI Institute over Leibniz Lab plus the SU seal outer edge at 3.00, NeurIPS + QR outer edge at 137.00,
-% the two groups cover equal ink areas (gated by test_logo_groups_balanced): NeurIPS + QR 23.1 x 6.85, SU AI Institute over
-% Leibniz Lab (equal widths, 13.35) beside the Syracuse University seal (7.36 high) 21.5 x 7.4; the NeurIPS file has 0.85 bp of white at its right, trimmed; all centred on the title block's vertical centre.
+
+% ==== 7a. Header: logos, title, authors, QR code =============================
+
 \begin{textblock*}{134cm}(3cm,1.61cm)
 \makebox[134cm][s]{%
+  % -- Left: AI Institute over Leibniz Lab, then the university seal --
   \parbox[c][9.8cm][c]{21.51cm}{\makebox[21.51cm][r]{\parbox[c]{13.35cm}{\centering\includegraphics[width=13.35cm]{syracuse_ai_institute.pdf}\\[0.3cm]
     \includegraphics[width=13.35cm]{leibniz_lab.png}}\hspace{0.8cm}%
     \parbox[c]{7.36cm}{\includegraphics[height=7.36cm]{syracuse_university_seal.pdf}}}}%
   \hfill
+  % -- Centre: title, authors, affiliations --
   \parbox[c][9.8cm][c]{86cm}{\centering\color{darkblue}%
     {\Stwo\bfseries\inserttitle\par}\vskip0.5cm
     {\Sthree\insertauthor\par}\vskip0.3cm
     {\Sfour\insertinstitute\par}}%
   \hfill
+  % -- Right: NeurIPS logo, then the QR code --
   \parbox[c][9.8cm][c]{23.14cm}{\raisebox{\dimexpr3.425cm-0.5\height\relax}{\includegraphics[width=15.29cm,trim=0 0 0.85 0,clip]{neurips.pdf}}\hspace{1cm}%
     \includegraphics[height=6.85cm,trim=7.75 7.75 7.75 7.75,clip]{qr_project_page.pdf}}}
 \end{textblock*}
+
+% -- Rule under the header --
 \begin{textblock*}{134cm}(3cm,13.0cm)\noindent{\color{darkblue}\rule{134cm}{0.2cm}}\end{textblock*}
 
-% ==== C1 (3.000-46.333): the theory chain
+
+% ==== 7b. Column 1: the theory ===============================================
+
 \begin{textblock*}{\colw}(3cm,15.2cm)
 \begin{minipage}[t][\bodyheight][t]{\colw}
 \setbox\colstack=\vbox{\hsize=\colw\linewidth=\colw
+
+% -- Card: TL;DR --
 \begin{alertcard}{TL;DR}
   \centering A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$. Training all
   models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot separate the effects of $N$ and
   $D$ when the two exponents are close. Choosing $N$ and $D$ independently predicts held-out models
   better in \textcolor{accent}{\textbf{97.3\%}} of comparisons.
 \end{alertcard}\cardgap
+
+% -- Card: CO and NC designs --
 \begin{card}{\CO{} (collinear) and \NC{} (non-collinear) designs}
   \opencorr{\tuneDesigns}
   \begin{itemize}
@@ -157,6 +196,8 @@
     \item \textbf{\NC{}:} $N$ and $D$ chosen independently, so $k$ varies between models.
   \end{itemize}
 \end{card}\cardgap
+
+% -- Card: One fixed ratio gives an ill-conditioned fit --
 \begin{card}{One fixed ratio gives an ill-conditioned fit}
   \opencorr{\tuneLaw}\belowdisplayskip=\dimexpr\dispskip-0.13cm\relax\belowdisplayshortskip=\belowdisplayskip The Chinchilla law is
   \[ \mbox{\Sthree$\displaystyle L(N, D) = A N^{-\alpha} + B D^{-\beta} + E.$} \]
@@ -173,8 +214,6 @@
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
   On our 14 sizes, Chinchilla's computed CI ratio is ${\sim}10^{4}$. Per law:\par\vskip0.25cm
-  % Each rate beside the value it predicts (Table 1 of the paper and its caption; the CI ratio of
-  % the five-parameter fit at Hoffmann et al.'s parameters, Appendix: numerical rates).
   {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{}}
     \toprule
     Law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ & $\kappa_{A,B}$ \\
@@ -184,11 +223,12 @@
     \bottomrule
   \end{tabular}\par}
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
+
+% -- Card: TPP-diversity threshold --
 \begin{alertcard}[last]{TPP-diversity threshold}
   \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax \belowdisplayshortskip=\belowdisplayskip
   \statement{Proposition 1} With $K$ ratios $k_\ell$ and effective token exponent $\beta_{\mathrm{eff}}$,
   $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ to leading order when (Kaplan, Droppo-Elibol: a heuristic)
-  % The threshold, the poster's central formula, at the display size (44 pt).
   \[ \mbox{\Sthree$\displaystyle \underbrace{\frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}}
      - \Bigl( \frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-\beta_{\mathrm{eff}}} \Bigr)^{2}}_{V_K}
      \;\geq\;
@@ -198,10 +238,13 @@
 \end{minipage}
 \end{textblock*}
 
-% ==== C2 (48.333-91.667): the evidence, Figure 1 (a) over Figure 1 (c), each rendered at 41.733 x 30.41 cm
-% and set at scale 1 (its text is the poster's 23.9 and 29.9 pt).
+
+% ==== 7c. Column 2: the figure ===============================================
+
 \begin{textblock*}{\colw}(48.333cm,15.2cm)
 \begin{minipage}[t][\bodyheight][t]{\colw}
+
+% -- Card: Figure 1 (a) over Figure 1 (c) --
 \begin{card}[height=\bodyheight, foot]{Kaplan's law fitted on RedPajama, first epoch}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
@@ -210,15 +253,17 @@
 \end{minipage}
 \end{textblock*}
 
-% ==== C3 (93.667-137.000): the results and how to use them
+
+% ==== 7d. Column 3: results and how to use them ==============================
+
 \begin{textblock*}{\colw}(93.667cm,15.2cm)
 \begin{minipage}[t][\bodyheight][t]{\colw}
-% C3's spare height goes only into the Main result card's two internal gaps, equally: the column is set once
-% with no spare (\herogap = 0) to measure it, then again with the spare split between the gaps.
+% Column 3 is set twice: once to measure its spare height, then with that height
+% split above and below the Main result table.
 \newcommand{\Cthreecards}{%
+
+% -- Card: Main result --
 \begin{alertcard}{Main result}
-  % Results at body size in a table, as the reference NeurIPS 2025 posters state them; C3's spare
-  % height goes equally above and below the table.
   \opencorr{\tuneMainResult}
   $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set; \NC{} wins (seed-paired):\par\vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
@@ -232,13 +277,16 @@
   Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}). At equal compute, \NC{} beats \CO{} subsets below the
   threshold in 68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan).
 \end{alertcard}\cardgap
+
+% -- Card: Holdout prediction --
 \begin{card}{Holdout prediction}
   \statement{Theorem 1} At leading order as $\varepsilon \to 0$, for any of the four laws, i.i.d.\ Gaussian
   residuals, held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
-  % The display is set at 44 pt inside the math, so the paragraph keeps the body's 1.30 cm leading.
   \[ \mbox{\Sthree$\displaystyle \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr] < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
   \CO{} at $K \geq 2$ ratios: empirical (sufficient condition: Lemma~7).
 \end{card}\cardgap
+
+% -- Card: The threshold on published designs --
 \begin{card}{The threshold on published designs}
   \opencorr{\tunePublished}
   {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrrr@{}}
@@ -252,6 +300,8 @@
   \end{tabular}\par}
   At $\kappa_{\mathrm{target}} = 100$, 11 of 24 designs pass, no single-ratio one; our \CO{}: 0.40.
 \end{card}\cardgap
+
+% -- Card: Design recipe --
 \begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
@@ -261,6 +311,8 @@
   \end{enumerate}\vskip\tuneRecipeListEnd
   $k \in \{20, 400\}$: $V_2 / \tau_2 = 1.22$, passes; $\{20, 100\}$: 0.48, fails.
 \end{card}\cardgap
+
+% -- Card: Takeaways --
 \begin{alertcard}{Takeaways}
   \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
@@ -277,21 +329,27 @@
 \end{minipage}
 \end{textblock*}
 
-% ==== footer: C1 left at 3.000, references centred in C2, C3 right at 137.000
+
+% ==== 7e. Footer: links, references, notes ===================================
+
+% -- Rule above the footer --
 \begin{textblock*}{134cm}(3cm,85.6cm)\noindent{\color{darkblue}\rule{134cm}{0.2cm}}\end{textblock*}
-% Funding: the paper's own acknowledgement sentence (src/ack.tex); references: the works the poster names.
-% The footer blocks are top-aligned on one first baseline, the 3-line block centred between the rule (85.80)
-% and the 1.0 cm trim limit (89.00).
+
+% -- Left: project page and funding --
 \begin{textblock*}{\colw}(3cm,86.0cm)\parbox[t]{\colw}{\Sfive\raggedright\color{darkblue}
   \href{https://lab-v2.github.io/tpp-coverage/}{lab-v2.github.io/tpp-coverage}\par
   This research was funded by\\
   ARO grant W911NF-24-1-0007.\par}
 \end{textblock*}
+
+% -- Centre: references --
 \begin{textblock*}{\colw}(48.333cm,86.0cm)\parbox[t]{\colw}{\Sfive\centering\color{darkblue}
   References: Kaplan et al.\ (2020), arXiv:2001.08361; Droppo and Elibol (2021),\\
   Interspeech; Hoffmann et al.\ (2022), NeurIPS; Muennighoff et al.\ (2025), JMLR;\\
   Bhagia et al.\ (2025), COLM; Magnusson et al.\ (2025), ICML.\par}
 \end{textblock*}
+
+% -- Right: venue and author notes --
 \begin{textblock*}{\colw}(93.667cm,86.0cm)\parbox[t]{\colw}{\Sfive\raggedleft\color{darkblue}
   NeurIPS 2026, Sydney \quad \href{https://arxiv.org/abs/2605.08541}{arXiv:2605.08541}\par
   \textsuperscript{$\|$}Equal contribution.\par
