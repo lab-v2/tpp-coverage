@@ -681,8 +681,8 @@ PLANTED = [
     ),
     (
         "swapped fact-free bullets",
-        "<li>Same models, recipe and comparable run counts.</li>\n      <li>Both scored on the same held-out runs.</li>",
-        "<li>Both scored on the same held-out runs.</li>\n      <li>Same models, recipe and comparable run counts.</li>",
+        "<li>Same models, recipe and comparable run counts.</li>\n      <li>Both scored on the same holdout runs.</li>",
+        "<li>Both scored on the same holdout runs.</li>\n      <li>Same models, recipe and comparable run counts.</li>",
     ),
     ("BibTeX year", "year      = {2026}", "year      = {2025}"),
     ("BibTeX title", "Robust {LLM} Scaling", "Robust {LLM} Neural Scaling"),
