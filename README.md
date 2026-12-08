@@ -21,115 +21,69 @@
 
 ---
 
-- [What is this?](#what-is-this)
-- [Installation](#installation)
-- [Quick start](#quick-start)
-- [Repository structure](#repository-structure)
-- [Full pipeline](#full-pipeline)
-- [Known behaviours](#known-behaviours)
-- [Testing](#testing)
-- [Citing](#citing)
-- [Acknowledgments](#acknowledgments)
+## Paper
 
-# What is this?
-
-The code and data pipeline behind the NeurIPS 2026 paper
+The code and data behind the NeurIPS 2026 paper
 [_Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation_](https://arxiv.org/abs/2605.08541).
 
-Scaling laws are fitted on small models and used to predict large ones. Whether such a fit
-extrapolates depends on the tokens-per-parameter (TPP) ratios D/N that the training runs cover:
+A scaling law predicts a model's loss from its parameter count N and its training tokens D. A
+law fitted on small models is used to predict large ones. Whether the fit extrapolates depends on
+the tokens-per-parameter (TPP) ratios D/N that the training runs cover:
 
 | Collinear (CO) design | Non-collinear (NC) design |
 | --- | --- |
-| Grows N and D together along a few TPP rays | Spreads the same number of runs over TPP |
+| Grows N and D together, at a few TPP ratios | Spreads the same number of runs over TPP |
 | The law's parameters are badly conditioned | The parameters are well conditioned |
 | Extrapolates poorly | Wins 97.3% of the extrapolation comparisons |
 
 We test this on about 1,900 trained models over five corpora and four scaling laws, and give a
 criterion, computable before any training, that tells which designs are well conditioned.
 
-All the data the analysis needs is public on HuggingFace and needs no account:
+## Quick start
 
-- [`leibnitz-lab/colinear_scaling_models`](https://huggingface.co/datasets/leibnitz-lab/colinear_scaling_models) -
-  training metrics, checkpoints and pre-computed outputs of every trained model;
-- [`leibnitz-lab/public_checkpoint_reanalysis`](https://huggingface.co/datasets/leibnitz-lab/public_checkpoint_reanalysis) -
-  run tables of the ten published studies re-analysed in the camera-ready version.
-
-# Installation
-
-[uv](https://docs.astral.sh/uv/) is the only tool needed. One locked environment (Python 3.10)
-runs the analysis, the training and the tests.
+[uv](https://docs.astral.sh/uv/) is the only tool needed. The commands below reproduce the
+paper's tables and figures from the public data, without a GPU or a HuggingFace account:
 
 ```bash
 git clone https://github.com/lab-v2/tpp-coverage.git && cd tpp-coverage
 uv sync
-```
-
-# Quick start
-
-Reproduce the paper's tables and figures from the public data, no GPU:
-
-```bash
 uv run python src/tpp_analysis/download_and_extract.py --results-only
 uv run python src/tpp_analysis/run_analysis.py all --data-dir extracted_losses/ --n-workers "$(nproc)"
 uv run python src/tpp_analysis/generate_appendix_tables.py full_coverage_results/
 uv run bash src/tpp_analysis/visualizations/run_appendix_figures.sh
+uv run pytest -n auto   # the test suite
 ```
 
-Add `--clear-cache` to `run_analysis.py` to refit every law from the loss tables; the refit
-reproduces the released results bit for bit (about 3 minutes on 480 threads; `tests/tpp_analysis/test_paper_numbers.py` checks it).
+The data is on HuggingFace:
+[`colinear_scaling_models`](https://huggingface.co/datasets/leibnitz-lab/colinear_scaling_models)
+(metrics, checkpoints and outputs of every trained model) and
+[`public_checkpoint_reanalysis`](https://huggingface.co/datasets/leibnitz-lab/public_checkpoint_reanalysis)
+(run tables of the ten published studies reanalysed for the camera-ready version).
 
-# Repository structure
+The [guides](docs/README.md) cover the full pipeline from training to figures, the command behind
+each table and figure of the paper, and the
+[behaviours that change a reproduced number](docs/KNOWN_BEHAVIOURS.md).
+
+## Structure
 
 <p align="center">
 <img alt="The pipeline: download 5 corpora, generate the N x D grid and train 1,900 models on GPU; then extract losses, fit 4 scaling laws and make tables and figures on CPU. The public data on HuggingFace feeds the analysis and the camera-ready analyses." src="images/pipeline/pipeline.png" width="760">
 </p>
 
-The diagram's source is [`images/pipeline/pipeline.mmd`](images/pipeline/pipeline.mmd); `images/pipeline/render.sh` renders it.
-
-## Layout
-
-Every folder below has one job; a linked folder has its own README.
-
 | Folder | What it holds |
 | --- | --- |
-| [`src/`](src/README.md) | The importable Python packages |
-| `src/tpp_analysis/` | The paper's analysis: corpora, job generation, loss extraction, law fits, tables and figures |
-| `src/training_models/` | Llama-style models and the distributed trainer |
-| `src/tpp_large_scale/` | The analysis package of `large_scale/` |
-| [`camera_ready/`](camera_ready/README.md) | The two analyses added for the camera-ready version: 24 published designs classified, ten public releases reanalysed |
+| [`src/`](src/README.md) | The Python packages: the paper's analysis, the trainer, the large-scale analysis |
+| [`docs/`](docs/README.md) | The guides: downloading, training, analysis, figures, known behaviours |
+| [`camera_ready/`](camera_ready/README.md) | The camera-ready analyses: 24 published designs classified, ten public releases reanalysed |
 | [`large_scale/`](large_scale/README.md) | The paper's analysis rerun on an independent grid of 461 C4 runs up to 354M parameters |
 | [`cluster/`](cluster/README.md) | A larger Wikipedia stratum (to 380.6M parameters) trained on the paper's protocol |
-| [`docs/`](docs/README.md) | Step-by-step guides: downloading, training, analysis, figures, n-gram KL, the public-checkpoint tests, and the known behaviours |
-| [`slides/`](slides/README.md) | The five-minute NeurIPS 2026 talk (Beamer source and PDF) |
-| [`poster/`](poster/README.md) | The NeurIPS 2026 poster, 140 x 90 cm landscape (beamerposter source and PDF) |
-| [`website/`](website/README.md) | The project page at [lab-v2.github.io/tpp-coverage](https://lab-v2.github.io/tpp-coverage/) |
+| [`slides/`](slides/README.md) | The five-minute NeurIPS 2026 talk |
+| [`poster/`](poster/README.md) | The NeurIPS 2026 poster |
+| [`website/`](website/README.md) | The [project page](https://lab-v2.github.io/tpp-coverage/) |
 | [`tests/`](tests/README.md) | The pytest suite, one folder per component |
-| `.github/` | CI on the project's own runners: tests, pre-commit hooks, `ruff check .`, the privacy scan and the merge rule |
-| `images/` | The three logos every asset carries (NeurIPS, the Syracuse AI Institute, the Leibniz Lab), with light copies for dark mode, the pipeline diagram, and the badges (`badges/fetch.sh` renders them from shields.io) |
+| `images/` | The logos, the badges and the pipeline diagram |
 
-# Full pipeline
-
-Download, train, extract, fit, tabulate and plot, step by step, with each step's command and
-guide, and every table and figure of the paper mapped to its command: [Full pipeline](docs/README.md#full-pipeline).
-
-# Known behaviours
-
-Ten behaviours change a reproduced number when they are missed: padding, BF16, the GPU count,
-the seed, the incomplete releases, model sizes, run names, cached fits, start draws and drivers.
-Each is in [Known behaviours](docs/KNOWN_BEHAVIOURS.md), with what it changes and what to do.
-
-# Testing
-
-```bash
-uv run pytest -n auto
-```
-
-What the suite checks, and what CI runs on every pull request: [Tests](tests/README.md).
-
-# Citing
-
-If you use this work, please cite our paper:
+## Citing
 
 ```bibtex
 @article{kricheli2026tpp,
@@ -145,7 +99,7 @@ If you use this work, please cite our paper:
 }
 ```
 
-# Acknowledgments
+## Acknowledgments and license
 
 This work was done at the Leibniz Lab, Department of Electrical Engineering and Computer
 Science, Syracuse University. This research was funded by ARO grant W911NF-24-1-0007.
