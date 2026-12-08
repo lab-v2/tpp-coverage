@@ -1,4 +1,5 @@
-% NeurIPS 2026 poster: Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation.
+% NeurIPS 2026 poster:
+% Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation.
 % Build with `make` in this folder (xelatex). README.md has the grid and the gates.
 %
 % Contents
@@ -96,17 +97,27 @@
 % ==== 4. Cards ===============================================================
 
 % -- Box: fills its column, 0.80 cm padding --
-\tcbset{cardbase/.style={enhanced, colframe=white, boxrule=0pt, arc=0pt, boxsep=0pt, left=0.8cm, right=0.8cm,
-  top=0.8cm, bottom=0.8cm, before skip=0pt, after skip=0pt}}
+\tcbset{cardbase/.style={
+  enhanced, colframe=white, boxrule=0pt, arc=0pt, boxsep=0pt,
+  left=0.8cm, right=0.8cm, top=0.8cm, bottom=0.8cm,
+  before skip=0pt, after skip=0pt}}
 
 % -- Display skips --
 \newlength{\dispskip}\setlength{\dispskip}{0.52cm}
-\newcommand{\bodydisplays}{\abovedisplayskip=\dimexpr\dispskip+\tuneBodyDisplays\relax \belowdisplayskip=\abovedisplayskip
-  \abovedisplayshortskip=\abovedisplayskip \belowdisplayshortskip=\abovedisplayskip}
+\newcommand{\bodydisplays}{%
+  \abovedisplayskip=\dimexpr\dispskip+\tuneBodyDisplays\relax
+  \belowdisplayskip=\abovedisplayskip
+  \abovedisplayshortskip=\abovedisplayskip
+  \belowdisplayshortskip=\abovedisplayskip}
 
 % -- Title line, then the body's text settings --
-\newcommand{\cardhead}[1]{\Sfour\abovedisplayskip=\dispskip \belowdisplayskip=\dispskip
-  \abovedisplayshortskip=\dispskip \belowdisplayshortskip=\dispskip\parskip=0.25em{\centering\Sthree\bfseries\color{darkblue}#1\par}\vskip0.2em\RaggedRight}
+\newcommand{\cardhead}[1]{%
+  \Sfour
+  \abovedisplayskip=\dispskip \belowdisplayskip=\dispskip
+  \abovedisplayshortskip=\dispskip \belowdisplayshortskip=\dispskip
+  \parskip=0.25em%
+  {\centering\Sthree\bfseries\color{darkblue}#1\par}%
+  \vskip0.2em\RaggedRight}
 
 % -- The two card kinds: plain (grey) and alert (blue) --
 \newtcolorbox{card}[2][]{cardbase, colback=cardplain, before upper={\cardhead{#2}}, #1}
@@ -132,14 +143,19 @@
 \newcommand{\measurestack}[1]{\setlength{\restheight}{\dimexpr\bodyheight-\ht#1-\dp#1-1cm\relax}}
 
 % -- Main result card: column 3's spare height goes above and below its table --
-\newlength{\herogap}\newlength{\herobase}\setlength{\herobase}{0.5cm}\newlength{\herodelta}\setlength{\herodelta}{0.01cm}
+\newlength{\herogap}
+\newlength{\herobase}\setlength{\herobase}{0.5cm}
+\newlength{\herodelta}\setlength{\herodelta}{0.01cm}
 
 
 % ==== 6. Title and authors ===================================================
 
 \title{Tokens-per-Parameter Coverage Is Critical for\\Robust LLM Scaling Law Extrapolation}
-\author{Joshua Shay Kricheli\textsuperscript{1,$\|$} \quad Alexander Lawrence Reid\textsuperscript{1,$\|$} \quad
-  Soumajyoti Sarkar\textsuperscript{2,$*$} \quad Venkata Gandikota\textsuperscript{1} \quad Paulo Shakarian\textsuperscript{1}}
+\author{Joshua Shay Kricheli\textsuperscript{1,$\|$} \quad
+  Alexander Lawrence Reid\textsuperscript{1,$\|$} \quad
+  Soumajyoti Sarkar\textsuperscript{2,$*$} \quad
+  Venkata Gandikota\textsuperscript{1} \quad
+  Paulo Shakarian\textsuperscript{1}}
 \institute{\textsuperscript{1}Syracuse University \qquad \textsuperscript{2}Amazon AGI Foundations}
 
 
@@ -155,8 +171,11 @@
 \begin{textblock*}{134cm}(3cm,1.61cm)
 \makebox[134cm][s]{%
   % -- Left: AI Institute over Leibniz Lab, then the university seal --
-  \parbox[c][9.8cm][c]{21.51cm}{\makebox[21.51cm][r]{\parbox[c]{13.35cm}{\centering\includegraphics[width=13.35cm]{syracuse_ai_institute.pdf}\\[0.3cm]
-    \includegraphics[width=13.35cm]{leibniz_lab.png}}\hspace{0.8cm}%
+  \parbox[c][9.8cm][c]{21.51cm}{\makebox[21.51cm][r]{%
+    \parbox[c]{13.35cm}{\centering
+      \includegraphics[width=13.35cm]{syracuse_ai_institute.pdf}\\[0.3cm]
+      \includegraphics[width=13.35cm]{leibniz_lab.png}}%
+    \hspace{0.8cm}%
     \parbox[c]{7.36cm}{\includegraphics[height=7.36cm]{syracuse_university_seal.pdf}}}}%
   \hfill
   % -- Centre: title, authors, affiliations --
@@ -166,7 +185,10 @@
     {\Sfour\insertinstitute\par}}%
   \hfill
   % -- Right: NeurIPS logo, then the QR code --
-  \parbox[c][9.8cm][c]{23.14cm}{\raisebox{\dimexpr3.425cm-0.5\height\relax}{\includegraphics[width=15.29cm,trim=0 0 0.85 0,clip]{neurips.pdf}}\hspace{1cm}%
+  \parbox[c][9.8cm][c]{23.14cm}{%
+    \raisebox{\dimexpr3.425cm-0.5\height\relax}{%
+      \includegraphics[width=15.29cm,trim=0 0 0.85 0,clip]{neurips.pdf}}%
+    \hspace{1cm}%
     \includegraphics[height=6.85cm,trim=7.75 7.75 7.75 7.75,clip]{qr_project_page.pdf}}}
 \end{textblock*}
 
@@ -182,24 +204,30 @@
 
 % -- Card: TL;DR --
 \begin{alertcard}{TL;DR}
-  \centering A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$. Training all
-  models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot separate the effects of $N$ and
-  $D$ when the two exponents are close. Choosing $N$ and $D$ independently predicts held-out models
-  better in \textcolor{accent}{\textbf{97.3\%}} of comparisons.
+  \centering
+  A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$.
+  Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
+  separate the effects of $N$ and $D$ when the two exponents are close.
+  Choosing $N$ and $D$ independently predicts held-out models better in
+  \textcolor{accent}{\textbf{97.3\%}} of comparisons.
 \end{alertcard}\cardgap
 
 % -- Card: CO and NC designs --
 \begin{card}{\CO{} (collinear) and \NC{} (non-collinear) designs}
   \opencorr{\tuneDesigns}
   \begin{itemize}
-    \item \textbf{\CO{}:} $D = kN$ for one of a few fixed $k$: lines through the origin of the $(N, D)$ plane.
+    \item \textbf{\CO{}:} $D = kN$ for one of a few fixed $k$:
+      lines through the origin of the $(N, D)$ plane.
     \item \textbf{\NC{}:} $N$ and $D$ chosen independently, so $k$ varies between models.
   \end{itemize}
 \end{card}\cardgap
 
 % -- Card: One fixed ratio gives an ill-conditioned fit --
 \begin{card}{One fixed ratio gives an ill-conditioned fit}
-  \opencorr{\tuneLaw}\belowdisplayskip=\dimexpr\dispskip-0.13cm\relax\belowdisplayshortskip=\belowdisplayskip The Chinchilla law is
+  \opencorr{\tuneLaw}%
+  \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
+  \belowdisplayshortskip=\belowdisplayskip
+  The Chinchilla law is
   \[ \mbox{\Sthree$\displaystyle L(N, D) = A N^{-\alpha} + B D^{-\beta} + E.$} \]
   At one ratio, $D = kN$, with close exponents, $\alpha \approx \beta$,
   \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
@@ -209,12 +237,15 @@
   With residual Jacobian $J$,\belowdisplayskip=\dispskip\belowdisplayshortskip=\dispskip
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$} \]
   measures how far $A$ and $B$ can move without changing the fit.\par
-  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$}
+  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)}
+  At one ratio, \mbox{as $\varepsilon \to 0$}
   (Corollary 2: Gaussian noise, $\geq 5$ sizes),
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
   On our 14 sizes, Chinchilla's computed CI ratio is ${\sim}10^{4}$. Per law:\par\vskip0.25cm
-  {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{}}
+  {\centering\renewcommand{\arraystretch}{\kappaStretch}%
+  \setlength{\tabcolsep}{1em}%
+  \begin{tabular}{@{}lcccc@{}}
     \toprule
     Law & $\varepsilon$ & $\varepsilon^{-1}$ & $\varepsilon^{-2}$ & $\kappa_{A,B}$ \\
     \midrule\addlinespace[\kappaRowGap]
@@ -226,13 +257,18 @@
 
 % -- Card: TPP-diversity threshold --
 \begin{alertcard}[last]{TPP-diversity threshold}
-  \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax \belowdisplayshortskip=\belowdisplayskip
-  \statement{Proposition 1} With $K$ ratios $k_\ell$ and effective token exponent $\beta_{\mathrm{eff}}$,
-  $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ to leading order when (Kaplan, Droppo-Elibol: a heuristic)
-  \[ \mbox{\Sthree$\displaystyle \underbrace{\frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}}
+  \belowdisplayskip=\dimexpr\dispskip+\tuneThresholdBelow\relax
+  \belowdisplayshortskip=\belowdisplayskip
+  \statement{Proposition 1}
+  With $K$ ratios $k_\ell$ and effective token exponent $\beta_{\mathrm{eff}}$,
+  $\kappa_{A,B} \leq \kappa_{\mathrm{target}}$ to leading order when
+  (Kaplan, Droppo-Elibol: a heuristic)
+  \[ \mbox{\Sthree$\displaystyle
+     \underbrace{\frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}}
      - \Bigl( \frac{1}{K} \sum_{\ell=1}^{K} k_\ell^{-\beta_{\mathrm{eff}}} \Bigr)^{2}}_{V_K}
      \;\geq\;
-     \underbrace{\frac{\bigl( K + \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}} \bigr)^{2}}{K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
+     \underbrace{\frac{\bigl( K + \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}} \bigr)^{2}}
+                      {K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
   One ratio never passes: $V_1 = 0 < \tau_1$.
 \end{alertcard}
 \end{minipage}
@@ -248,7 +284,11 @@
 \begin{card}[height=\bodyheight, foot]{Kaplan's law fitted on RedPajama, first epoch}
   \includegraphics[width=41.733cm]{01_surface_Red_Pajama_Kaplan_First.pdf}\par
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
-  {\Sfive Top (Fig. 1a): fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models. Bottom (Fig. 1c): isoFLOP curves coloured by compute $C$ (CO dashed, NC solid). Held-out $R^2$, seed 0: \CO{} 0.51, \NC{} 0.91; the \CO{} error here comes from bias, not conditioning.\par}
+  {\Sfive
+  Top (Fig. 1a): fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models.
+  Bottom (Fig. 1c): isoFLOP curves coloured by compute $C$ (CO dashed, NC solid).
+  Held-out $R^2$, seed 0: \CO{} 0.51, \NC{} 0.91;
+  the \CO{} error here comes from bias, not conditioning.\par}
 \end{card}
 \end{minipage}
 \end{textblock*}
@@ -265,7 +305,9 @@
 % -- Card: Main result --
 \begin{alertcard}{Main result}
   \opencorr{\tuneMainResult}
-  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set; \NC{} wins (seed-paired):\par\vskip\dimexpr\herobase+\herogap\relax
+  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set;
+  \NC{} wins (seed-paired):\par
+  \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
     \toprule
     Training & \NC{} wins & 95\% CI \\
@@ -274,15 +316,19 @@
     BF16, Wikipedia & 98.7\% (296 of 300) & [96.6\%, 99.5\%] \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
-  Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}). At equal compute, \NC{} beats \CO{} subsets below the
-  threshold in 68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan).
+  Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}).
+  At equal compute, \NC{} beats \CO{} subsets below the threshold in
+  68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan).
 \end{alertcard}\cardgap
 
 % -- Card: Holdout prediction --
 \begin{card}{Holdout prediction}
-  \statement{Theorem 1} At leading order as $\varepsilon \to 0$, for any of the four laws, i.i.d.\ Gaussian
-  residuals, held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
-  \[ \mbox{\Sthree$\displaystyle \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr] < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
+  \statement{Theorem 1}
+  At leading order as $\varepsilon \to 0$, for any of the four laws, i.i.d.\ Gaussian residuals,
+  held-out models $H$ at other ratios, \CO{} at one ratio and \NC{} covering the $(N, D)$ plane:
+  \[ \mbox{\Sthree$\displaystyle
+     \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
+     < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
   \CO{} at $K \geq 2$ ratios: empirical (sufficient condition: Lemma~7).
 \end{card}\cardgap
 
@@ -316,7 +362,8 @@
 \begin{alertcard}{Takeaways}
   \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
-    \item \textbf{A fixed TPP ratio} is a recipe for training one model, not for fitting a scaling~law.
+    \item \textbf{A fixed TPP ratio} is a recipe for training one model,
+      not for fitting a scaling~law.
     \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia, compute-optimal sizes differ:
     \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
   \end{itemize}\vskip\tuneTakeawaysListEnd

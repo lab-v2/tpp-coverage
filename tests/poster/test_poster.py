@@ -112,6 +112,28 @@ def em_dash_problems(text: str) -> list[str]:
     ]
 
 
+MAX_SOURCE_LINE = 100  # the repository's line length (pyproject.toml, [tool.ruff])
+
+
+def long_line_problems(text: str, limit: int = MAX_SOURCE_LINE) -> list[str]:
+    """Source lines wider than the limit: a reader must never scroll sideways (owner, 2026-12-08)."""
+    return [
+        f"line {i} is {len(line)} characters, over {limit}"
+        for i, line in enumerate(text.splitlines(), 1)
+        if len(line) > limit
+    ]
+
+
+def test_source_lines_fit_the_line_length() -> None:
+    for tex in POSTER.glob("*.tex"):
+        assert long_line_problems(tex.read_text()) == [], tex.name
+
+
+def test_a_long_source_line_is_caught() -> None:
+    assert long_line_problems("x" * 101) == ["line 1 is 101 characters, over 100"]
+    assert not long_line_problems("x" * 100)
+
+
 def math_font_problems(pdffonts: str, need_math: bool = True) -> list[str]:
     """Fonts outside Lato, Raleway and CM/LM; and, for the poster, no genuine math font at all."""
     names = [row.split()[0].split("+", 1)[-1] for row in pdffonts.splitlines()[2:] if row.strip()]
