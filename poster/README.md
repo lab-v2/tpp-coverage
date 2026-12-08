@@ -35,6 +35,11 @@ TPP_DATA_ROOT=<released data root> FIG1_STYLE=poster FIG1_TEXT_SCALE=0.45 \
 Copy the two panels from `full_coverage_results/figures/` into `figures/`, and update their
 SHA-256 in `tests/poster/test_poster.py`.
 
+The poster's isoFLOP panel is zoomed out from the paper's: $N$ from $3 \times 10^6$ to
+$3 \times 10^8$ (the paper stops at $10^8$), and the loss axis reaches 2.2 above the highest
+holdout loss (the paper: 1.6). `FIG1_ISO_XLO`, `FIG1_ISO_XHI`, `FIG1_ISO_YLO` and `FIG1_ISO_YHI`
+override these limits.
+
 ## Layout
 
 Every element is placed with `textpos` on a grid in cm; the offsets sit at the top of the `.tex`.

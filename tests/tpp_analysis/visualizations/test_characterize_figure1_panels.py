@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pytest
 
-from characterize import FREEZE, FigureCapture, check_frozen, released
+from characterize import FREEZE, FigureCapture, assert_matches, check_frozen, observe, released
 from conftest import ANALYSIS
 
 pytestmark = pytest.mark.network
@@ -67,8 +67,14 @@ def test_figure1_panels(
 def test_figure1_poster_style_draws_the_paper_data(
     data_root: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """FIG1_STYLE=poster changes only text sizes and gaps: every drawn series, label, limit and
-    legend equals the paper render's frozen data (figure1_01.json), compared as arrays."""
+    """FIG1_STYLE=poster changes text sizes and gaps, and zooms the isoFLOP panel out.
+
+    The surface and convergence panels draw the paper render's frozen data (figure1_01.json),
+    compared as arrays. The isoFLOP panel has wider N and loss limits on the poster (owner,
+    2026-12-08), so its data is frozen on its own (figure1_01_poster_isoflop.json).
+    """
+    import json
+
     from matplotlib.figure import Figure
 
     for key, value in (
@@ -84,13 +90,21 @@ def test_figure1_poster_style_draws_the_paper_data(
     monkeypatch.setattr(Figure, "savefig", lambda self, path, **kw: saved.append(Path(path).name))
     with FigureCapture() as cap:
         runpy.run_path(str(ANALYSIS / "visualizations/figure1_panels.py"), run_name="__main__")
+    check_frozen(FROZEN / "figure1_01_poster_isoflop.json", cap.figures[2])
     if FREEZE:
-        pytest.skip("the paper render is the reference; nothing to freeze here")
-    observed = {"saved": saved, "figures": cap.figures}
-    check_frozen(FROZEN / "figure1_01.json", observed)
-    # The comparison can fail: another combo's frozen data is refused.
+        return
+    view = json.loads(json.dumps(observe({"saved": saved, "figures": cap.figures})))
+    paper = json.loads((FROZEN / "figure1_01.json").read_text())
+    assert view["saved"] == paper["saved"]
+    for i in (0, 1):
+        assert_matches(view["figures"][i], paper["figures"][i], f"figure1_01.figures[{i}]")
+    # The comparison can fail: another combo's frozen data is refused, and so is the paper's
+    # isoFLOP panel, which stops at N = 1e8.
+    other = json.loads((FROZEN / "figure1_04.json").read_text())
     with pytest.raises((AssertionError, pytest.fail.Exception)):
-        check_frozen(FROZEN / "figure1_04.json", observed)
+        assert_matches(view["figures"][0], other["figures"][0], "figure1_04.figures[0]")
+    with pytest.raises((AssertionError, pytest.fail.Exception)):
+        assert_matches(view["figures"][2], paper["figures"][2], "figure1_01.figures[2]")
 
 
 def legend_problems(fig, window_in=None, pad_cm: float = 0.2) -> list[str]:
