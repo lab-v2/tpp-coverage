@@ -41,4 +41,5 @@ unchanged.
 | `designs.py` | the recovered design of each included paper: ratios, fitting protocol, exponent, provenance |
 | `artifacts/*_k.txt` | run-level ratio lists rebuilt from released artifacts |
 | `classify.py` | the classification; V_K, tau_K and the regime come from `src/tpp_analysis/subset_analysis/subset_analysis_bbox_seeded.py` |
+| `exact_kappa.py` | the exact condition number of the (A, B) block for six designs whose (N, D) runs can be rebuilt, at each paper's exponents; `artifacts/hoffmann_besiroglu_runs.csv` holds the 245 digitised Hoffmann runs |
 | `results.csv` | per design: K, ratios, exponent, V_K, tau_K and the verdicts |
