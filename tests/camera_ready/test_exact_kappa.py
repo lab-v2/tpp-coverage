@@ -17,7 +17,7 @@ import exact_kappa  # noqa: E402
 
 # Poster row label, K, TPP range, V_K / tau_K and exact kappa_AB as the poster prints them.
 POSTER = {
-    "tao2024": ("Tao et al.\\ (2024)", 4, "130--178", "0.00", "$1.1 \\times 10^{5}$"),
+    "tao2024": ("Tao et al.\\ (2024)", 4, "130--178", "0.003", "$1.1 \\times 10^{5}$"),
     "bhagia2025": ("Bhagia et al.\\ (2025)", 4, "20--200", "0.47", "287"),
     "kumar2024": ("Kumar et al.\\ (2025)", 14, "6.8--867", "0.83", "219"),
     "gadre2024": ("Gadre et al.\\ (2025)", 2, "20--320", "1.06", "106"),
@@ -34,6 +34,11 @@ def printed_kappa(value: float) -> str:
     return f"${value / 10**exponent:.1f} \\times 10^{{{exponent}}}$"
 
 
+def printed_margin(value: float) -> str:
+    """Two decimals; a nonzero value that would round to 0.00 keeps one significant digit."""
+    return f"{value:.2f}" if value >= 0.005 or value == 0 else f"{value:.1g}"
+
+
 def printed_ratio(value: float) -> str:
     return f"{value:.2g}" if value < 10 else f"{value:.3g}"
 
@@ -48,7 +53,7 @@ def test_poster_rows_are_the_computed_values() -> None:
         ratios = [float(v) for v in row["k_distinct"].split()]
         assert span == f"{printed_ratio(min(ratios))}--{printed_ratio(max(ratios))}"
         assert int(row["K"]) == k
-        assert f"{row['V_K_own_beta'] / row['tau_K_own_beta']:.2f}" == margin
+        assert printed_margin(row["V_K_own_beta"] / row["tau_K_own_beta"]) == margin
         assert printed_kappa(kappas[key]) == kappa
         printed = re.search(
             re.escape(label)
