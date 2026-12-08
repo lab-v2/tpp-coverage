@@ -42,9 +42,10 @@ BLOCK_TITLE_PT = 41.2  # fallback block-title height; normally read off the TL;D
 MAX_GAP_DEVIATION_CM = 0.4  # all gaps within a 0.8 cm band
 # The reference posters carry 500-800 words. Raised from 750 in round 7 and from 800 on 2026-12-08,
 # when the owner asked for each law, corpus and seed range cited by name, for more published
-# designs in the table, and to 860 when they asked for more rows in the condition-number table:
-# pdftotext counts every citation and table cell as words.
-MAX_WORDS = 860
+# designs in the table, to 860 when they asked for more rows in the condition-number table, and
+# to 870 for the TPP range column of the published designs: pdftotext counts every citation and
+# table cell as words.
+MAX_WORDS = 870
 
 
 def _run(*cmd: str) -> str:
