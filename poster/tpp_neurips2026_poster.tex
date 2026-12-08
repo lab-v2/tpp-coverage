@@ -39,8 +39,8 @@
 % -- Table row spacing: fills each column to the body bottom --
 \newcommand{\tableStretch}{1.0}
 \newcommand{\heroTableStretch}{1.15}
-\newcommand{\kappaStretch}{1.4}
-\newcommand{\kappaRowGap}{0.5cm}
+\newcommand{\kappaStretch}{1.0}
+\newcommand{\kappaRowGap}{0.12cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -265,6 +265,8 @@
     Design & Ratios $k$ & $\kappa_{A,B}$ \\
     \midrule\addlinespace[\kappaRowGap]
     One ratio & 1--20 & $10^{3}$--$10^{4}$ \\[\kappaRowGap]
+    Two ratios & 1, 5 & 148 \\[\kappaRowGap]
+    Two ratios & 20, 100 & 80 \\[\kappaRowGap]
     Two ratios & 20, 400 & 27 \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
@@ -379,13 +381,13 @@
 \begin{card}{Design recipe}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
-    \item Choose $K \geq 2$ log-spaced ratios $k_1 < \dots < k_K$;
+    \item Choose $K \geq 2$ ratios $k_1 < \dots < k_K$;
       $K \geq 3$ allows a lack-of-fit check.
-    \item Widen the spread $R$ until $V_K \geq \tau_K$ ($\kappa_{\mathrm{target}} = 100$).
+    \item Move the ratios apart until $V_K \geq \tau_K$ ($\kappa_{\mathrm{target}} = 100$).
     \item Check the exact $\kappa_{A,B}$, then train equal runs at each ratio, $N$ log-uniform.
   \end{enumerate}\vskip\tuneRecipeListEnd
-  From $k_1 = 20$ at $\beta_{\mathrm{eff}} = 0.35$:
-  $K = 2$ needs $R \geq 14.9$, $K = 3$ needs $R \geq 40.3$.
+  At $\beta_{\mathrm{eff}} = 0.35$: $k \in \{20, 400\}$ has $V_2/\tau_2 = 1.13$;
+  $k \in \{20, 89, 400\}$ has $V_3/\tau_3 = 0.785$.
 \end{card}\cardgap
 
 % -- Card: Takeaways --
