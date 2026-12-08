@@ -31,7 +31,7 @@
 \newcommand{\tableStretch}{1.25}
 \newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
 \newcommand{\kappaStretch}{1.4}
-\newcommand{\kappaRowGap}{0.48cm} % the kappa table: extra space between its law rows, so C1 fills its height % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\kappaRowGap}{0.89cm} % the kappa table: extra space between its law rows, so C1 fills its height % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
@@ -160,18 +160,19 @@
 \begin{card}{One fixed ratio gives an ill-conditioned fit}
   \opencorr{\tuneLaw}\belowdisplayskip=\dimexpr\dispskip-0.13cm\relax\belowdisplayshortskip=\belowdisplayskip The Chinchilla law is
   \[ \mbox{\Sthree$\displaystyle L(N, D) = A N^{-\alpha} + B D^{-\beta} + E.$} \]
-  With every model at $D = kN$ and $\beta = \alpha$, it becomes
-  \[ \mbox{\Sthree$\displaystyle L(N; \psi, \alpha, E) = \psi N^{-\alpha} + E, \qquad \psi := A + B k^{-\alpha},$} \]
-  so the data fix only $\psi$, not $A$ and $B$; nearly so for small $\varepsilon := |\alpha - \beta|$.
-  With $J$ the residual Jacobian of the fit,\belowdisplayskip=\dispskip\belowdisplayshortskip=\dispskip
+  At one ratio, $D = kN$, with close exponents, $\alpha \approx \beta$,
+  \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
+     \approx \psi N^{-\alpha} + E,$} \]
+  where $\psi := A + B k^{-\alpha}$. For a small gap $\varepsilon := |\alpha - \beta|$ the two terms
+  are nearly proportional: the fit determines $\psi$, not $A$ and $B$.
+  With residual Jacobian $J$,\belowdisplayskip=\dispskip\belowdisplayshortskip=\dispskip
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$} \]
-  measures how far $A$ and $B$ can move without changing the fit. At one ratio, their columns of $J$
-  are nearly parallel.\par
+  measures how far $A$ and $B$ can move without changing the fit.\par
   \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$}
   (Corollary 2: Gaussian noise, $\geq 5$ sizes),
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
-  At one ratio on our 14 sizes, Chinchilla's computed CI ratio is ${\sim}10^{4}$. Per law:\par\vskip0.25cm
+  On our 14 sizes, Chinchilla's computed CI ratio is ${\sim}10^{4}$. Per law:\par\vskip0.25cm
   % Each rate beside the value it predicts (Table 1 of the paper and its caption; the CI ratio of
   % the five-parameter fit at Hoffmann et al.'s parameters, Appendix: numerical rates).
   {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{}}
