@@ -24,7 +24,7 @@
 \newcommand{\tunePublished}{0.19cm}
 \newcommand{\tuneRecipe}{-0.49cm}
 \newcommand{\tuneTakeaways}{-0.47cm}
-\newcommand{\tuneMainResult}{-0.02cm}
+\newcommand{\tuneMainResult}{-0.23cm}
 \newcommand{\tuneFigure}{0.17cm}
 
 % -- Gap between the end of a list and the next line --
@@ -36,10 +36,10 @@
 \newcommand{\tuneThresholdBelow}{-0.26cm}
 
 % -- Table row spacing: fills each column to the body bottom --
-\newcommand{\tableStretch}{1.4}
+\newcommand{\tableStretch}{1.9}
 \newcommand{\heroTableStretch}{2.0}
-\newcommand{\kappaStretch}{1.6}
-\newcommand{\kappaRowGap}{1.1cm}
+\newcommand{\kappaStretch}{1.4}
+\newcommand{\kappaRowGap}{0.5cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -209,7 +209,7 @@
   A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$.
   Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
   separate the effects of $N$ and $D$ when the two exponents are close.
-  Choosing $N$ and $D$ independently separates them, and the fitted law then predicts
+  Choosing $N$ and $D$ independently separates them, and the fit then predicts
   held-out models better.
 \end{alertcard}\cardgap
 
@@ -235,22 +235,25 @@
      \approx \psi N^{-\alpha} + E,$} \]
   where $\psi := A + B k^{-\alpha}$. For a small gap $\varepsilon := |\alpha - \beta|$ the two terms
   are nearly proportional: the fit determines $\psi$, not $A$ and $B$.
-  With residual Jacobian $J$,\belowdisplayskip=\dispskip\belowdisplayshortskip=\dispskip
-  \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$} \]
-  measures how far $A$ and $B$ can move without changing the fit.\par
-  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)}
+  Least squares solves for the parameters through $J^\top J$, where $J$ is the Jacobian
+  of the predicted losses.
+  The condition number of its $(A, B)$ block,%
+  \belowdisplayskip=\dispskip\belowdisplayshortskip=\dispskip
+  \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr),$} \]
+  is large when $A$ and $B$ can trade off without changing the fit.\par
+  \statement{Proposition 2, Corollary 2}
   At one ratio, \mbox{as $\varepsilon \to 0$},
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
      \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
-  For Chinchilla's exponents ($\varepsilon = 0.06$) on our model sizes:\par\vskip0.25cm
+  Chinchilla, $\varepsilon = 0.06$:\par\vskip0.25cm
   {\centering\renewcommand{\arraystretch}{\kappaStretch}%
   \setlength{\tabcolsep}{1em}%
   \begin{tabular}{@{}lcc@{}}
     \toprule
-    Training runs & Ratios $k$ & $\kappa_{A,B}$ \\
+    Design & Ratios $k$ & $\kappa_{A,B}$ \\
     \midrule\addlinespace[\kappaRowGap]
-    One ratio & any of 1 to 20 & $10^{3}$--$10^{4}$ \\[\kappaRowGap]
-    Two ratios, far apart & 20 and 400 & 27 \\\addlinespace[\kappaRowGap]
+    One ratio & 1 to 20 & $10^{3}$--$10^{4}$ \\[\kappaRowGap]
+    Two ratios & 20 and 400 & 27 \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
@@ -269,7 +272,7 @@
      \;\geq\;
      \underbrace{\frac{\bigl( K + \sum_{\ell=1}^{K} k_\ell^{-2\beta_{\mathrm{eff}}} \bigr)^{2}}
                       {K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
-  One ratio never passes: $V_1 = 0 < \tau_1$.
+  One ratio: $V_1 = 0 < \tau_1$.
 \end{alertcard}
 \end{minipage}
 \end{textblock*}
@@ -288,7 +291,7 @@
   {\Sfive
   Kaplan's law, RedPajama, first epoch.
   Top: fitted loss surfaces $\hat{L}(N, D; \symbf{\theta})$ and held-out models.
-  Bottom: isoFLOP curves coloured by compute $C$ (CO dashed, NC solid).
+  Bottom: isoFLOP curves coloured by compute $C$.
   Held-out $R^2$: \CO{} 0.51, \NC{} 0.91; the \CO{} error is bias, not conditioning.\par}
 \end{card}
 \end{minipage}
@@ -304,21 +307,22 @@
 \newcommand{\Cthreecards}{%
 
 % -- Card: Main result --
-\begin{alertcard}{\NC{} wins 97.3\% of comparisons}
+\begin{alertcard}{\NC{} is more accurate in 97.3\% of fits}
   \opencorr{\tuneMainResult}
-  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, one held-out set, seed-paired:\par
+  $\sim$1,900 LLaMA-style models, 5 corpora, 4 laws, seed-paired
+  fits with lower held-out RMSE for \NC{}:\par
   \vskip\dimexpr\herobase+\herogap\relax
   {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
     \toprule
-    Training & \NC{} wins & 95\% CI \\
+    Training & \NC{} lower & 95\% CI \\
     \midrule
     FP32, 5 corpora & 97.3\% (1,460 of 1,500) & [96.4\%, 98.0\%] \\
     BF16, Wikipedia & 98.7\% (296 of 300) & [96.6\%, 99.5\%] \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
   Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}).
-  At equal compute, \NC{} beats \CO{} subsets below the threshold in
-  68.5\% (Chinchilla), 57.4\% (Droppo-Elibol) and 80.6\% (Kaplan).
+  At equal compute against \CO{} subsets with \mbox{$V_K < \tau_K$}:
+  68.5\% (Chinchilla), 57.4\% (Droppo-Elibol), 80.6\% (Kaplan).
 \end{alertcard}\cardgap
 
 % -- Card: Holdout prediction --
@@ -329,11 +333,10 @@
   \[ \mbox{\Sthree$\displaystyle
      \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{NC}}_{H}\bigr]
      < \mathbb{E}\bigl[\mathrm{RMSE}^{\mathrm{CO}}_{H}\bigr].$} \]
-  \CO{} at $K \geq 2$ ratios: empirical (sufficient condition: Lemma~7).
 \end{card}\cardgap
 
 % -- Card: The threshold on published designs --
-\begin{card}{Most published designs fail the threshold}
+\begin{card}{Most published designs lack the needed spread}
   \opencorr{\tunePublished}
   {\centering\renewcommand{\arraystretch}{\tableStretch}\begin{tabular}{@{}lrrr@{}}
     \toprule
@@ -344,25 +347,27 @@
     Magnusson et al.\ (2025) & 1 & 1 & 0.00 \\
     \bottomrule
   \end{tabular}\par}
-  At $\kappa_{\mathrm{target}} = 100$, 11 of 24 designs pass, no single-ratio one; our \CO{}: 0.40.
+  At $\kappa_{\mathrm{target}} = 100$, $V_K \geq \tau_K$ for 11 of 24 designs.
 \end{card}\cardgap
 
 % -- Card: Design recipe --
 \begin{card}{Recipe: two ratios far enough apart}
   \opencorr{\tuneRecipe}
   \begin{enumerate}
-    \item Choose $k_1$ and the smallest passing spread $R$ ($\kappa_{\mathrm{target}} = 100$).
+    \item Choose $k_1$ and the smallest spread $R$ with $V_2 \geq \tau_2$
+      ($\kappa_{\mathrm{target}} = 100$).
     \item Train half the models at $k_1$, half at $R k_1$, $N$ log-uniform.
     \item Check the exact $\kappa_{A,B}$ before training.
   \end{enumerate}\vskip\tuneRecipeListEnd
-  $k \in \{20, 400\}$: $V_2 / \tau_2 = 1.22$, passes; $\{20, 100\}$: 0.48, fails.
+  $k \in \{20, 400\}$ gives $V_2 / \tau_2 = 1.22 \geq 1$;
+  $\{20, 100\}$ gives $0.48 < 1$.
 \end{card}\cardgap
 
 % -- Card: Takeaways --
 \begin{alertcard}{Takeaways}
   \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
-    \item \textbf{A fixed TPP ratio} is a recipe for training one model,
+    \item \textbf{A fixed TPP ratio} is for training one model,
       not for fitting a scaling~law.
     \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia, compute-optimal sizes differ:
     \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
