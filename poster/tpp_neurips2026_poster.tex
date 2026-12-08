@@ -37,8 +37,8 @@
 \newcommand{\tuneThresholdBelow}{-0.26cm}
 
 % -- Table row spacing: fills each column to the body bottom --
-\newcommand{\tableStretch}{1.9}
-\newcommand{\heroTableStretch}{1.5}
+\newcommand{\tableStretch}{1.3}
+\newcommand{\heroTableStretch}{1.2}
 \newcommand{\kappaStretch}{1.4}
 \newcommand{\kappaRowGap}{0.5cm}
 
@@ -214,7 +214,7 @@
   \centering
   A scaling law predicts a model's loss from its parameters $N$ and training tokens $D$.
   Training all models at a few fixed tokens-per-parameter (TPP) ratios $k = D/N$ cannot
-  separate the effects of $N$ and $D$ when the two exponents are close.
+  separate the effects of $N$ and $D$ when their exponents are close.
   Choosing $N$ and $D$ independently separates them, and the fit predicts
   held-out models better.
 \end{alertcard}\cardgap
@@ -297,7 +297,7 @@
   \includegraphics[width=41.733cm]{01_isoflop_Red_Pajama_Kaplan_First.pdf}\par\tcblower
   {\Sfive
   Kaplan's law, RedPajama, first epoch. Held-out $R^2$: \CO{} 0.51, \NC{} 0.91;
-  the \CO{} error is bias, not conditioning.
+  \CO{}'s error is bias, not conditioning.
   IsoFLOP curves (constant compute $C$): Hoffmann et al.\ (2022), Figure~3.\par}
 \end{card}
 \end{minipage}
@@ -321,17 +321,22 @@
   Corpora: C4 (Raffel et al., 2020), Wikipedia (Wikimedia, 2023),
   RedPajama-V2 (Weber et al., 2024), Cosmopedia (Ben Allal et al., 2024),
   peS2o (Soldaini and Lo, 2023).
-  Fit seeds 0--29, paired; lower held-out RMSE for \NC{}:\par
+  Fit seeds 0--29; mean $R^2$ and RMSE:\par
   \vskip\dimexpr\herobase+\herogap\relax
-  {\centering\renewcommand{\arraystretch}{\heroTableStretch}\begin{tabular}{@{}lrr@{}}
+  {\centering\renewcommand{\arraystretch}{\heroTableStretch}%
+  \setlength{\tabcolsep}{1em}%
+  \begin{tabular}{@{}lcccc@{}}
     \toprule
-    Training & \NC{} lower & 95\% CI \\
+    & \multicolumn{2}{c}{$R^2$} & \multicolumn{2}{c}{RMSE} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    Models & \CO{} & \NC{} & \CO{} & \NC{} \\
     \midrule
-    FP32, 5 corpora & 97.3\% (1,460 of 1,500) & [96.4\%, 98.0\%] \\
-    BF16, Wikipedia & 98.7\% (296 of 300) & [96.6\%, 99.5\%] \\
+    Training & 0.985 & 0.953 & 0.174 & 0.202 \\
+    Held-out & 0.837 & 0.932 & 0.237 & 0.156 \\
     \bottomrule
   \end{tabular}\par}\vskip\dimexpr\herobase+\herogap-\herodelta\relax
-  Held-out $R^2$: 0.837 (\CO{}), 0.932 (\NC{}).
+  \NC{} has lower held-out RMSE in 97.3\% of seed-paired fits
+  (1,460 of 1,500; 95\% CI [96.4\%, 98.0\%]).
   At equal compute against \CO{} subsets with \mbox{$V_K < \tau_K$}:
   68.5\% (Chinchilla), 57.4\% (Droppo-Elibol), 80.6\% (Kaplan).
 \end{alertcard}\cardgap
@@ -379,7 +384,7 @@
   \opencorr{\tuneTakeaways}\bodydisplays
   \begin{itemize}
     \item \textbf{A fixed TPP ratio} is for training one model,
-      not for fitting a scaling~law.
+      not fitting a scaling~law.
     \item \textbf{With one ratio}, report $\psi$ only; on Wikipedia, compute-optimal sizes differ:
     \[ \CO{}\colon N^* \propto C^{0.36}, \qquad \NC{}\colon N^* \propto C^{0.68}. \]
   \end{itemize}\vskip\tuneTakeawaysListEnd
