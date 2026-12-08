@@ -30,8 +30,8 @@
 % Column balance: both tables' row spacing; C1's and C3's spare height shrinks as it grows.
 \newcommand{\tableStretch}{1.25}
 \newcommand{\heroTableStretch}{2.0} % the Main result table (C3): sized so C3's spare stays under the empty-band gate
-\newcommand{\kappaStretch}{1.27}
-\newcommand{\kappaRowGap}{0.63cm} % the kappa table: extra space between its law rows, so C1 fills its height % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
+\newcommand{\kappaStretch}{1.4}
+\newcommand{\kappaRowGap}{0.55cm} % the kappa table: extra space between its law rows, so C1 fills its height % the kappa table (C1, one row per law under the rate headers): sized so C1 fills its height (C1 spare under 0.1)
 % The threshold display (44 pt, underbrace labels): its below skip, positive, so its ink is 0.5 above
 % the next line.
 \newcommand{\tuneThresholdBelow}{-0.26cm}
@@ -167,18 +167,19 @@
   \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$} \]
   measures how far $A$ and $B$ can move without changing the fit. At one ratio, their columns of $J$
   are nearly parallel.\par
-  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$} (Corollary 2: Gaussian noise, $\geq 5$ sizes; for Kaplan and Droppo-Elibol the CI ratio is a lower bound):\par\vskip0.25cm
-  % The result as one centred table: each quantity heads its rate column, the values under both.
-  {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{}}
+  \statement{Proposition 2 (four laws), Corollary 2 (Chinchilla)} At one ratio, \mbox{as $\varepsilon \to 0$}
+  (Corollary 2: Gaussian noise, $\geq 5$ sizes),
+  \[ \mbox{\Sthree$\displaystyle \kappa_{A,B} = \Theta(\varepsilon^{-2}), \qquad
+     \frac{\mathrm{CI}_{0.95}(A)}{\mathrm{CI}_{0.95}(\psi)} = \Omega(\varepsilon^{-1}).$} \]
+  Computed at one ratio on our 14 sizes:\par\vskip0.25cm
+  % Each rate beside the value it predicts (Table 1 of the paper and its caption; the CI ratio of
+  % the five-parameter fit at Hoffmann et al.'s parameters, Appendix: numerical rates).
+  {\centering\renewcommand{\arraystretch}{\kappaStretch}\begin{tabular}{@{}l@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
     \toprule
-    & & $\kappa_{A,B} = \Theta(\varepsilon^{-2})$
-      & $\mathrm{CI}_{0.95}(A) / \mathrm{CI}_{0.95}(\psi) = \Omega(\varepsilon^{-1})$ \\[0.25cm]
-    \cmidrule(lr){3-3}\cmidrule(lr){4-4}
-    Law & $\varepsilon$ & $\varepsilon^{-2}$ & $\varepsilon^{-1}$ \\
+    Law & $\varepsilon$ & $\varepsilon^{-2}$ & $\kappa_{A,B}$ & $\varepsilon^{-1}$ & $\mathrm{CI}_{0.95}(A) / \mathrm{CI}_{0.95}(\psi)$ \\
     \midrule\addlinespace[\kappaRowGap]
-    Chinchilla & 0.06 & 278 & 17 \\[\kappaRowGap]
-    Kaplan & 0.20 & 25 & 5 \\[\kappaRowGap]
-    Droppo-Elibol & 0.18--0.80 & 1.6--32 & 1.3--5.6 \\\addlinespace[\kappaRowGap]
+    Chinchilla & 0.06 & 278 & $10^{3}$--$10^{4}$ & 17 & ${\sim}10^{4}$ \\[\kappaRowGap]
+    Kaplan & 0.20 & 25 & $1.6$--$1.7 {\times} 10^{2}$ & 5 & - \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
 \end{card}}\measurestack{\colstack}\usebox{\colstack}\cardgap
