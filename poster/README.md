@@ -51,6 +51,12 @@ All text is Latin Modern, and every font is embedded.
 | Columns | Three, 43.333 cm wide with 2.00 cm gutters: theory, evidence (the two figures), results |
 | Type scale | 90 pt title; 44 pt block titles, authors and displays; 30 pt body and tables; 24 pt captions and footer |
 
+## Content sources
+
+The Chinchilla law is shown in its general form $L(N, D)$ above the form at $D = kN$. The collinear
+training ratios (12 values from 1 to 5) and the holdout ratios (6, 6.2, 6.5, 6.7, 7) are the sets
+$\mathcal{K}_{\mathrm{train}}$ and $\mathcal{K}_{\mathrm{test}}$ of the paper's experiment section.
+
 ## Tests
 
 `uv run pytest tests/poster` checks the committed PDF, and each check also fails a planted defect.

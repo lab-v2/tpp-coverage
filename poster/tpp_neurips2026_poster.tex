@@ -242,6 +242,8 @@
     \item \textbf{\CO{} (collinear):} $D = kN$ for a few fixed $k$.
     \item \textbf{\NC{} (non-collinear):} $N$ and $D$ chosen independently,
       so $k$ varies.
+    \item \textbf{Ours:} \CO{} $k \in \{1, 1.5, 1.9, 2, 2.5, 2.7, 3, 3.3, 3.5, 4, 4.5, 5\}$;
+      \NC{} 10 sizes $N$ $\times$ 12 sizes $D$.
   \end{itemize}
 \end{card}\cardgap
 
@@ -251,11 +253,13 @@
   \belowdisplayskip=\dimexpr\dispskip-0.13cm\relax
   \belowdisplayshortskip=\belowdisplayskip
   \begin{itemize}
-    \item \textbf{Chinchilla law} (Hoffmann et al., 2022) at $D = kN$: scale coefficients
-      $A$, $B$, exponents $\alpha \approx \beta$, loss floor $E$.
+    \item \textbf{Chinchilla law} (Hoffmann et al., 2022): scales $A$, $B$, exponents
+      $\alpha \approx \beta$, floor $E$.
   \end{itemize}\vskip\tuneLawListGap
-  \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
-     \approx \psi N^{-\alpha} + E$} \]
+  \[ \mbox{\Sthree$\displaystyle \begin{aligned}
+     L(N, D) &= A N^{-\alpha} + B D^{-\beta} + E \\[0.2cm]
+     L(N, kN) &= A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E \approx \psi N^{-\alpha} + E
+     \end{aligned}$} \]
   \vskip\tuneLawListGapB
   \begin{itemize}
     \item \textbf{Small gap} $\varepsilon := |\alpha - \beta|$: the fit determines
@@ -287,8 +291,8 @@
                       {K^{2}\, \kappa_{\mathrm{target}}}}_{\tau_K}.$} \]
   \vskip\tuneThresholdListGap
   \begin{itemize}
-    \item \textbf{$\beta_{\mathrm{eff}}$:} the law's token exponent ($\beta$ for
-      Chinchilla); a heuristic for Kaplan et al.\ (2020), Droppo and Elibol (2021).
+    \item \textbf{$\beta_{\mathrm{eff}}$:} a law's token exponent ($\beta$ for
+      Chinchilla); heuristic for Kaplan, Droppo-Elibol.
     \item \textbf{Table:} exact $\kappa_{A,B}$, our 10 model sizes (5.0M--47.9M
       parameters) at every listed ratio; $\beta = 0.28$,
       $\varepsilon = 10^{-4}$, $\kappa_{\mathrm{target}} = 100$.
@@ -304,8 +308,7 @@
     2 & $\{20, 20.5\}$ & 0.0002 & $6.3 \times 10^{5}$ \\[\kappaRowGap]
     5 & $\{20, 21, 22, 23, 24\}$ & 0.004 & 23,910 \\[\kappaRowGap]
     2 & $\{20, 40\}$ & 0.11 & 916 \\[\kappaRowGap]
-    2 & $\{20, 400\}$ & 1.22 & 80 \\[\kappaRowGap]
-    10 & $\{1, 2, 5, 10, 20, 50, 100, 200, 500, 1000\}$ & 4.52 & 20 \\\addlinespace[\kappaRowGap]
+    2 & $\{20, 400\}$ & 1.22 & 80 \\\addlinespace[\kappaRowGap]
     \bottomrule
   \end{tabular}\par}
 \end{alertcard}
@@ -386,8 +389,8 @@
   For the four laws above with i.i.d.\ Gaussian residuals, as $\varepsilon \to 0$:
   \vskip\tuneTheoremListGap
   \begin{itemize}
-    \item \textbf{Holdout models $H$:} ratios $k'$ not trained on (ours: larger,
-      $k' = 6$--$7$).
+    \item \textbf{Holdout models $H$:} ratios $k'$ not trained on (ours:
+      $k' \in \{6, 6.2, 6.5, 6.7, 7\}$).
     \item \textbf{Designs:} \CO{} with $D = kN$, \NC{} covering the $(N, D)$ plane.
   \end{itemize}\vskip\tuneTheoremListEnd
   \[ \mbox{\Sthree$\displaystyle
