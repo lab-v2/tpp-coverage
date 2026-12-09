@@ -243,7 +243,8 @@
     \item \textbf{\NC{} (non-collinear):} $N$ and $D$ chosen independently,
       so $k$ varies.
     \item \textbf{Ours:} \CO{} $k \in \{1, 1.5, 1.9, 2, 2.5, 2.7, 3, 3.3, 3.5, 4, 4.5, 5\}$;
-      \NC{} 10 sizes $N$ $\times$ 12 sizes $D$.
+      \NC{} 10 sizes $N$ (5.0M--47.9M parameters)
+      $\times$ 12 sizes $D$ ($\sim$10M--276M tokens).
   \end{itemize}
 \end{card}\cardgap
 
@@ -295,8 +296,7 @@
   \begin{itemize}
     \item \textbf{$\beta_{\mathrm{eff}}$:} a law's token exponent ($\beta$ for
       Chinchilla); heuristic for Kaplan, Droppo-Elibol.
-    \item \textbf{Table:} exact $\kappa_{A,B}$, our 10 model sizes (5.0M--47.9M
-      parameters) at every listed ratio; $\beta = 0.28$,
+    \item \textbf{Table:} exact $\kappa_{A,B}$, our 10 \NC{} sizes $N$ per ratio; $\beta = 0.28$,
       $\varepsilon = 10^{-4}$, $\kappa_{\mathrm{target}} = 100$.
   \end{itemize}\vskip\tuneThresholdListEnd
   {\centering\renewcommand{\arraystretch}{\kappaStretch}%
