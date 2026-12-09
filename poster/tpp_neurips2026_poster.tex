@@ -33,7 +33,7 @@
 \newcommand{\tuneTakeawaysListEnd}{-0.46cm}
 \newcommand{\tuneMainListEnd}{-0.46cm}
 \newcommand{\tuneLawListGap}{-0.77cm}
-\newcommand{\tuneLawListEnd}{-0.27cm}
+\newcommand{\tuneLawListEnd}{-0.47cm}
 \newcommand{\tuneLawListGapB}{-0.76cm}
 \newcommand{\tuneThresholdListGap}{-0.95cm}
 \newcommand{\tuneThresholdListEnd}{-0.5cm}
@@ -49,7 +49,7 @@
 \newcommand{\tableStretch}{1.0}
 \newcommand{\heroTableStretch}{1.0}
 \newcommand{\kappaStretch}{1.0}
-\newcommand{\kappaRowGap}{-0.02cm}
+\newcommand{\kappaRowGap}{0.01cm}
 
 
 % ==== 2. Packages and fonts ==================================================
@@ -256,18 +256,20 @@
     \item \textbf{Chinchilla law} (Hoffmann et al., 2022): scales $A$, $B$, exponents
       $\alpha \approx \beta$, floor $E$.
   \end{itemize}\vskip\tuneLawListGap
-  \[ \mbox{\Sthree$\displaystyle \begin{aligned}
-     L(N, D) &= A N^{-\alpha} + B D^{-\beta} + E \\[0.2cm]
-     L(N, kN) &= A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E \approx \psi N^{-\alpha} + E
-     \end{aligned}$} \]
+  \[ \mbox{\Sthree$\displaystyle L(N, D) = A N^{-\alpha} + B D^{-\beta} + E$} \]
+  \vskip\tuneLawListGapB
+  \begin{itemize}
+    \item \textbf{Fixed ratio:} plug in $D = kN$.
+  \end{itemize}\vskip\tuneLawListGap
+  \[ \mbox{\Sthree$\displaystyle L(N, kN) = A N^{-\alpha} + B k^{-\beta} N^{-\beta} + E
+     \approx \psi N^{-\alpha} + E$} \]
   \vskip\tuneLawListGapB
   \begin{itemize}
     \item \textbf{Small gap} $\varepsilon := |\alpha - \beta|$: the fit determines
       $\psi := A + B k^{-\alpha}$, not $A$ and $B$.
     \item \textbf{Condition number} $\kappa_{A,B} := \kappa\bigl((J^\top J)_{A,B}\bigr)$:
-      largest over smallest eigenvalue; $J$ is the Jacobian of the predicted losses in the
-      parameters.
-    \item \textbf{Large $\kappa_{A,B}$:} $A$ and $B$ trade off without changing the fit.
+      largest over smallest eigenvalue, $J$ the Jacobian of the predicted losses; large
+      when $A$, $B$ trade off at the same fit.
   \end{itemize}\vskip\tuneLawListEnd
   \statement{Proposition 2, Corollary 2}
   With $D = kN$, \mbox{as $\varepsilon \to 0$}
