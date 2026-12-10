@@ -54,6 +54,15 @@ FORBIDDEN = {
 GUARD = ".github/workflows/own-runners-guard.yml"
 # Exact lines allowed to match one pattern, each with its reason: {label: {(file, line text)}}.
 EXEMPT = {
+    "review process": {
+        # The paper's forum is public since acceptance; the owner asked for this one button on
+        # the project page (2026-12-10). Every other mention of the review stays refused.
+        (
+            "website/index.html",
+            """        <a class="button is-dark" """
+            """href="https://openreview.net/forum?id=oVM1ErNilo">OpenReview Entry</a>""",
+        ),
+    },
     "private tool paths": {
         # The guard proves the job runs on the project's own runners by calling the copy each of
         # them holds under $HOME; a machine outside that pool has no such file and fails.
