@@ -3,8 +3,8 @@ message: "If you use this code, please cite the paper."
 title: "Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation"
 type: software
 license: GPL-2.0-only
-version: "neurips2026-camera-ready"
-date-released: "2026-11-09"
+version: "neurips2026-presentation"
+date-released: "2026-12-13"
 abstract: >-
   Neural scaling laws approximate a language model's loss as a power-law function of parameter count
   $N$ and token count $D$. Following Chinchilla-style compute-optimal training, many studies fit
