@@ -2,6 +2,11 @@
 
 [README](../../README.md)
 
+Numbering: the files here cite the submitted paper's "Prop. 2 / Eq. 5"; in the camera-ready
+paper that threshold is Proposition 1, Eq. 2. Their "Regime A" and "Regime B" label a design by
+V_K < tau_K or V_K >= tau_K; the paper's Theorem 1 names its regimes by the number of rays
+(Regime A: K = 1; Regime B: K >= 2 with a full-rank Jacobian).
+
 Which published scaling-law designs does the paper's criterion call well conditioned? A design is
 the set of tokens-per-parameter ratios k = D/N its runs train at, for N parameters and D training
 tokens. Proposition 2 calls a design with K distinct ratios well conditioned (Regime B) when
