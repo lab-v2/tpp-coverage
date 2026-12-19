@@ -90,3 +90,12 @@ def test_report_does_not_state_the_threshold_as_an_iff() -> None:
     assert r"\iff\!V_K\ge\tau_K" not in REPORT
     assert "holds exactly when the TPP-diversity" not in REPORT
     assert r"\kappa_{\mathrm{target}}$ if and only if" not in REPORT
+
+
+# Theorem 1's regimes are set by the number of ratios, so V_K = tau_K is Proposition 1's
+# covered / under-covered threshold, never a regime boundary or a regime verdict.
+def test_report_does_not_call_the_threshold_a_regime_boundary() -> None:
+    flat = " ".join(REPORT.split())
+    assert "Regime-A boundary" not in flat
+    assert "Regime-B verdict" not in flat
+    assert "under-covered" in flat
