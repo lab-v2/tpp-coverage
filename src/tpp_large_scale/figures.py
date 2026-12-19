@@ -139,10 +139,11 @@ class FigureBuilder:
             axes[0].annotate(entry["law"][:4], (entry["eps"], entry["kappa_AB_model"]), fontsize=7)
         axes[0].set_ylabel(r"$\kappa_{A,B}$")
         axes[1].set_ylabel(r"$\mathrm{CI}(A)/\mathrm{CI}(\psi)$")
-        axes[0].set_title(r"Prop. 1: $\kappa_{A,B}\sim\varepsilon^{-2}$")
-        axes[1].set_title(r"Cor. 1: CI inflation $\sim\varepsilon^{-1}$")
+        axes[0].set_title(r"Prop. 2: $\kappa_{A,B}\sim\varepsilon^{-2}$")
+        axes[1].set_title(r"Cor. 2: CI inflation $\sim\varepsilon^{-1}$")
         for axis in axes:
             axis.set_xlabel(r"exponent gap $\varepsilon$")
+            axis.grid(True, which="major", alpha=0.3)
             axis.legend(fontsize=8)
         figure.suptitle(
             "Conditioning and CI inflation vs exponent gap on the clean-ray grid "
@@ -172,7 +173,8 @@ class FigureBuilder:
         axis.set_yscale("log")
         axis.set_xlabel(r"two-ray spread $R=k_2/k_1$")
         axis.set_ylabel("value")
-        axis.set_title("Prop. 2: two-ray diversity threshold")
+        axis.set_title("Cor. 1: two-ray diversity threshold")
+        axis.grid(True, which="major", alpha=0.3)
         axis.legend(fontsize=7, loc="lower right")
         return self._save(figure, "rmin_sweep.png")
 

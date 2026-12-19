@@ -100,7 +100,7 @@ coefficients).
 $|\alpha_D-\alpha_N|$ for Kaplan, and $|\gamma_N-\gamma_D|$ with $\gamma_\bullet=\alpha_\bullet/
 \alpha$ for Droppo-Elibol.
 
-\paragraph{Conditioning (Prop.~1).} On a \defn{collinear ray} $D=kN$ the two scale-coefficient columns
+\paragraph{Conditioning (Prop.~2).} On a \defn{collinear ray} $D=kN$ the two scale-coefficient columns
 satisfy $\mathbf j_B=c\,\mathbf j_A+\boldsymbol\delta$ with $\|\boldsymbol\delta\|=O(\varepsilon)$,
 so as $\varepsilon\to0$, $\lambda_{\max}(J^\top J)=\Theta(1)$, $\lambda_{\min}(J^\top
 J)=\Theta(\varepsilon^{2})$, and
@@ -109,11 +109,11 @@ J)=\Theta(\varepsilon^{2})$, and
   \label{eq:prop1}
 \end{equation}
 The confidence interval on $A$ inflates by $\Theta(\varepsilon^{-1})$ relative to the identified
-combination $\psi=A+Bk^{-\alpha}$ (Cor.~1).
+combination $\psi=A+Bk^{-\alpha}$ (Cor.~2).
 
-\paragraph{TPP diversity and regimes (Prop.~2, Thm.~1).} For $K$ ordered training ratios
-$k_1\le\cdots\le k_K$, and to leading order as $\varepsilon\to0$, $\kappa(J^\top J)\le
-\kappa_{\mathrm{target}}$ if and only if
+\paragraph{TPP diversity and regimes (Prop.~1, Cor.~1, Thm.~1).} For $K$ ordered training ratios
+$k_1\le\cdots\le k_K$, and to leading order as $\varepsilon\to0$ at a fixed design, $\kAB\le
+\kappa_{\mathrm{target}}$ whenever
 \begin{equation}
   V_K \;\coloneqq\; \frac1K\sum_{\ell}k_\ell^{-2\beta_{\mathrm{eff}}}
      -\Big(\frac1K\sum_\ell k_\ell^{-\beta_{\mathrm{eff}}}\Big)^2
@@ -122,10 +122,12 @@ $k_1\le\cdots\le k_K$, and to leading order as $\varepsilon\to0$, $\kappa(J^\top
   \frac{\big(K+\sum_\ell k_\ell^{-2\beta_{\mathrm{eff}}}\big)^2}{K^2\,\kappa_{\mathrm{target}}},
   \label{eq:prop2}
 \end{equation}
-where $\beta_{\mathrm{eff}}$ is the data-side exponent. Regime~A ($V_K<\tau_K$, ill-conditioned,
+where $\beta_{\mathrm{eff}}$ is the data-side exponent; to the same order, $\kAB\le\kappa_{\mathrm{target}}$
+if and only if $V_K\ge\tau_K/(1+1/\kappa_{\mathrm{target}})^2$. For $K=2$, \eqref{eq:prop2} reduces to a
+minimum spread $R=k_2/k_1\ge R_{\min}$ (Cor.~1). Regime~A ($V_K<\tau_K$, ill-conditioned,
 including every $K=1$ ray) gives $\mathbb E[\mathrm{RMSE}^{\mathrm{NC}}]<\mathbb
 E[\mathrm{RMSE}^{\mathrm{CO}}]$; Regime~B ($V_K\ge\tau_K$, well-conditioned, requires $K\ge2$)
-gives $\mathbb E[\mathrm{RMSE}^{\mathrm{CO}}]/\mathbb E[\mathrm{RMSE}^{\mathrm{NC}}]=\Theta(1)$.
+gives $\mathbb E[\mathrm{RMSE}^{\mathrm{CO}}]/\mathbb E[\mathrm{RMSE}^{\mathrm{NC}}]=\Theta(1)$ for a fixed CO design.
 
 \section{Experimental setup: the four-dimensional grid}
 \label{sec:setup}
@@ -232,7 +234,7 @@ The contrast is stark. Table~\ref{tab:cond} and Figure~\ref{fig:kappa} compare t
 conditioning of the full two-dimensional grid against single-TPP rays extracted from the same
 data. The cleanest ray (design TPP $\approx67$, one min-loss point per model size) has
 $\kAB=1.9\times10^{7}$, over five orders of magnitude worse than the $\kAB=86$ of the full grid.
-That penalty is the $\kappa=\Theta(\varepsilon^{-2})$ mechanism of Prop.~1, Eq.~\eqref{eq:prop1},
+That penalty is the $\kappa=\Theta(\varepsilon^{-2})$ mechanism of Prop.~2, Eq.~\eqref{eq:prop1},
 realized at scale: strip the TPP diversity, and the scale coefficients collapse onto a single
 sloppy direction. Rays that inadvertently retain two nearby TPP sub-levels (design TPP
 $\approx37$ and $\approx120$ each pick up a second ratio) stay well-conditioned
@@ -245,7 +247,7 @@ and not the point count that governs conditioning. We emphasize that two-dimensi
 \emph{not} sufficient. A randomly drawn five-point subset usually has poor TPP coverage and is
 itself ill-conditioned (Section~\ref{sec:robust}: median $\kAB\approx3.5\times10^{7}$, with only
 $24\%$ of random two-dimensional quintuples below $10^{4}$). That finding is the $V_K$ criterion
-of Prop.~2 in action:
+of Prop.~1 in action:
 conditioning tracks the variance of $k^{-\beta_{\mathrm{eff}}}$, that is, genuine ratio coverage,
 not the ambient dimension.
 
@@ -345,7 +347,7 @@ alternatives as sensitivities, not as competing measurements.
 \emph{best-spread} five-point sample, not a typical one. Over $400$ randomly drawn, genuinely
 two-dimensional five-point subsets, the median $(A,B)$-block condition number is
 $\kAB\approx3.5\times10^{7}$, with only $24\%$ falling below $10^{4}$: being two-dimensional does
-not by itself buy conditioning, coverage does. That result is the correct reading of Prop.~2, whose
+not by itself buy conditioning, coverage does. That result is the correct reading of Prop.~1, whose
 $V_K$ statistic measures ratio coverage directly; it sharpens the paper's message and does not
 weaken it. The full $29$-cell grid is well-conditioned because it is well-covered by construction;
 sparse or poorly spread designs, two-dimensional or not, are not.
@@ -378,9 +380,9 @@ Holdout, stricter    & both designs extrapolate off held band     & win rate $0.
 \section{Validation of the paper's formal statements}
 \label{sec:formal-validation}
 
-The companion paper makes a sequence of formal claims: a full-matrix conditioning law (Prop.~1), a
-reduced-model identifiability result, a confidence-interval inflation corollary (Cor.~1), a
-closed-form TPP-diversity threshold (Prop.~2), a holdout-regime theorem (Thm.~1), and an isoFLOP
+The companion paper makes a sequence of formal claims: a full-matrix conditioning law (Prop.~2), a
+reduced-model identifiability result, a confidence-interval inflation corollary (Cor.~2), a
+closed-form TPP-diversity threshold (Prop.~1) with its two-ray case (Cor.~1), a holdout-regime theorem (Thm.~1), and an isoFLOP
 invariance (Def.~4 and its proposition). We reran each of these on the large-scale grid, reusing
 the paper's law fits and its exact Jacobian and confidence-interval definitions. Table~\ref{tab:formal}
 maps every statement to its large-scale check and verdict; the rest of this section gives the
@@ -396,7 +398,7 @@ evidence. Every statement holds at scale.
 \toprule
 \textbf{Statement} & \textbf{Large-scale check} & \textbf{Result}\\
 \midrule
-Prop.~1: $\kAB=\Theta(\varepsilon^{-2})$ &
+Prop.~2: $\kAB=\Theta(\varepsilon^{-2})$ &
 Shrink the exponent gap on the clean-ray $N$-grid; fit the log-log slope of $\kAB$ vs
 $\varepsilon$ &
 slope $-1.98$ (predicted $-2$); a real single ray reaches $\kAB=1.9\times10^{7}$
@@ -404,10 +406,10 @@ slope $-1.98$ (predicted $-2$); a real single ray reaches $\kAB=1.9\times10^{7}$
 Reduced-model identifiability &
 Condition number of the reduced $\psi$-model on the same ray &
 $\kappa=257$, i.e.\ $O(1)$, vs $1.9\times10^{7}$ for the full block\\[2pt]
-Cor.~1: $\mathrm{CI}(A)/\mathrm{CI}(\psi)=\Theta(\varepsilon^{-1})$ &
+Cor.~2: $\mathrm{CI}(A)/\mathrm{CI}(\psi)=\Theta(\varepsilon^{-1})$ &
 Fisher-information CI ratio along the same sweep &
 slope $-1.01$ (predicted $-1$)\\[2pt]
-Prop.~2: $\kappa\le\kappa_{\mathrm{target}}\!\iff\!V_K\ge\tau_K$ &
+Prop.~1, Cor.~1: $V_K\ge\tau_K\Rightarrow\kappa\le\kappa_{\mathrm{target}}$ &
 Full-grid $V_K$ vs $\tau_K$; two-ray reduction $R\ge R_{\min}$ &
 Regime~B on the grid; $R_{\min}=2.86$ at $\kappa_{\mathrm{target}}{=}10^{4}$
 (Fig.~\ref{fig:rmin})\\[2pt]
@@ -422,10 +424,10 @@ max difference $0$; off-ray holdout RMSE CO $0.128$ vs NC $0.034$ (Fig.~\ref{fig
 \end{tabular}
 \end{table}
 
-\subsection{Prop.~1 and Cor.~1: the $\varepsilon^{-2}$ and $\varepsilon^{-1}$ rates}
+\subsection{Prop.~2 and Cor.~2: the $\varepsilon^{-2}$ and $\varepsilon^{-1}$ rates}
 
-Proposition~1 predicts that the $(A,B)$-block condition number scales as $\varepsilon^{-2}$ in the
-exponent gap, and Corollary~1 that the confidence interval on $A$ inflates as $\varepsilon^{-1}$.
+Proposition~2 predicts that the $(A,B)$-block condition number scales as $\varepsilon^{-2}$ in the
+exponent gap, and Corollary~2 that the confidence interval on $A$ inflates as $\varepsilon^{-1}$.
 Both are rate statements, so we test them by varying $\varepsilon$ directly. Holding $\alpha$ at its
 well-identified grid value and shrinking the gap $\varepsilon=\alpha-\beta$, we form the $(A,B)$
 Jacobian columns $[N^{-\alpha},\,k^{-\beta}N^{-\beta}]$ on the clean single-TPP ray's five model
@@ -468,7 +470,7 @@ Droppo-Elibol & $0.021$ & $49$ & $2355$ & $1275$ & $45.5$\\
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/eps_scaling.png}
-\caption{Prop.~1 and Cor.~1 on the large-scale clean-ray grid. Left: the $(A,B)$-block condition
+\caption{Prop.~2 and Cor.~2 on the large-scale clean-ray grid. Left: the $(A,B)$-block condition
 number against the exponent gap $\varepsilon$ follows the predicted $\varepsilon^{-2}$ (dashed
 grey); the fitted log-log slope is $-1.98$. Right: the confidence-interval ratio
 $\mathrm{CI}(A)/\mathrm{CI}(\psi)$ follows $\varepsilon^{-1}$ (slope $-1.01$). Dots mark the three
@@ -476,10 +478,10 @@ laws' fitted gaps.}
 \label{fig:eps_scaling}
 \end{figure}
 
-\subsection{Prop.~2: the closed-form diversity threshold}
+\subsection{Prop.~1 and Cor.~1: the closed-form diversity threshold}
 
-Proposition~2 states that $\kappa\le\kappa_{\mathrm{target}}$ holds exactly when the TPP-diversity
-statistic $V_K$ clears the threshold $\tau_K$, and that for two rays this reduces to a minimum
+Proposition~1 states that $\kappa\le\kappa_{\mathrm{target}}$ holds, to leading order, whenever the TPP-diversity
+statistic $V_K$ clears the threshold $\tau_K$, and Corollary~1 that for two rays this reduces to a minimum
 spread $R\ge R_{\min}$. We evaluate the closed form at the grid's fitted data exponent
 $\beta_{\mathrm{eff}}=0.038$. The full $29$-cell design clears $\tau_K$ for every target up to
 $10^{6}$ (Table~\ref{tab:regime}, Regime~B). For the two-ray reduction, Figure~\ref{fig:rmin} plots
@@ -493,7 +495,7 @@ the route that reaches Regime~B reliably.
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.6\textwidth]{figures/rmin_sweep.png}
-\caption{Prop.~2, two-ray case. The achieved diversity $V_2$ and the threshold $\tau_2$
+\caption{Cor.~1, the two-ray case of Prop.~1. The achieved diversity $V_2$ and the threshold $\tau_2$
 ($\kappa_{\mathrm{target}}=10^{4}$, $\beta_{\mathrm{eff}}=0.038$) cross at $R_{\min}\approx2.9$:
 below this spread the design is predicted ill-conditioned, above it well-conditioned.}
 \label{fig:rmin}
@@ -531,7 +533,7 @@ $\Theta(\varepsilon^{-2})$ sensitivity is therefore not a curiosity of tiny netw
 $[20,200]$ band) is well-conditioned at this scale, with $\kAB=86$ and $V_K\ge\tau_K$ for targets
 up to $10^{6}$. \textbf{(iii) The failure mode is reproducible on demand.} Collapsing the same runs
 to a single TPP ratio reintroduces the ill-conditioning immediately, with a six-order-of-magnitude
-$\kAB$ penalty, precisely as Prop.~1 predicts. Together these give an independent, larger-scale
+$\kAB$ penalty, precisely as Prop.~2 predicts. Together these give an independent, larger-scale
 corroboration of both halves of the paper's claim.
 
 One subtlety: the grid's fitted data exponent is small
