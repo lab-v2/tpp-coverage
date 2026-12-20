@@ -2,6 +2,11 @@
 
 [README](../../README.md)
 
+Numbering: the files here cite the submitted paper's "Prop. 2 / Eq. 5"; in the camera-ready
+paper that threshold is Proposition 1, Eq. 2. Their "Regime A" and "Regime B" label a design by
+V_K < tau_K or V_K >= tau_K; the paper's Theorem 1 names its regimes by the number of rays
+(Regime A: K = 1; Regime B: K >= 2 with a full-rank Jacobian).
+
 Does the paper's criterion predict extrapolation error on scaling-law data we did not generate,
 and does the effect hold at large model sizes? Ten published studies release per-run losses with
 a recoverable parameter count N and token count D, over several model sizes and

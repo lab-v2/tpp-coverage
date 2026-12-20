@@ -22,7 +22,7 @@ from .grid import FitArrays
 EIGENVALUE_FLOOR = 1e-300
 
 #: Column positions of the two scale coefficients (A, B) in the Chinchilla
-#: Jacobian, i.e. the block whose collinearity the paper's Prop. 1 concerns.
+#: Jacobian, i.e. the block whose collinearity the paper's Prop. 2 concerns.
 CHINCHILLA_SCALE_COLUMNS = (1, 3)
 
 
@@ -117,7 +117,7 @@ class GaussNewtonConditioning:
         jacobian: Design Jacobian, one row per design point, one column per
             parameter.
         scale_columns: Positions of the two scale coefficients whose block
-            condition number the paper's Prop. 1 bounds.
+            condition number the paper's Prop. 2 bounds.
     """
 
     def __init__(

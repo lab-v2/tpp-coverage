@@ -570,7 +570,7 @@ class RobustnessSection(AnalysisSection):
 class FormalValidationSection(AnalysisSection):
     """Direct checks of every formal statement in the companion paper.
 
-    Prop. 1 and Cor. 1 use a *controlled exponent-gap sweep*: N spans ~6200x here, which
+    Prop. 2 and Cor. 2 use a *controlled exponent-gap sweep*: N spans ~6200x here, which
     keeps the (A, B) block well-conditioned at fixed exponents, so the full-grid exponents
     give a misleadingly small, non-monotone kappa. The Theta(eps^-2) rate is shown by
     holding alpha at its grid value and shrinking the gap.
@@ -590,7 +590,7 @@ class FormalValidationSection(AnalysisSection):
         return results
 
     def _exponent_gap_sweep(self, context: AnalysisContext) -> dict[str, object]:
-        """Prop. 1 (kappa_AB ~ eps^-2) and Cor. 1 (CI ratio ~ eps^-1)."""
+        """Prop. 2 (kappa_AB ~ eps^-2) and Cor. 2 (CI ratio ~ eps^-1)."""
         grid = context.grid
         full_fit = context.require_chinchilla()
         ray = TrainingGrid.arrays_of(grid.band(CLEAN_RAY_BAND))
@@ -649,8 +649,8 @@ class FormalValidationSection(AnalysisSection):
         ]
 
         print(
-            f"  Prop1: kappa_AB ~ eps^{kappa_slope:.2f} (predict -2) ;  "
-            f"Cor1: CI(A)/CI(psi) ~ eps^{ci_slope:.2f} (predict -1)"
+            f"  Prop2: kappa_AB ~ eps^{kappa_slope:.2f} (predict -2) ;  "
+            f"Cor2: CI(A)/CI(psi) ~ eps^{ci_slope:.2f} (predict -1)"
         )
         print(
             f"  reduced-model kappa (ray)={reduced_kappa:.1f} O(1) [reduced_id] ; "
@@ -688,7 +688,7 @@ class FormalValidationSection(AnalysisSection):
         return gaps
 
     def _two_ray_threshold(self, context: AnalysisContext) -> dict[str, object]:
-        """Prop. 2: kappa <= target iff V_K >= tau_K; for K=2, R >= R_min."""
+        """Prop. 1: kappa <= target when V_K >= tau_K; Cor. 1: for K=2, R >= R_min."""
         grid = context.grid
         beta_eff = context.require_chinchilla().beta_eff
         criterion = DiversityCriterion(beta_eff)
@@ -715,7 +715,7 @@ class FormalValidationSection(AnalysisSection):
                 )
 
         print(
-            f"  Prop2 R_min(kt={target:.0e},beta_eff={beta_eff:.3f})={r_min:.2f}; "
+            f"  Cor1 R_min(kt={target:.0e},beta_eff={beta_eff:.3f})={r_min:.2f}; "
             f"{len(measured)} measured 2-band designs"
         )
         return {

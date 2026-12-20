@@ -89,8 +89,8 @@ class DiversityCriterion:
     ) -> float:
         """Smallest two-ray spread R = k2/k1 that reaches ``kappa_target``.
 
-        The paper's Prop. 2 specialised to K=2: a design of two rays is
-        well-conditioned exactly when their ratio spread is at least R_min.
+        The paper's Cor. 1 (Prop. 1 at K=2): to leading order, a design of two rays
+        passes the V_K >= tau_K threshold exactly when their ratio spread is at least R_min.
 
         Returns:
             The minimum spread, or ``inf`` if no spread up to ``max_spread``
