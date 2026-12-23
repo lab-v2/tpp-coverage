@@ -11,7 +11,7 @@ abstract: >-
   scaling laws from runs at one or a few fixed tokens-per-parameter (TPP) ratios $k$, with $D = kN$.
   We show that this collinear design, combined with the empirically common near-equality of the
   exponents governing $N$ and $D$, induces an inherent ill-conditioning in the Gauss-Newton
-  least-squares problem: the condition number of the design grows as the inverse square of the gap
+  least-squares problem: the condition number of the scale-coefficient pair grows as the inverse square of the gap
   between the $N$- and $D$-exponents. The scale coefficients become practically unidentifiable, with
   confidence intervals inflating by orders of magnitude, yielding a "sloppy" model whose
   extrapolations degrade sharply off the training ray. We prove this for four scaling-law formalisms
