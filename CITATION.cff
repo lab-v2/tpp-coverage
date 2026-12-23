@@ -14,7 +14,7 @@ abstract: >-
   least-squares problem: the condition number of the scale-coefficient pair grows as the inverse square of the gap
   between the $N$- and $D$-exponents. The scale coefficients become practically unidentifiable, with
   confidence intervals inflating by orders of magnitude, yielding a "sloppy" model whose
-  extrapolations degrade sharply off the training ray. We prove the ill-conditioning for four scaling-law formalisms
+  extrapolations degrade sharply off the training ray. We prove this for four scaling-law formalisms
   and derive a closed-form TPP-diversity threshold that characterizes well-conditioned estimation to
   leading order. Empirically, in controlled experiments with 5M-77M-parameter models, non-collinear
   designs outperform collinear ones on held-out data with a 97.3% win rate across four laws and five
