@@ -76,9 +76,13 @@ def test_pr_authorization_reruns_on_reviews() -> None:
     }
 
 
-def test_the_guard_listens_to_every_other_workflow() -> None:
-    names = {doc["name"] for f, doc in ALL.items() if f != "own-runners-guard.yml"}
-    assert set(triggers(ALL["own-runners-guard.yml"])["workflow_run"]["workflows"]) == names
+def test_the_guard_runs_once_per_pr_and_on_its_schedule() -> None:
+    """A run on push, or at the start and end of every other workflow, repeats these two."""
+    assert set(triggers(ALL["own-runners-guard.yml"])) == {
+        "pull_request",
+        "schedule",
+        "workflow_dispatch",
+    }
 
 
 def test_ci_runs_ruff_and_the_privacy_scan() -> None:
